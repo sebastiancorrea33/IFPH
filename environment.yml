@@ -7,3 +7,5 @@ dependencies:
   - pandas
   - biopython
   - pytest
+  - fastani
+  - ncbi-datasets-cli
