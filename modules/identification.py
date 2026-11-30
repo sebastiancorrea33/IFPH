@@ -96,3 +96,22 @@ def comprobar_ids_ani(df_ani, df_referencias, ids_muestras):
         problemas.append(f"Muestras que no están en los metadatos: {muestras_desconocidas}")
     if problemas:
         raise ValueError("\n".join(problemas))
+
+
+def elegir_referencias_cercanas(df_ani, id_muestra, n=10):
+    """Devuelve los IDs de las n referencias con mayor ANI para una muestra.
+
+    Desempata por fragmentos mapeados (más es mejor) y después por nombre.
+    Si fastANI no devolvió coincidencias, devuelve una lista vacía.
+    """
+    if df_ani.empty:
+        return []
+    df = df_ani.copy()
+    df["id_muestra"] = df["query"].map(id_desde_ruta)
+    df["id_referencia"] = df["referencia"].map(id_desde_ruta)
+    df = df[df["id_muestra"] == id_muestra]
+    df = df.sort_values(
+        by=["ani", "fragmentos_mapeados", "id_referencia"],
+        ascending=[False, False, True],
+    )
+    return df["id_referencia"].head(n).tolist()
