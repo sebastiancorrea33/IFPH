@@ -9,3 +9,4 @@ dependencies:
   - pytest
   - fastani
   - ncbi-datasets-cli
+  - bakta
