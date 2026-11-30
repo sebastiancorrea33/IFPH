@@ -1,3 +1,4 @@
+import subprocess
 from pathlib import Path
 
 
@@ -28,3 +29,79 @@ def escribir_arbol(newick, ruta):
     ruta = Path(ruta)
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text(texto + "\n")
+
+
+def concatenar_alineamientos(alineamientos):
+    """Une varios alineamientos (uno por gen) en una secuencia por muestra.
+
+    alineamientos: lista de diccionarios {id_muestra: secuencia alineada}.
+    Todas las muestras deben estar en todos los genes y cada gen debe tener
+    secuencias de la misma longitud. Si no, lanza ValueError.
+    """
+    if not alineamientos:
+        raise ValueError("No hay alineamientos para concatenar.")
+    muestras = set(alineamientos[0])
+    for numero, aln in enumerate(alineamientos, start=1):
+        if set(aln) != muestras:
+            raise ValueError(f"El gen {numero} no tiene las mismas muestras que el primero.")
+        if len({len(secuencia) for secuencia in aln.values()}) != 1:
+            raise ValueError(f"El gen {numero} tiene secuencias de distinta longitud.")
+    return {m: "".join(aln[m] for aln in alineamientos) for m in sorted(muestras)}
+
+
+def leer_fasta(ruta):
+    """Lee un FASTA y devuelve {id: secuencia} (el id es la primera palabra del encabezado)."""
+    secuencias = {}
+    actual = None
+    for linea in Path(ruta).read_text().splitlines():
+        if linea.startswith(">"):
+            actual = linea[1:].split()[0]
+            secuencias[actual] = ""
+        elif actual is not None:
+            secuencias[actual] += linea.strip()
+    return secuencias
+
+
+def escribir_fasta(secuencias, ruta):
+    """Escribe {id: secuencia} como FASTA."""
+    ruta = Path(ruta)
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    lineas = []
+    for nombre, secuencia in secuencias.items():
+        lineas += [f">{nombre}", secuencia]
+    ruta.write_text("\n".join(lineas) + "\n")
+    return ruta
+
+
+def correr_mafft(entrada, salida, mafft="mafft"):
+    """Alinea el FASTA de entrada con MAFFT y guarda el alineamiento en salida."""
+    entrada = Path(entrada)
+    if not entrada.exists():
+        raise FileNotFoundError(f"No existe el archivo: {entrada}")
+    try:
+        resultado = subprocess.run([mafft, "--auto", str(entrada)],
+                                   capture_output=True, text=True, check=True)
+    except FileNotFoundError:
+        raise RuntimeError("No se encontró MAFFT. ¿Activaste el ambiente ifph?")
+    except subprocess.CalledProcessError as error:
+        raise RuntimeError(f"MAFFT falló (código {error.returncode}):\n{error.stderr}") from error
+    salida = Path(salida)
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    salida.write_text(resultado.stdout)
+    return salida
+
+
+def correr_iqtree(alineamiento, prefijo, iqtree="iqtree2", hilos=1):
+    """Corre IQ-TREE sobre un alineamiento y devuelve la ruta del árbol (prefijo.treefile)."""
+    alineamiento = Path(alineamiento)
+    if not alineamiento.exists():
+        raise FileNotFoundError(f"No existe el alineamiento: {alineamiento}")
+    orden = [iqtree, "-s", str(alineamiento), "--prefix", str(prefijo),
+             "-T", str(hilos), "--redo", "--quiet"]
+    try:
+        subprocess.run(orden, capture_output=True, text=True, check=True)
+    except FileNotFoundError:
+        raise RuntimeError(f"No se encontró {iqtree}. ¿Activaste el ambiente ifph?")
+    except subprocess.CalledProcessError as error:
+        raise RuntimeError(f"IQ-TREE falló (código {error.returncode}):\n{error.stderr}") from error
+    return Path(f"{prefijo}.treefile")
