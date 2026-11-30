@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from config import COLUMNAS_ANI, COLUMNAS_REFERENCIAS, DIR_REFERENCIAS, EXT_FASTA
+from config import (COLUMNAS_ANI, COLUMNAS_REFERENCIAS, DIR_GENOMAS,
+                    DIR_REFERENCIAS, EXT_FASTA)
 
 
 def cargar_referencias(ruta_csv):
@@ -96,3 +97,45 @@ def comprobar_ids_ani(df_ani, df_referencias, ids_muestras):
         problemas.append(f"Muestras que no están en los metadatos: {muestras_desconocidas}")
     if problemas:
         raise ValueError("\n".join(problemas))
+
+
+def elegir_referencias_cercanas(df_ani, id_muestra, n=10):
+    """Devuelve los IDs de las n referencias con mayor ANI para una muestra.
+
+    Desempata por fragmentos mapeados (más es mejor) y después por nombre.
+    Si fastANI no devolvió coincidencias, devuelve una lista vacía.
+    """
+    if df_ani.empty:
+        return []
+    df = df_ani.copy()
+    df["id_muestra"] = df["query"].map(id_desde_ruta)
+    df["id_referencia"] = df["referencia"].map(id_desde_ruta)
+    df = df[df["id_muestra"] == id_muestra]
+    df = df.sort_values(
+        by=["ani", "fragmentos_mapeados", "id_referencia"],
+        ascending=[False, False, True],
+    )
+    return df["id_referencia"].head(n).tolist()
+
+
+def identificar(carpeta_corrida, id_muestra, ruta_referencias_csv, n_cercanas=10, hilos=4):
+    """Identifica la especie de una muestra por ANI.
+
+    Espera dentro de carpeta_corrida:
+      genomas/<id_muestra>.fasta        la muestra
+      referencias/<id_referencia>.fasta las referencias
+    Escribe ani.tsv y lista_referencias.txt en carpeta_corrida.
+    Devuelve un diccionario con la ruta de ani.tsv y las referencias cercanas.
+    """
+    carpeta = Path(carpeta_corrida)
+    consulta = f"{DIR_GENOMAS}/{id_muestra}{EXT_FASTA}"
+    if not (carpeta / consulta).exists():
+        raise FileNotFoundError(f"No existe el genoma de la muestra: {carpeta / consulta}")
+
+    df_referencias = cargar_referencias(ruta_referencias_csv)
+    lista = escribir_lista_referencias(carpeta)
+    ruta_ani = correr_fastani(carpeta, consulta, lista.name, hilos=hilos)
+    df_ani = leer_ani(ruta_ani)
+    comprobar_ids_ani(df_ani, df_referencias, [id_muestra])
+    cercanas = elegir_referencias_cercanas(df_ani, id_muestra, n_cercanas)
+    return {"ani": ruta_ani, "referencias_cercanas": cercanas}
