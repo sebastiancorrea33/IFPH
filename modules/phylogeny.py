@@ -4,6 +4,7 @@ from io import StringIO
 from pathlib import Path
 
 from Bio import Phylo
+from config import EJECUTABLE_IQTREE
 
 
 def validar_newick(texto):
@@ -95,13 +96,18 @@ def correr_mafft(entrada, salida, mafft="mafft"):
     return salida
 
 
-def correr_iqtree(alineamiento, prefijo, iqtree="iqtree2", hilos=1):
+def correr_iqtree(alineamiento, prefijo, iqtree=EJECUTABLE_IQTREE, hilos=1,
+                  modelo=None, bootstrap=None):
     """Corre IQ-TREE sobre un alineamiento y devuelve la ruta del árbol (prefijo.treefile)."""
     alineamiento = Path(alineamiento)
     if not alineamiento.exists():
         raise FileNotFoundError(f"No existe el alineamiento: {alineamiento}")
     orden = [iqtree, "-s", str(alineamiento), "--prefix", str(prefijo),
              "-T", str(hilos), "--redo", "--quiet"]
+    if modelo:
+        orden += ["-m", str(modelo)]
+    if bootstrap:
+        orden += ["-B", str(bootstrap)]
     try:
         subprocess.run(orden, capture_output=True, text=True, check=True)
     except FileNotFoundError:

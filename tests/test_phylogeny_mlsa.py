@@ -2,6 +2,7 @@ import stat
 
 import pytest
 
+from config import EJECUTABLE_IQTREE
 from modules.phylogeny import (concatenar_alineamientos, correr_iqtree,
                                correr_mafft, escribir_fasta, leer_fasta)
 
@@ -83,7 +84,7 @@ IQTREE_FALSO_OK = (
 
 
 def test_correr_iqtree_devuelve_el_treefile(tmp_path, monkeypatch):
-    instalar_falso(tmp_path, monkeypatch, "iqtree2", IQTREE_FALSO_OK)
+    instalar_falso(tmp_path, monkeypatch, EJECUTABLE_IQTREE, IQTREE_FALSO_OK)
     aln = tmp_path / "concatenado.aln"
     aln.write_text(">A\nACGT\n>B\nACGA\n")
     ruta = correr_iqtree(aln, tmp_path / "mlsa")
@@ -92,7 +93,7 @@ def test_correr_iqtree_devuelve_el_treefile(tmp_path, monkeypatch):
 
 
 def test_correr_iqtree_si_falla(tmp_path, monkeypatch):
-    instalar_falso(tmp_path, monkeypatch, "iqtree2", 'echo "algo salio mal" >&2\nexit 1\n')
+    instalar_falso(tmp_path, monkeypatch, EJECUTABLE_IQTREE, 'echo "algo salio mal" >&2\nexit 1\n')
     aln = tmp_path / "concatenado.aln"
     aln.write_text(">A\nACGT\n")
     with pytest.raises(RuntimeError, match="algo salio mal"):
@@ -103,5 +104,36 @@ def test_correr_iqtree_no_instalado(tmp_path, monkeypatch):
     aln = tmp_path / "concatenado.aln"
     aln.write_text(">A\nACGT\n")
     monkeypatch.setenv("PATH", str(tmp_path / "vacia"))
-    with pytest.raises(RuntimeError, match="No se encontró iqtree2"):
+    with pytest.raises(RuntimeError, match=f"No se encontró {EJECUTABLE_IQTREE}"):
         correr_iqtree(aln, tmp_path / "mlsa")
+
+
+IQTREE_QUE_ANOTA = (
+    'echo "$*" > "${0%/*}/argumentos.txt"\n'
+    'while [ "$1" != "--prefix" ]; do shift; done\n'
+    'printf "(A:1,B:1);\\n" > "$2.treefile"\n'
+)
+
+
+def argumentos_usados(tmp_path):
+    return (tmp_path / "bin" / "argumentos.txt").read_text().split()
+
+
+def test_correr_iqtree_pide_modelo_y_bootstrap(tmp_path, monkeypatch):
+    instalar_falso(tmp_path, monkeypatch, EJECUTABLE_IQTREE, IQTREE_QUE_ANOTA)
+    aln = tmp_path / "a.fasta"
+    aln.write_text(">A\nAC\n>B\nAC\n")
+    correr_iqtree(aln, tmp_path / "arbol", modelo="MFP", bootstrap=1000)
+    args = argumentos_usados(tmp_path)
+    assert args[args.index("-m") + 1] == "MFP"
+    assert args[args.index("-B") + 1] == "1000"
+
+
+def test_correr_iqtree_sin_modelo_ni_bootstrap_por_defecto(tmp_path, monkeypatch):
+    instalar_falso(tmp_path, monkeypatch, EJECUTABLE_IQTREE, IQTREE_QUE_ANOTA)
+    aln = tmp_path / "a.fasta"
+    aln.write_text(">A\nAC\n>B\nAC\n")
+    correr_iqtree(aln, tmp_path / "arbol")
+    args = argumentos_usados(tmp_path)
+    assert "-m" not in args
+    assert "-B" not in args
