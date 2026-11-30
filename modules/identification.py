@@ -1,0 +1,98 @@
+"""Identificación de especie por ANI."""
+import subprocess
+from pathlib import Path
+
+import pandas as pd
+
+from config import COLUMNAS_ANI, COLUMNAS_REFERENCIAS, DIR_REFERENCIAS, EXT_FASTA
+
+
+def cargar_referencias(ruta_csv):
+    """Lee referencias.csv y comprueba que sea válido."""
+    df = pd.read_csv(ruta_csv)
+    if list(df.columns) != COLUMNAS_REFERENCIAS:
+        raise ValueError(
+            f"referencias.csv tiene columnas incorrectas.\n"
+            f"Se esperaba: {COLUMNAS_REFERENCIAS}\nLlegó:       {list(df.columns)}"
+        )
+    repetidos = df.loc[df["id_referencia"].duplicated(), "id_referencia"].tolist()
+    if repetidos:
+        raise ValueError(f"Hay id_referencia repetidos: {repetidos}")
+    return df
+
+
+def id_desde_ruta(ruta):
+    """'genomas/M01.fasta' -> 'M01'"""
+    return Path(ruta).stem
+
+
+def leer_ani(ruta_tsv):
+    """Lee ani.tsv (5 columnas, sin encabezado). Si está vacío, devuelve una tabla vacía."""
+    ruta = Path(ruta_tsv)
+    if ruta.stat().st_size == 0:
+        return pd.DataFrame(columns=COLUMNAS_ANI)
+    df = pd.read_csv(ruta, sep="\t", header=None)
+    if df.shape[1] != len(COLUMNAS_ANI):
+        raise ValueError(
+            f"ani.tsv debe tener {len(COLUMNAS_ANI)} columnas y tiene {df.shape[1]}"
+        )
+    df.columns = COLUMNAS_ANI
+    df["ani"] = df["ani"].astype(float)
+    df["fragmentos_mapeados"] = df["fragmentos_mapeados"].astype(int)
+    df["fragmentos_totales"] = df["fragmentos_totales"].astype(int)
+    return df
+
+
+def correr_fastani(carpeta_corrida, consulta, lista_referencias, salida="ani.tsv", hilos=4):
+    """Ejecuta fastANI dentro de carpeta_corrida y devuelve la ruta del archivo de salida.
+
+    Las rutas se pasan tal cual a fastANI: así quedan en ani.tsv como
+    'genomas/M01.fasta', relativas a carpeta_corrida.
+    """
+    carpeta = Path(carpeta_corrida)
+    orden = ["fastANI", "-q", str(consulta), "--rl", str(lista_referencias),
+             "-o", str(salida), "-t", str(hilos)]
+    try:
+        subprocess.run(orden, cwd=carpeta, capture_output=True, text=True, check=True)
+    except FileNotFoundError:
+        raise RuntimeError("No se encontró fastANI. ¿Activaste el ambiente ifph?")
+    except subprocess.CalledProcessError as error:
+        raise RuntimeError(f"fastANI falló (código {error.returncode}):\n{error.stderr}") from error
+    return carpeta / salida
+
+
+def escribir_lista_referencias(carpeta_corrida, salida="lista_referencias.txt"):
+    """Escribe el archivo que fastANI pide con --rl: una ruta por línea.
+
+    Las rutas son relativas a carpeta_corrida (por ejemplo 'referencias/REF_Pst_01.fasta').
+    """
+    carpeta = Path(carpeta_corrida)
+    archivos = sorted((carpeta / DIR_REFERENCIAS).glob(f"*{EXT_FASTA}"))
+    if not archivos:
+        raise FileNotFoundError(
+            f"No hay archivos {EXT_FASTA} en {carpeta / DIR_REFERENCIAS}"
+        )
+    lineas = [f"{DIR_REFERENCIAS}/{archivo.name}" for archivo in archivos]
+    ruta = carpeta / salida
+    ruta.write_text("\n".join(lineas) + "\n", encoding="utf-8")
+    return ruta
+
+
+def comprobar_ids_ani(df_ani, df_referencias, ids_muestras):
+    """Comprueba que los IDs de ani.tsv existan en referencias.csv y en la lista de muestras.
+
+    Si todo coincide, no devuelve nada. Si no, lanza ValueError diciendo qué falta.
+    """
+    if df_ani.empty:
+        return
+    refs_en_ani = {id_desde_ruta(ruta) for ruta in df_ani["referencia"]}
+    muestras_en_ani = {id_desde_ruta(ruta) for ruta in df_ani["query"]}
+    refs_desconocidas = sorted(refs_en_ani - set(df_referencias["id_referencia"]))
+    muestras_desconocidas = sorted(muestras_en_ani - set(ids_muestras))
+    problemas = []
+    if refs_desconocidas:
+        problemas.append(f"Referencias que no están en referencias.csv: {refs_desconocidas}")
+    if muestras_desconocidas:
+        problemas.append(f"Muestras que no están en los metadatos: {muestras_desconocidas}")
+    if problemas:
+        raise ValueError("\n".join(problemas))
