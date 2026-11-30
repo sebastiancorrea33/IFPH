@@ -10,3 +10,8 @@ dependencies:
   - fastani
   - ncbi-datasets-cli
   - bakta
+  - blast
+  - diamond
+  - mafft
+  - iqtree
+  - macsyfinder
