@@ -1,4 +1,5 @@
 """Identificación de especie por ANI."""
+import subprocess
 from pathlib import Path
 
 import pandas as pd
@@ -40,3 +41,21 @@ def leer_ani(ruta_tsv):
     df["fragmentos_mapeados"] = df["fragmentos_mapeados"].astype(int)
     df["fragmentos_totales"] = df["fragmentos_totales"].astype(int)
     return df
+
+    
+def correr_fastani(carpeta_corrida, consulta, lista_referencias, salida="ani.tsv", hilos=4):
+    """Ejecuta fastANI dentro de carpeta_corrida y devuelve la ruta del archivo de salida.
+
+    Las rutas se pasan tal cual a fastANI: así quedan en ani.tsv como
+    'genomas/M01.fasta', relativas a carpeta_corrida.
+    """
+    carpeta = Path(carpeta_corrida)
+    orden = ["fastANI", "-q", str(consulta), "--rl", str(lista_referencias),
+             "-o", str(salida), "-t", str(hilos)]
+    try:
+        subprocess.run(orden, cwd=carpeta, capture_output=True, text=True, check=True)
+    except FileNotFoundError:
+        raise RuntimeError("No se encontró fastANI. ¿Activaste el ambiente ifph?")
+    except subprocess.CalledProcessError as error:
+        raise RuntimeError(f"fastANI falló (código {error.returncode}):\n{error.stderr}") from error
+    return carpeta / salida
