@@ -17,3 +17,8 @@ results/
 *.tmp
 *.log
 references/
+__pycache__/
+.pytest_cache/
+datos_prueba/
+results/*
+!results/.gitkeep

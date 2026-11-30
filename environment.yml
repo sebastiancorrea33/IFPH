@@ -1,0 +1,12 @@
+name: ifph
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - pandas
+  - biopython
+  - pytest
+  - fastani
+  - ncbi-datasets-cli
+  - bakta
