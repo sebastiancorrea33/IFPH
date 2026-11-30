@@ -151,7 +151,7 @@ def correr_gtotree(carpeta_genomas, carpeta_salida, conjunto="Gammaproteobacteri
     salida = Path(carpeta_salida)
     lista = salida.parent / f"{salida.name}_lista_fasta.txt"
     salida.parent.mkdir(parents=True, exist_ok=True)
-    lista.write_text("".join(f"{g.resolve()}\n" for g in genomas))
+    lista.write_text("".join(f"{g.absolute()}\n" for g in genomas))
     orden = list(gtotree) + ["-f", str(lista), "-H", conjunto,
                              "-o", str(salida), "-N", "-j", str(hilos)]
     registro = salida.parent / f"{salida.name}_registro.txt"
