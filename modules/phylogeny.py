@@ -133,3 +133,43 @@ def renombrar_hojas(newick, mapa):
         # Una hoja va precedida de "(" o "," y seguida de ":"
         resultado = re.sub(rf"(?<=[(,]){re.escape(viejo)}(?=:)", mapa[viejo], resultado)
     return resultado
+
+
+GTOTREE_COMANDO = ["conda", "run", "-n", "gtotree", "GToTree"]
+
+
+def correr_gtotree(carpeta_genomas, carpeta_salida, conjunto="Gammaproteobacteria",
+                   hilos=2, gtotree=GTOTREE_COMANDO, extension=".fasta"):
+    """Corre GToTree solo hasta el alineamiento (-N) y devuelve la ruta de Aligned_SCGs.faa.
+
+    Cada archivo de carpeta_genomas es un genoma; el nombre sin extensión es su etiqueta.
+    """
+    carpeta_genomas = Path(carpeta_genomas)
+    genomas = sorted(carpeta_genomas.glob(f"*{extension}"))
+    if not genomas:
+        raise FileNotFoundError(f"No hay archivos {extension} en {carpeta_genomas}")
+    salida = Path(carpeta_salida)
+    lista = salida.parent / f"{salida.name}_lista_fasta.txt"
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    lista.write_text("".join(f"{g.resolve()}\n" for g in genomas))
+    orden = list(gtotree) + ["-f", str(lista), "-H", conjunto,
+                             "-o", str(salida), "-N", "-j", str(hilos)]
+    registro = salida.parent / f"{salida.name}_registro.txt"
+
+    def _final_del_registro():
+        if not registro.exists():
+            return ""
+        return "\n".join(registro.read_text(errors="replace").splitlines()[-15:])
+
+    try:
+        with open(registro, "w") as archivo:
+            subprocess.run(orden, stdout=archivo, stderr=subprocess.STDOUT,
+                           stdin=subprocess.DEVNULL, text=True, check=True)
+    except FileNotFoundError:
+        raise RuntimeError(f"No se encontró {gtotree[0]}. ¿Está instalado conda?")
+    except subprocess.CalledProcessError as error:
+        raise RuntimeError(f"GToTree falló (código {error.returncode}). Final de {registro}:\n{_final_del_registro()}") from error
+    alineamiento = salida / "Aligned_SCGs.faa"
+    if not alineamiento.exists():
+        raise RuntimeError(f"GToTree terminó pero no dejó {alineamiento}. Final de {registro}:\n{_final_del_registro()}")
+    return alineamiento
