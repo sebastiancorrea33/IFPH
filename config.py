@@ -21,3 +21,6 @@ QCOVS_MIN = 70                     # cobertura mínima de blast.tsv, según las 
 DIR_GENOMAS = "genomas"            # carpeta que aparece en las rutas de ani.tsv
 DIR_REFERENCIAS = "referencias"
 EXT_FASTA = ".fasta"
+
+# Nombre del programa de IQ-TREE (en los ambientes de conda de la 3.x es iqtree3)
+EJECUTABLE_IQTREE = "iqtree3"
