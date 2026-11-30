@@ -1,5 +1,9 @@
+import re
 import subprocess
+from io import StringIO
 from pathlib import Path
+
+from Bio import Phylo
 
 
 def validar_newick(texto):
@@ -105,3 +109,21 @@ def correr_iqtree(alineamiento, prefijo, iqtree="iqtree2", hilos=1):
     except subprocess.CalledProcessError as error:
         raise RuntimeError(f"IQ-TREE falló (código {error.returncode}):\n{error.stderr}") from error
     return Path(f"{prefijo}.treefile")
+
+
+def renombrar_hojas(newick, mapa):
+    """Devuelve el árbol Newick con las hojas renombradas según mapa {viejo: nuevo}.
+
+    Cambia solo los nombres: longitudes de rama y apoyos quedan tal cual.
+    Si alguna hoja no está en el mapa, lanza ValueError.
+    """
+    arbol = Phylo.read(StringIO(newick), "newick")
+    hojas = [hoja.name for hoja in arbol.get_terminals()]
+    faltan = sorted(set(hojas) - set(mapa))
+    if faltan:
+        raise ValueError(f"Hojas sin nombre nuevo en el mapa: {faltan}")
+    resultado = newick
+    for viejo in hojas:
+        # Una hoja va precedida de "(" o "," y seguida de ":"
+        resultado = re.sub(rf"(?<=[(,]){re.escape(viejo)}(?=:)", mapa[viejo], resultado)
+    return resultado
