@@ -1,64 +1,129 @@
 # IFPH
 
-Identificación de fitopatógenos (*Pseudomonas* y *Xanthomonas*) y sus posibles hospedantes a partir de secuencias genómicas. Proyecto de la materia de Bioinformática.
+Identificación de fitopatógenos (*Pseudomonas* y *Xanthomonas*) y sus posibles hospedantes a partir de
+secuencias genómicas. De un genoma (o de lecturas Illumina) a un reporte por muestra: especie, nivel de
+confianza, patovar probable, hospedantes y recomendaciones de manejo.
 
-**Estado: en desarrollo.** Hoy funciona el módulo de identificación por ANI (`modules/identification.py`), con sus pruebas. Los demás módulos están por escribir.
+Este proyecto une dos partes que antes iban separadas:
 
-## Requisitos
+| Parte | Qué hace | Quién | Carpeta |
+| --- | --- | --- | --- |
+| **IFPH** (bioinformática) | calidad, ensamblaje, ANI, genes marcadores, árbol, virulencia | Sebastián Correa y Valentina Mariño | `modules/`, `tests/`, `scripts/` |
+| **SolanaScan** (programación) | lee los resultados, decide especie y patovar, escribe los reportes | Santiago y Valentina Mariño | `src/`, `pruebas/`, `plantillas/`, `app.py` |
 
-- Linux (Ubuntu) o Windows con WSL 2. Las herramientas de bioinformática son de Linux.
-- conda (se recomienda Miniforge).
-- Disco: unos 5 GB si se instala la base de Bakta ligera.
-- Memoria: el flujo se ha probado con 4,6 GiB visibles en WSL. Las herramientas pesadas (Bakta) son lentas con tan poca.
+Las dos partes se hablan por el **contrato de datos** (`docs/contrato_datos.md`): 7 archivos por corrida.
 
-## Instalación
+> Rama `ifph`: integración hecha el 2026-11-30 (la armó Claude a pedido de Santiago; ver `bitacora.md`).
+> Proyecto de las materias de Bioinformática y de Fundamentos de programación para ciencias biológicas,
+> Universidad Nacional de Colombia.
 
-1. Instalar Miniforge (Linux o WSL):
+> **Guía completa** (qué hace, cómo se corre, qué muestras recibe, cómo se descargan y nombran, dónde quedan los resultados
+> y cómo correr solo SolanaScan): [`docs/GUIA_IFPH.md`](docs/GUIA_IFPH.md).
 
-        curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
-        bash Miniforge3-$(uname)-$(uname -m).sh
+## Flujo
 
-   Después, abrir una terminal nueva.
+```
+muestras.csv ──► [1] lecturas: fastp + FastQC ──► SPAdes ──┐   (solo si la muestra trae lecturas)
+                 genoma ensamblado ─────────────────────────┤
+                                                            ▼
+                 [2] fastANI contra las referencias ──────► ani.tsv
+                 [3] gyrB, rpoD, rpoB con blastn ─────────► blast.tsv
+                 [4] árbol MLSA (MAFFT + IQ-TREE) ────────► arbol.nwk      (o GToTree con --arbol gtotree)
+                 [5] DIAMOND + PHI-base ──────────────────► virulencia.tsv
+                 [6] metadatos y controles ───────────────► metadatos.csv, controles.csv, referencias.csv
+                                                            ▼
+                 [7] SolanaScan ──► reportes/<muestra>/reporte.html (+ reporte.json)
+```
 
-2. Descargar el proyecto:
+## Uso
 
-        git clone https://github.com/sebastiancorrea33/IFPH.git
-        cd IFPH
+```bash
+source .venv/bin/activate
 
-3. Crear el ambiente:
+# Todo el flujo, de la secuencia al reporte
+python ifph.py --muestras datos/prueba_real/muestras.csv --controles datos/prueba_real/controles.csv
 
-        conda env create -f environment.yml
-        conda activate ifph
+# Solo la parte de reportes, con una corrida ya hecha (o con los datos simulados)
+python solanascan.py --entrada corridas/<corrida> --salida corridas/<corrida>/reportes
+python solanascan.py                  # datos simulados -> resultados/
 
-4. Comprobar que todo funciona:
+streamlit run app.py                  # app web (http://localhost:8501): flujo completo, solo SolanaScan o ver corridas
+pytest                                # pruebas (pruebas/ de SolanaScan y tests/ de IFPH)
+```
 
-        python -m pytest
+Opciones de `ifph.py`: `--hilos`, `--memoria` (GB para SPAdes), `--arbol mlsa|gtotree|ninguno`,
+`--bootstrap`, `--referencias REF_Pst_01 ...` (usar solo algunas), `--nombre`, `--sin-reporte`.
 
-   Todas las pruebas deben pasar.
+### `muestras.csv`
+
+Una fila por muestra. Cada una trae **o** un genoma (`genoma`) **o** dos archivos de lecturas Illumina
+(`lecturas_r1`, `lecturas_r2`). Los controles `CTRL_POS` y `CTRL_NEG` van como una muestra más; lo que
+se espera de ellos va en `controles.csv`.
+
+```
+id_muestra,genoma,lecturas_r1,lecturas_r2,plataforma,fecha,hospedante_origen,municipio
+M01,datos/muestras/M01.fasta,,,Illumina,2026-11-30,tomate,
+M04,,datos/muestras/SRR5196181/M04_R1.fastq.gz,datos/muestras/SRR5196181/M04_R2.fastq.gz,Illumina,2026-11-30,kiwi,
+```
 
 ## Datos de prueba
 
-Con el ambiente `ifph` activo, descarga tres genomas de NCBI y arma una corrida de ejemplo en `datos_prueba/`:
+| Carpeta | Qué es | Cómo se obtiene |
+| --- | --- | --- |
+| `datos/entrada/corrida_prueba/` | 7 archivos **simulados** para probar cada camino de SolanaScan | ya está en el repositorio |
+| `datos/entrada/corrida_6_muestras/`, `corrida_22_muestras/` | los 7 archivos de las corridas reales, para correr solo SolanaScan | ya están |
+| `datos/entrada/errores/` | la corrida de 22 con un error cada una (`LEEME.md`) | `python scripts/crear_corridas_con_error.py` |
+| `datos/prueba_muchas/` | `muestras.csv` de 22 muestras públicas | `python scripts/descargar_genomas.py --tabla datos/prueba_muchas/accesiones.csv --destino datos/muestras` |
+| `datos/perfiles/` | genomas para calcular los perfiles de patovar | `python scripts/calcular_perfiles.py` |
+| `docs/ejemplo_corrida/` | ejemplo del formato que hizo IFPH (casi todo inventado; ver su `LEEME.md`) | ya está |
+| `datos/prueba_real/` | `muestras.csv` y `controles.csv` con **genomas y lecturas públicas** | `bash scripts/descargar_muestras_prueba.sh` |
+| `datos/genomas_referencia/` | los 14 genomas de `docs/referencias_accesiones.csv` | `bash scripts/descargar_referencias.sh datos/genomas_referencia` (o solo, al correr `ifph.py`) |
+| `datos/phibase/` | PHI-base 4.19 (CC BY 4.0) | ya está el FASTA; la base de DIAMOND se crea sola |
+| `tests/data/`, `results/`, `references/` | datos de las pruebas originales de IFPH | `bash scripts/preparar_datos_tests.sh` |
 
-    bash scripts/preparar_datos_prueba.sh
-    python scripts/ejecutar_ejemplo.py
+Los genomas, las lecturas y las corridas **no se suben** a GitHub (`.gitignore`).
 
-Debe imprimir la ruta de `ani.tsv` y `referencias_cercanas: ['REF_Pst_01']`. Los dos scripts se han probado con NCBI y fastANI reales.
+## Instalación
 
-## Anotación con Bakta (opcional, pesada)
+Probado en Ubuntu 22.04 (WSL 2) con 3,7 GB de RAM y 12 núcleos.
 
-Hace falta una base de datos de unos 4 GB (versión ligera):
+1. Python y el entorno: `python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`
+2. Programas de bioinformática. Con conda: `conda env create -f environment.yml`. Sin conda (como se probó):
+   - de Ubuntu (`apt`): `ncbi-blast+ mafft iqtree diamond-aligner spades fastp fastqc bowtie2 samtools`
+   - ejecutables sueltos en `~/bioinformatica/software/`: fastANI 1.34 (GitHub ParBLiSS/FastANI) y
+     `datasets` (NCBI). `ifph.py` los busca ahí aunque no estén en el `PATH` (`config.CARPETAS_PROGRAMAS_EXTRA`).
+3. Opcional: GToTree (ambiente de conda `gtotree`) para `--arbol gtotree`; minimap2 para lecturas largas.
 
-    bakta_db download --output ~/bakta_db --type light
+Detalles y versiones: `docs/instalacion.md` y `docs/DEPENDENCIAS.md`.
 
-Con DC3000 (unos 6,4 MB), 2 hilos y 4,6 GiB de memoria visible, la anotación tardó unas 2 horas y media.
+## Estructura
 
-## Archivos que entrega IFPH
+```
+├── ifph.py                   # flujo completo (secuencia -> reporte)
+├── solanascan.py             # solo reportes (7 archivos -> reporte)
+├── app.py                    # app web (Streamlit)
+├── config.py                 # rutas, columnas del contrato, umbrales y programas (uno solo para las dos partes)
+├── modules/                  # IFPH: calidad, ensamblaje, ANI, marcadores, árbol, virulencia
+├── src/                      # SolanaScan: carga, limpieza, identificación, controles, virulencia, reporte
+├── tests/                    # pruebas de IFPH
+├── pruebas/                  # pruebas de SolanaScan, resultados esperados y casos de error
+├── scripts/                  # descargas y preparación de datos
+├── plantillas/               # plantilla HTML del reporte
+├── datos/
+│   ├── entrada/corrida_prueba/   # datos simulados
+│   ├── referencia/               # hospedantes.csv y plantillas de genes marcadores
+│   ├── prueba_real/              # muestras.csv y controles.csv de la prueba con datos públicos
+│   └── phibase/                  # PHI-base 4.19
+├── corridas/                 # salidas de ifph.py (no se suben)
+├── docs/                     # contrato de datos, flujo, instalación, guías
+├── PLAN.md, bitacora.md, CLAUDE.md
+```
 
-El formato está descrito, con un ejemplo, en `docs/ejemplo_corrida/LEEME.md`.
+## Limitaciones
 
-## Limitaciones conocidas
-
-- Solo está probada la parte de ANI. El resto del flujo no está terminado.
-- Varias decisiones con la aplicación SolanaScan siguen abiertas (ver el LEEME de la corrida de ejemplo).
-- No se ha probado en macOS ni en Windows sin WSL.
+- Los textos de `datos/referencia/hospedantes.csv` son **ilustrativos** hasta verificarlos con literatura. Los perfiles de genes se
+  calcularon con PHI-base y 37 genomas de NCBI (`docs/perfiles_virulencia.md`), con pocos genomas por patovar.
+- Los umbrales de `config.py` son una propuesta sin calibrar.
+- El árbol MLSA usa 3 genes: tiene menos resolución que GToTree (172 genes).
+- Los genes de virulencia de DIAMOND + PHI-base son **candidatos**, no prueba de virulencia.
+- Solo hay 14 referencias: una muestra de una especie que no está entre ellas no se puede identificar por ANI.

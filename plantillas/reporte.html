@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolanaScan — Reporte {{ r.muestra }}</title>
+<style>
+  /* ---------- Colores ---------- */
+  :root {
+    --tinta: #1d1d1b;
+    --tinta-suave: #5a5955;
+    --tinta-tenue: #8a8882;
+    --linea: #e4e2db;
+    --fondo: #fbfaf7;
+    --tarjeta: #ffffff;
+    --marca: #2a78d6;           /* azul SolanaScan */
+    --marca-suave: #e8f1fc;
+    /* Estados: siempre van con ícono y texto, nunca solo el color */
+    --ok: #0ca30c;      --ok-suave: #e7f6e7;
+    --aviso: #e59c00;   --aviso-suave: #fff4dc;
+    --mal: #d03b3b;     --mal-suave: #fbe9e9;
+    --sin: #a3a19a;     --sin-suave: #f1f0ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fondo); color: var(--tinta);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .hoja { max-width: 920px; margin: 0 auto; padding: 24px 20px 40px; }
+  em { font-style: italic; }
+
+  /* ---------- Barra superior ---------- */
+  .barra-sup { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: .02em; color: var(--marca); }
+  .logo svg { width: 26px; height: 26px; }
+  .datos-sup { font-size: 13px; color: var(--tinta-suave); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--sin-suave); color: var(--tinta); }
+  .chip.ok { background: var(--ok-suave); } .chip.mal { background: var(--mal-suave); } .chip.aviso { background: var(--aviso-suave); }
+  .incompletos { margin: 16px 0 0; padding: 14px 18px; border-radius: 12px; border: 2px dashed var(--aviso); background: #fffaf0; }
+  .incompletos .titulo { font-weight: 700; display: flex; gap: 8px; align-items: center; }
+  .incompletos ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; color: var(--tinta-suave); }
+
+  /* ---------- Tarjeta principal (el resultado) ---------- */
+  .heroe { position: relative; overflow: hidden; border-radius: 16px; padding: 24px 26px; background: var(--tarjeta); border: 1px solid var(--linea); }
+  .heroe::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 8px; background: var(--color-nivel); }
+  .heroe.alta  { --color-nivel: var(--ok);    background: linear-gradient(120deg, var(--ok-suave), #fff 60%); }
+  .heroe.media { --color-nivel: var(--aviso); background: linear-gradient(120deg, var(--aviso-suave), #fff 60%); }
+  .heroe.baja  { --color-nivel: var(--mal);   background: linear-gradient(120deg, var(--mal-suave), #fff 60%); }
+  .heroe-grid { display: grid; grid-template-columns: 1fr auto; gap: 18px 28px; align-items: center; }
+  .etiqueta-muestra { font-size: 13px; font-weight: 600; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: .06em; }
+  .especie { font-size: 30px; line-height: 1.2; margin: 4px 0 2px; font-weight: 600; }
+  .patovar { font-size: 17px; color: var(--tinta-suave); }
+  .enfermedad { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--linea); font-weight: 600; font-size: 14px; }
+  .enfermedad svg { width: 18px; height: 18px; }
+  .frase { margin: 16px 0 0; font-size: 15.5px; grid-column: 1 / -1; }
+
+  /* Medidor de confianza: tres segmentos */
+  .confianza { text-align: center; min-width: 170px; }
+  .confianza .titulo { font-size: 12px; font-weight: 600; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: .08em; }
+  .confianza .nivel { font-size: 22px; font-weight: 700; margin: 4px 0 8px; display: flex; gap: 8px; align-items: center; justify-content: center; }
+  .segmentos { display: flex; gap: 4px; }
+  .segmentos span { flex: 1; height: 10px; border-radius: 999px; background: #e6e4dd; }
+  .segmentos span.lleno { background: var(--color-nivel); }
+  .segmentos-txt { display: flex; justify-content: space-between; font-size: 11px; color: var(--tinta-tenue); margin-top: 4px; }
+
+  .icono { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 13px; font-weight: 700; flex: none; }
+  .icono.ok, .icono.alta { background: var(--ok); }
+  .icono.aviso, .icono.media { background: var(--aviso); }
+  .icono.mal, .icono.baja { background: var(--mal); }
+  .icono.sin_datos { background: var(--sin); }
+
+  /* ---------- Avisos ---------- */
+  .avisos { display: grid; gap: 8px; margin: 16px 0 0; }
+  .alerta { display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border-radius: 10px; background: var(--aviso-suave); font-size: 14px; }
+  .alerta.grave { background: var(--mal-suave); }
+
+  /* ---------- Tarjetas de evidencia ---------- */
+  h2 { font-size: 18px; margin: 30px 0 12px; display: flex; align-items: center; gap: 8px; }
+  h2 .num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--marca-suave); color: var(--marca); font-size: 14px; }
+  .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
+  .tarjeta { background: var(--tarjeta); border: 1px solid var(--linea); border-top: 4px solid var(--c); border-radius: 12px; padding: 14px 16px; }
+  .tarjeta.ok { --c: var(--ok); } .tarjeta.aviso { --c: var(--aviso); } .tarjeta.mal { --c: var(--mal); } .tarjeta.sin_datos { --c: var(--sin); }
+  .tarjeta .nombre { font-size: 13px; font-weight: 600; color: var(--tinta-suave); }
+  .tarjeta .pista { font-size: 11.5px; color: var(--tinta-tenue); }
+  .tarjeta .valor { font-size: 26px; font-weight: 700; margin: 6px 0 8px; }
+  .tarjeta .estado { display: flex; gap: 6px; align-items: center; font-size: 13px; margin-top: 10px; }
+  .medidor { position: relative; height: 8px; border-radius: 999px; background: #eceae4; }
+  .medidor .relleno { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--c); }
+  .medidor .marca { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--tinta); }
+  .medidor-txt { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--tinta-tenue); margin-top: 3px; }
+  .puntos { display: flex; gap: 8px; height: 16px; align-items: center; }
+  .puntos span { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--c); }
+  .puntos span.si { background: var(--c); }
+
+  /* ---------- Qué hacer ---------- */
+  .manejo { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .caja { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 12px; padding: 16px 18px; }
+  .caja h3 { margin: 0 0 8px; font-size: 14px; color: var(--tinta-suave); display: flex; gap: 6px; align-items: center; }
+  .lista-check { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .lista-check li { display: flex; gap: 8px; align-items: flex-start; }
+  .lista-check li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+  .etiquetas span { padding: 3px 10px; border-radius: 999px; background: var(--marca-suave); font-size: 13px; }
+  .etiquetas span.origen { background: var(--marca); color: #fff; }
+  .fuente { margin-top: 10px; font-size: 12px; color: var(--tinta-tenue); }
+  .foto img { width: 100%; border-radius: 10px; }
+
+  /* ---------- Detalle plegable ---------- */
+  details { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 12px; margin-bottom: 10px; }
+  summary { cursor: pointer; padding: 14px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 20px; color: var(--marca); }
+  details[open] summary::after { content: "−"; }
+  summary .sub { font-weight: 400; color: var(--tinta-tenue); font-size: 13px; margin-left: 8px; }
+  .dentro { padding: 0 18px 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th { font-weight: 600; color: var(--tinta-suave); width: 32%; font-size: 13px; }
+  .genes code { display: inline-block; font: 13px ui-monospace, monospace; padding: 2px 8px; margin: 2px 3px 2px 0; border-radius: 6px; background: var(--ok-suave); }
+  .genes code.falta { background: transparent; border: 1px dashed var(--sin); color: var(--tinta-tenue); }
+  figure { margin: 12px 0 0; } figure img { width: 100%; border-radius: 8px; border: 1px solid var(--linea); }
+  figcaption { font-size: 12.5px; color: var(--tinta-tenue); margin-top: 6px; }
+  dl.glosario dt { font-weight: 700; margin-top: 10px; } dl.glosario dd { margin: 2px 0 0; color: var(--tinta-suave); }
+
+  footer { margin-top: 28px; font-size: 12px; color: var(--tinta-tenue); text-align: center; }
+
+  @media (max-width: 620px) {
+    .heroe-grid { grid-template-columns: 1fr; }
+    .confianza { text-align: left; }
+    .especie { font-size: 24px; }
+  }
+  @media print {
+    details { break-inside: avoid; }
+    details:not([open]) .dentro { display: block; }
+  }
+</style>
+</head>
+<body>
+<main class="hoja">
+
+{# ===================== Barra superior ===================== #}
+<div class="barra-sup">
+  <div class="logo">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="14" rx="7" fill="#2a78d6"/><circle cx="11" cy="16" r="2" fill="#fff"/><circle cx="18" cy="14" r="1.5" fill="#fff"/><path d="M28 16c2 0 3-2 3-2M4 16c-2 0-3 2-3 2" stroke="#2a78d6" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    SolanaScan
+  </div>
+  <div class="datos-sup">
+    <span>Reporte del {{ r.fecha_reporte }}</span>
+    {% set clase_corrida = {'válida': 'ok', 'no confiable': 'mal'}.get(r.corrida.estado, 'aviso') %}
+    <span class="chip {{ clase_corrida }}">
+      {{ {'ok': '✔', 'mal': '✖'}.get(clase_corrida, '!') }} Corrida {{ r.corrida.estado }}
+    </span>
+  </div>
+</div>
+
+{# ===================== Resultado principal ===================== #}
+{% set conf = r.identificacion.confianza %}
+<section class="heroe {{ conf }}">
+  <div class="heroe-grid">
+    <div>
+      <div class="etiqueta-muestra">Muestra {{ r.muestra }}</div>
+      <div class="especie">
+        {% if r.identificacion.especie %}<em>{{ r.identificacion.especie }}</em>{% else %}Especie no determinada{% endif %}
+      </div>
+      <div class="patovar">
+        {% if r.virulencia.patovar %}patovar <strong>{{ r.virulencia.patovar }}</strong>
+        {% elif r.virulencia.patovar_determinado %}sin patovar (coincide con el perfil de la especie)
+        {% else %}patovar no determinado{% endif %}
+      </div>
+      {% if r.conocimiento %}
+      <div class="enfermedad">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 6-14 15-14-1 9-7 15-15 14Z" fill="#7cc47c"/><path d="M5 19 13 11" stroke="#2f7a2f" stroke-width="1.6"/><circle cx="12" cy="10" r="1.6" fill="#8a5a1a"/><circle cx="15" cy="13" r="1.2" fill="#8a5a1a"/></svg>
+        {{ r.conocimiento.enfermedad }}
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="confianza">
+      <div class="titulo">Confianza</div>
+      <div class="nivel"><span class="icono {{ conf }}">{{ {'alta': '✔', 'media': '!', 'baja': '✖'}[conf] }}</span>{{ conf | capitalize }}</div>
+      <div class="segmentos">
+        <span class="lleno"></span>
+        <span class="{{ 'lleno' if conf in ['media', 'alta'] }}"></span>
+        <span class="{{ 'lleno' if conf == 'alta' }}"></span>
+      </div>
+      <div class="segmentos-txt"><span>baja</span><span>media</span><span>alta</span></div>
+    </div>
+
+    <p class="frase">
+      {% if r.identificacion.especie %}
+        La muestra <strong>{{ r.muestra }}</strong>{% if r.metadatos %} ({{ r.metadatos.hospedante_origen }}, {{ r.metadatos.municipio }}){% endif %}
+        corresponde, con confianza <strong>{{ conf }}</strong>, a <em>{{ r.identificacion.especie }}</em>{% if r.virulencia.patovar %} pv. {{ r.virulencia.patovar }}{% endif %}{% if r.conocimiento %}, que causa {{ r.conocimiento.enfermedad | lower }}{% endif %}.
+      {% else %}
+        {{ r.frase }}
+      {% endif %}
+    </p>
+  </div>
+</section>
+
+{% if r.datos_incompletos %}
+<div class="incompletos">
+  <div class="titulo"><span class="icono aviso">!</span>Reporte con datos incompletos</div>
+  <p style="margin:6px 0 0;font-size:14px">El análisis siguió con la información disponible. La confianza tiene en cuenta lo que faltó.</p>
+  <ul>{% for problema in r.datos_incompletos %}<li>{{ problema }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+{% if r.advertencias %}
+<div class="avisos">
+  {% for aviso in r.advertencias %}
+    {% set grave = 'no son confiables' in aviso or 'No se pudo asignar' in aviso %}
+    <div class="alerta{{ ' grave' if grave }}"><span class="icono {{ 'mal' if grave else 'aviso' }}">!</span><span>{{ aviso }}</span></div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{# ===================== Evidencias en tarjetas ===================== #}
+{% set t = r.tarjetas %}
+{% set iconos = {'ok': '✔', 'aviso': '!', 'mal': '✖', 'sin_datos': '–'} %}
+<h2><span class="num">1</span> ¿En qué se basa?</h2>
+<div class="tarjetas">
+  <div class="tarjeta {{ t.ani.estado }}">
+    <div class="nombre">Genoma completo (ANI)</div>
+    <div class="pista">¿Qué tan parecido es a la referencia?</div>
+    <div class="valor">{{ t.ani.valor }}</div>
+    <div class="medidor"><div class="relleno" style="width: {{ t.ani.barra }}%"></div><div class="marca" style="left: {{ t.ani.umbral }}%" title="Umbral {{ r.umbrales.ani | coma(0) }} %"></div></div>
+    <div class="medidor-txt"><span>80 %</span><span>umbral {{ r.umbrales.ani | coma(0) }} %</span><span>100 %</span></div>
+    <div class="estado"><span class="icono {{ t.ani.estado }}">{{ iconos[t.ani.estado] }}</span>{{ t.ani.texto }}</div>
+  </div>
+
+  <div class="tarjeta {{ t.genes.estado }}">
+    <div class="nombre">Genes marcadores (BLAST)</div>
+    <div class="pista">¿Qué genes tiene y con qué referencia encajan?</div>
+    <div class="valor">{{ t.genes.valor }}</div>
+    <div class="puntos">{% for si in t.genes.puntos %}<span class="{{ 'si' if si }}"></span>{% endfor %}</div>
+    <div class="estado"><span class="icono {{ t.genes.estado }}">{{ iconos[t.genes.estado] }}</span>{{ t.genes.texto }}</div>
+  </div>
+
+  <div class="tarjeta {{ t.arbol.estado }}">
+    <div class="nombre">Árbol filogenético</div>
+    <div class="pista">¿Con quién se agrupa y qué tan seguro es?</div>
+    <div class="valor">{{ t.arbol.valor }}<span style="font-size:13px;font-weight:400;color:var(--tinta-tenue)"> bootstrap</span></div>
+    <div class="medidor"><div class="relleno" style="width: {{ t.arbol.barra }}%"></div><div class="marca" style="left: {{ t.arbol.umbral }}%"></div></div>
+    <div class="medidor-txt"><span>0</span><span>mínimo {{ r.umbrales.bootstrap }}</span><span>100</span></div>
+    <div class="estado"><span class="icono {{ t.arbol.estado }}">{{ iconos[t.arbol.estado] }}</span>{{ t.arbol.texto }}</div>
+  </div>
+
+  <div class="tarjeta {{ t.patovar.estado }}">
+    <div class="nombre">Genes de virulencia</div>
+    <div class="pista">¿A qué patovar se parece? (Jaccard)</div>
+    <div class="valor">{{ t.patovar.valor }}</div>
+    <div class="medidor"><div class="relleno" style="width: {{ t.patovar.barra }}%"></div><div class="marca" style="left: {{ t.patovar.umbral }}%"></div></div>
+    <div class="medidor-txt"><span>0</span><span>mínimo {{ r.umbrales.jaccard | coma(1) }}</span><span>1</span></div>
+    <div class="estado"><span class="icono {{ t.patovar.estado }}">{{ iconos[t.patovar.estado] }}</span>{{ t.patovar.texto }}</div>
+  </div>
+</div>
+
+{# ===================== Qué hacer ===================== #}
+{% if r.conocimiento %}
+<h2><span class="num">2</span> ¿Qué hacer?</h2>
+<div class="manejo">
+  <div class="caja">
+    <h3>🌱 Recomendaciones de manejo</h3>
+    <ul class="lista-check">{% for paso in r.conocimiento.manejo %}<li>{{ paso | capitalize }}</li>{% endfor %}</ul>
+  </div>
+  <div class="caja">
+    <h3>🔍 Síntomas que se pueden observar</h3>
+    <p style="margin:0">{{ r.conocimiento.sintomas }}</p>
+    <h3 style="margin-top:14px">🍅 Hospedantes conocidos</h3>
+    <div class="etiquetas">
+      {% for h in r.conocimiento.hospedantes %}
+        <span class="{{ 'origen' if r.metadatos and h == r.metadatos.hospedante_origen }}">{{ h }}{{ ' · esta muestra' if r.metadatos and h == r.metadatos.hospedante_origen }}</span>
+      {% endfor %}
+    </div>
+    {% if r.conocimiento.foto %}
+    <figure class="foto"><img src="{{ r.conocimiento.foto }}" alt="Síntomas de {{ r.conocimiento.enfermedad }}"><figcaption>{{ r.conocimiento.licencia_foto }}</figcaption></figure>
+    {% endif %}
+    <div class="fuente">Fuente: {{ r.conocimiento.fuente }}</div>
+  </div>
+</div>
+{% endif %}
+
+{# ===================== Detalle para quien quiera revisar ===================== #}
+<h2><span class="num">{{ 3 if r.conocimiento else 2 }}</span> Para revisar en detalle</h2>
+
+<details>
+  <summary><span>Motivo de la confianza<span class="sub">cómo se combinaron las evidencias</span></span></summary>
+  <div class="dentro"><p style="margin:0">{{ r.identificacion.motivo }}.</p></div>
+</details>
+
+<details>
+  <summary><span>Evidencias completas<span class="sub">valores, referencias y árbol</span></span></summary>
+  <div class="dentro">
+    <table>
+      <tr><th>ANI</th><td>
+        {% set a = r.evidencias.ani %}
+        {% if a %}{{ a.ani | coma }} % con {{ a.id_referencia }} (<em>{{ a.especie }}</em>).
+          Siguiente especie{% if a.siguiente_especie %}: <em>{{ a.siguiente_especie }}</em>{% endif %}, margen {{ a.margen | coma }} puntos.
+          Fracción del genoma usada: {{ (a.fraccion_mapeada * 100) | coma(0) }} %.
+        {% else %}Sin datos de ANI.{% endif %}
+      </td></tr>
+      <tr><th>Genes marcadores</th><td>
+        {% set g = r.evidencias.genes %}
+        {% if g %}{% if g.genes_encajan %}{{ g.genes_encajan }} encajan con {{ g.referencia_genes }}.{% endif %}
+          {% if g.genes_faltantes %}La muestra no tiene {{ g.genes_faltantes }}, que la referencia sí tiene: por eso la confianza no puede ser alta.{% endif %}
+          <br><span style="color:var(--tinta-tenue)">Mejor resultado de cada gen: {{ g.detalle }}</span>
+        {% else %}Sin resultados de genes marcadores.{% endif %}
+      </td></tr>
+      <tr><th>Árbol</th><td>
+        {% set a3 = r.evidencias.arbol %}
+        {% if a3 and a3.vecino %}Vecino más cercano: {{ a3.vecino }} (<em>{{ a3.especie_vecino }}</em>), bootstrap {{ a3.bootstrap | coma(0) }}.
+        {% else %}La muestra no está en el árbol.{% endif %}
+      </td></tr>
+    </table>
+    {% if imagen_arbol %}
+    <figure>
+      <img src="{{ imagen_arbol }}" alt="Árbol filogenético con la muestra {{ r.muestra }} resaltada en rojo">
+      <figcaption>La muestra {{ r.muestra }} aparece en rojo, entre las referencias de su género (con su especie) y las otras muestras (en gris).
+        Los números son el bootstrap de cada grupo.</figcaption>
+    </figure>
+    {% endif %}
+    {% if r.cercanas %}
+    <table class="detalle">
+      <tr><th>Referencias más cercanas</th><th>ANI</th><th>Distancia en el árbol</th></tr>
+      {% for c in r.cercanas %}<tr><td>{{ c.referencia }}</td><td>{{ c.ani | coma }} %</td><td>{% if c.distancia is not none %}{{ c.distancia | coma(4) }}{% else %}—{% endif %}</td></tr>{% endfor %}
+    </table>
+    {% endif %}
+  </div>
+</details>
+
+<details>
+  <summary><span>Genes de virulencia<span class="sub">{{ r.virulencia.genes | length }} encontrados</span></span></summary>
+  <div class="dentro genes">
+    {% if r.virulencia.genes | length > 30 %}
+      <p style="margin:0 0 6px">De los perfiles de patovar, encontrados en la muestra:</p>
+      {% for gen in r.virulencia.genes_clave %}<code>{{ gen }}</code>{% else %}Ninguno.{% endfor %}
+      <details style="margin-top:10px"><summary><span>Todos los genes candidatos<span class="sub">{{ r.virulencia.genes | length }}</span></span></summary>
+        <div class="dentro">{% for gen in r.virulencia.genes %}<code>{{ gen }}</code>{% endfor %}</div>
+      </details>
+    {% else %}
+      <p style="margin:0 0 6px">Encontrados en la muestra:</p>
+      {% for gen in r.virulencia.genes %}<code>{{ gen }}</code>{% else %}Ninguno.{% endfor %}
+    {% endif %}
+    {% if r.virulencia.genes_faltantes and r.virulencia.patovar_determinado %}
+      <p style="margin:12px 0 6px">Del perfil más parecido, pero ausentes en la muestra:</p>
+      {% for gen in r.virulencia.genes_faltantes.split(', ') %}<code class="falta">{{ gen }}</code>{% endfor %}
+    {% endif %}
+  </div>
+</details>
+
+{% if r.metadatos %}
+<details>
+  <summary><span>Datos de la muestra<span class="sub">origen y secuenciación</span></span></summary>
+  <div class="dentro">
+    <table>
+      <tr><th>Hospedante de origen</th><td>{{ r.metadatos.hospedante_origen }}</td></tr>
+      <tr><th>Municipio</th><td>{{ r.metadatos.municipio }}</td></tr>
+      <tr><th>Fecha de la muestra</th><td>{{ r.metadatos.fecha }}</td></tr>
+      <tr><th>Plataforma de secuenciación</th><td>{{ r.metadatos.plataforma }}</td></tr>
+    </table>
+  </div>
+</details>
+{% endif %}
+
+<details>
+  <summary><span>Controles de la corrida<span class="sub">corrida {{ r.corrida.estado }}</span></span></summary>
+  <div class="dentro"><ul style="margin:0;padding-left:18px">{% for motivo in r.corrida.motivos %}<li>{{ motivo }}</li>{% endfor %}</ul></div>
+</details>
+
+<details>
+  <summary><span>¿Cómo leer este reporte?<span class="sub">glosario</span></span></summary>
+  <div class="dentro">
+    <dl class="glosario">
+      <dt>ANI (identidad nucleotídica promedio)</dt>
+      <dd>Porcentaje promedio de bases idénticas entre el genoma de la muestra y el de una referencia. Un valor de {{ r.umbrales.ani | coma(0) }} % o más se considera la misma especie (Jain et al., 2018, <em>Nature Communications</em> 9:5114).</dd>
+      <dt>Genes marcadores (BLAST)</dt>
+      <dd>Se compara un gen a la vez (<em>gyrB</em>, <em>rpoD</em>, <em>rpoB</em>) con una base de datos. Si todos apuntan a la misma especie, la evidencia es más fuerte.</dd>
+      <dt>Árbol filogenético y bootstrap</dt>
+      <dd>El árbol agrupa las secuencias por parentesco. El bootstrap dice en cuántas de cada 100 repeticiones apareció ese grupo; desde {{ r.umbrales.bootstrap }} se considera confiable.</dd>
+      <dt>Patovar e índice de Jaccard</dt>
+      <dd>Un patovar es un grupo dentro de la especie definido por la planta que ataca y la enfermedad que causa. Se estima comparando los genes de virulencia con perfiles conocidos: el índice de Jaccard va de 0 (nada en común) a 1 (idénticos).</dd>
+      <dt>Confianza</dt>
+      <dd><strong>Alta:</strong> las tres evidencias coinciden. <strong>Media:</strong> el ANI pasa pero una evidencia discrepa. <strong>Baja:</strong> el ANI no pasa o las evidencias no coinciden.</dd>
+    </dl>
+  </div>
+</details>
+
+<footer>
+  Generado por SolanaScan a partir de resultados bioinformáticos ya procesados (ANI, BLAST, virulencia y árbol).<br>
+  Este reporte apoya, pero no reemplaza, el diagnóstico de un laboratorio de fitopatología.
+</footer>
+
+</main>
+</body>
+</html>

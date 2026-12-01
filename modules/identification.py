@@ -139,3 +139,33 @@ def identificar(carpeta_corrida, id_muestra, ruta_referencias_csv, n_cercanas=10
     comprobar_ids_ani(df_ani, df_referencias, [id_muestra])
     cercanas = elegir_referencias_cercanas(df_ani, id_muestra, n_cercanas)
     return {"ani": ruta_ani, "referencias_cercanas": cercanas}
+
+def identificar_varias(carpeta_corrida, ids_muestras, ruta_referencias_csv, hilos=4):
+    """
+    Como identificar, pero con varias muestras a la vez (fastANI --ql).
+
+    Así todas las muestras quedan en un solo ani.tsv y la segunda no pisa a la primera
+    (era una de las "decisiones pendientes" del LEEME de la corrida de ejemplo).
+    Devuelve {id_muestra: [referencias cercanas]}.
+    """
+    carpeta = Path(carpeta_corrida)
+    consultas = [f"{DIR_GENOMAS}/{id_muestra}{EXT_FASTA}" for id_muestra in ids_muestras]
+    for consulta in consultas:
+        if not (carpeta / consulta).exists():
+            raise FileNotFoundError(f"No existe el genoma de la muestra: {carpeta / consulta}")
+    (carpeta / "lista_muestras.txt").write_text("\n".join(consultas) + "\n", encoding="utf-8")
+
+    df_referencias = cargar_referencias(ruta_referencias_csv)
+    lista = escribir_lista_referencias(carpeta)
+    orden = ["fastANI", "--ql", "lista_muestras.txt", "--rl", lista.name,
+             "-o", "ani.tsv", "-t", str(hilos)]
+    try:
+        subprocess.run(orden, cwd=carpeta, capture_output=True, text=True, check=True)
+    except FileNotFoundError:
+        raise RuntimeError("No se encontró fastANI. ¿Está instalado y en el PATH?")
+    except subprocess.CalledProcessError as error:
+        raise RuntimeError(f"fastANI falló (código {error.returncode}):\n{error.stderr}") from error
+
+    df_ani = leer_ani(carpeta / "ani.tsv")
+    comprobar_ids_ani(df_ani, df_referencias, ids_muestras)
+    return {id_muestra: elegir_referencias_cercanas(df_ani, id_muestra) for id_muestra in ids_muestras}

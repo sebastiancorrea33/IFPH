@@ -1,0 +1,3 @@
+id_control,tipo,especie_esperada,patovar_esperado
+CTRL_POS,positivo,Xanthomonas euvesicatoria,euvesicatoria
+CTRL_NEG,negativo,,

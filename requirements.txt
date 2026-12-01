@@ -1,2 +1,8 @@
-biopython==1.88
-pytest==9.2.0
+pandas
+biopython
+matplotlib
+seaborn
+jinja2
+pytest
+jupyter
+streamlit

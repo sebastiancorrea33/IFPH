@@ -1,0 +1,21 @@
+muestra	gen	pct_identidad	pct_cobertura	producto	base_datos
+M01	hrpG	99.10	100.00	regulador de la isla hrp	VFDB_simulado
+M01	hrpX	98.85	100.00	regulador de la isla hrp	VFDB_simulado
+M01	xopD	97.40	99.20	efector tipo III	VFDB_simulado
+M01	avrXv3	98.10	100.00	efector tipo III	VFDB_simulado
+M01	xopJ4	96.75	98.60	efector tipo III	VFDB_simulado
+M02	hrpL	99.50	100.00	factor sigma de la isla hrp	VFDB_simulado
+M02	avrPto	99.20	100.00	efector tipo III	VFDB_simulado
+M02	avrPtoB	98.90	100.00	efector tipo III	VFDB_simulado
+M02	hopM1	97.80	99.10	efector tipo III	VFDB_simulado
+M02	cfa6	98.30	100.00	síntesis de coronatina	VFDB_simulado
+M03	hrpG	98.20	100.00	regulador de la isla hrp	VFDB_simulado
+M03	hrpX	97.95	100.00	regulador de la isla hrp	VFDB_simulado
+M03	avrBs2	96.10	99.40	efector tipo III	VFDB_simulado
+M03	xopQ	88.40	42.00	efector tipo III	VFDB_simulado
+M04	hrpL	86.20	91.00	factor sigma de la isla hrp	VFDB_simulado
+CTRL_POS	hrpG	99.60	100.00	regulador de la isla hrp	VFDB_simulado
+CTRL_POS	hrpX	99.40	100.00	regulador de la isla hrp	VFDB_simulado
+CTRL_POS	xopD	99.10	100.00	efector tipo III	VFDB_simulado
+CTRL_POS	avrBs1	98.70	100.00	efector tipo III	VFDB_simulado
+CTRL_POS	avrBs2	99.00	100.00	efector tipo III	VFDB_simulado

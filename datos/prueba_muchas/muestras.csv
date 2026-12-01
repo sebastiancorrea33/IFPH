@@ -1,0 +1,23 @@
+id_muestra,genoma,lecturas_r1,lecturas_r2,plataforma,fecha,hospedante_origen,municipio,origen_publico
+M01,datos/muestras/M01.fasta,,,Illumina,2026-11-30,tomate,,NCBI GCF_002966555.1 (Pseudomonas syringae pv. tomato B13-200); host BioSample: Solanum lycopersicum cv. Brillante
+M02,datos/muestras/M02.fasta,,,Illumina,2026-11-30,,,NCBI GCF_000192045.2 (Xanthomonas euvesicatoria 91-118); host BioSample: sin dato
+M03,datos/muestras/M03.fasta,,,Illumina,2026-11-30,tomate,,NCBI GCF_001908775.1 (Xanthomonas hortorum pv. gardneri ICMP 7383); host BioSample: Solanum lycopersicum
+M04,datos/muestras/M04_ensamblado.fasta,,,Illumina,2026-11-30,kiwi,,"ENA SRR5196181 (P. syringae pv. actinidiae NZ43), ensamblado por ifph.py el 2026-11-30"
+M05,datos/muestras/M05.fasta,,,Illumina,2026-11-30,tomate,,NCBI GCF_003701175.1 (Pseudomonas syringae pv. tomato ICMP 7230); host BioSample: Solanum lycopersicum
+M06,datos/muestras/M06.fasta,,,Illumina,2026-11-30,tomate,,NCBI GCF_003701235.1 (Pseudomonas syringae pv. tomato ICMP 4263); host BioSample: Solanum lycopersicum
+M07,datos/muestras/M07.fasta,,,Illumina,2026-11-30,tomate,,NCBI GCF_003702935.1 (Pseudomonas syringae pv. tomato ICMP 2841); host BioSample: Solanum lycopersicum
+M08,datos/muestras/M08.fasta,,,Illumina,2026-11-30,tomate,,NCBI GCF_949769235.1 (Pseudomonas syringae pv. tomato DAPP-PG 215); host BioSample: Solanum lycopersicum
+M09,datos/muestras/M09.fasta,,,Illumina,2026-11-30,pimentón,,NCBI GCF_020879655.1 (Xanthomonas euvesicatoria pv. euvesicatoria Xcv DC 97 P1A); host BioSample: pepper
+M10,datos/muestras/M10.fasta,,,Illumina,2026-11-30,pimentón,,NCBI GCF_020879745.1 (Xanthomonas euvesicatoria pv. euvesicatoria Xcv DC 96-3); host BioSample: pepper
+M11,datos/muestras/M11.fasta,,,Illumina,2026-11-30,pimentón,,NCBI GCF_020879775.1 (Xanthomonas euvesicatoria pv. euvesicatoria Xcv DC 96-1); host BioSample: pepper
+M12,datos/muestras/M12.fasta,,,Illumina,2026-11-30,tomate,,NCBI GCF_003136175.1 (Xanthomonas euvesicatoria NI38); host BioSample: Solanum lycopersicum
+M13,datos/muestras/M13.fasta,,,Illumina,2026-11-30,tomate,,NCBI GCF_003992855.1 (Xanthomonas vesicatoria BRIP38861); host BioSample: Solanum lycopersicum
+M14,datos/muestras/M14.fasta,,,Illumina,2026-11-30,Solanum peruvianum,,NCBI GCF_003992865.1 (Xanthomonas vesicatoria BRIP38864); host BioSample: Solanum peruvianum
+M15,datos/muestras/M15.fasta,,,Illumina,2026-11-30,tomate,,NCBI GCF_001009585.1 (Xanthomonas hortorum pv. gardneri SM182-10); host BioSample: tomato
+M16,datos/muestras/M16.fasta,,,Illumina,2026-11-30,tomate,,NCBI GCF_001009535.1 (Xanthomonas hortorum pv. gardneri SM177-10); host BioSample: tomato
+M17,datos/muestras/M17.fasta,,,Illumina,2026-11-30,,,NCBI GCF_015471385.1 (Pseudomonas cichorii MAFF 301764); host BioSample: sin dato
+M18,datos/muestras/M18.fasta,,,Illumina,2026-11-30,,,NCBI GCF_015471405.1 (Pseudomonas cichorii MAFF 302096); host BioSample: sin dato
+M19,datos/muestras/M19.fasta,,,Illumina,2026-11-30,kiwi,,NCBI GCF_002024285.1 (Pseudomonas syringae pv. actinidiae CRAFRU 12.29); host BioSample: Actinidia deliciosa
+M20,datos/muestras/M20.fasta,,,Illumina,2026-11-30,Pyrus,,NCBI GCF_001535725.1 (Pseudomonas syringae pv. syringae 2340); host BioSample: Pyrus
+CTRL_POS,datos/muestras/CTRL_POS.fasta,,,Illumina,2026-11-30,tomate,,NCBI GCF_041379965.2 (Pseudomonas syringae pv. tomato GM 113); host BioSample: tomato
+CTRL_NEG,datos/muestras/CTRL_NEG.fasta,,,Illumina,2026-11-30,,,NCBI GCF_000005845.2 (Escherichia coli K-12 MG1655 MG1655); host BioSample: sin dato

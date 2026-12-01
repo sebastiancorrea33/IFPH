@@ -173,3 +173,61 @@ def correr_gtotree(carpeta_genomas, carpeta_salida, conjunto="Gammaproteobacteri
     if not alineamiento.exists():
         raise RuntimeError(f"GToTree terminó pero no dejó {alineamiento}. Final de {registro}:\n{_final_del_registro()}")
     return alineamiento
+
+
+def arbol_mlsa(genes_por_genoma, carpeta_trabajo, genes, hilos=1, bootstrap=1000,
+               iqtree=EJECUTABLE_IQTREE, mafft="mafft", modelo="MFP"):
+    """
+    Árbol MLSA: alinea cada gen marcador con MAFFT, concatena y corre IQ-TREE.
+
+    genes_por_genoma: {id_genoma: {gen: secuencia}}. Solo entran los genomas que tienen
+    TODOS los genes (concatenar_alineamientos lo exige). Devuelve (newick, excluidos).
+    """
+    carpeta = Path(carpeta_trabajo)
+    carpeta.mkdir(parents=True, exist_ok=True)
+    completos = {g: s for g, s in genes_por_genoma.items() if all(gen in s for gen in genes)}
+    excluidos = sorted(set(genes_por_genoma) - set(completos))
+    if len(completos) < 4:
+        raise ValueError(f"El árbol necesita al menos 4 genomas con los {len(genes)} genes; hay {len(completos)}.")
+
+    alineamientos = []
+    for gen in genes:
+        entrada = escribir_fasta({g: s[gen] for g, s in completos.items()}, carpeta / f"{gen}.fasta")
+        alineado = correr_mafft(entrada, carpeta / f"{gen}.aln", mafft=mafft)
+        alineamientos.append(leer_fasta(alineado))
+    concatenado = escribir_fasta(concatenar_alineamientos(alineamientos), carpeta / "mlsa.aln")
+    arbol = correr_iqtree(concatenado, carpeta / "mlsa", iqtree=iqtree, hilos=hilos,
+                          modelo=modelo, bootstrap=bootstrap)
+    return Path(arbol).read_text(), excluidos
+
+
+def enraizar_punto_medio(newick):
+    """
+    Enraiza el árbol en el punto medio y conserva los valores de apoyo en su lugar.
+
+    IQ-TREE entrega un árbol SIN raíz y lo escribe colgado del primer taxón. Así, el clado
+    de ese taxón queda en la raíz, sin valor de bootstrap, y el "vecino" de las muestras
+    cercanas sale mal (T12). El punto medio pone la raíz a mitad del camino más largo entre
+    dos hojas (aquí, entre Pseudomonas y Xanthomonas).
+
+    Biopython mueve los largos de rama al reenraizar, pero no los apoyos. Por eso se guarda
+    el apoyo de cada bipartición (las dos mitades de hojas que separa una rama) y después
+    se devuelve a la rama que separa las mismas hojas.
+    """
+    arbol = Phylo.read(StringIO(newick), "newick")
+    todas = frozenset(hoja.name for hoja in arbol.get_terminals())
+    apoyos = {}
+    for clado in arbol.get_nonterminals():
+        if clado.confidence is not None:
+            hojas = frozenset(hoja.name for hoja in clado.get_terminals())
+            apoyos[hojas] = clado.confidence
+            apoyos[todas - hojas] = clado.confidence   # la misma rama vista desde el otro lado
+
+    arbol.root_at_midpoint()
+    for clado in arbol.get_nonterminals():
+        hojas = frozenset(hoja.name for hoja in clado.get_terminals())
+        clado.confidence = apoyos.get(hojas)          # la raíz (todas las hojas) queda sin apoyo
+
+    salida = StringIO()
+    Phylo.write(arbol, salida, "newick", format_confidence="%.0f")
+    return salida.getvalue().strip()
