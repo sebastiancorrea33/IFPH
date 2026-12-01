@@ -1,0 +1,7 @@
+id_muestra,genoma,lecturas_r1,lecturas_r2,plataforma,fecha,hospedante_origen,municipio,origen_publico
+M01,datos/muestras/M01.fasta,,,Illumina,2026-11-30,tomate,,NCBI GCF_002966555.1 (P. syringae pv. tomato B13-200)
+M02,datos/muestras/M02.fasta,,,Illumina,2026-11-30,tomate,,NCBI GCF_000192045.2 (X. euvesicatoria 91-118)
+M03,datos/muestras/M03.fasta,,,Illumina,2026-11-30,tomate,,NCBI GCF_001908775.1 (X. hortorum pv. gardneri ICMP 7383)
+M04,,datos/muestras/SRR5196181/M04_R1.fastq.gz,datos/muestras/SRR5196181/M04_R2.fastq.gz,Illumina,2026-11-30,kiwi,,ENA SRR5196181 (P. syringae pv. actinidiae NZ43)
+CTRL_POS,datos/muestras/CTRL_POS.fasta,,,Illumina,2026-11-30,tomate,,NCBI GCF_041379965.2 (P. syringae pv. tomato GM 113)
+CTRL_NEG,datos/muestras/CTRL_NEG.fasta,,,Illumina,2026-11-30,,,NCBI GCF_000005845.2 (E. coli K-12 MG1655)

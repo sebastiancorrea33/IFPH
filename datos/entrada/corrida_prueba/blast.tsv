@@ -1,0 +1,30 @@
+M01|gyrB	sim|SIM_000101	99.71	1380	100	0.0	2532	Xanthomonas euvesicatoria str. SIM-85
+M01|gyrB	sim|SIM_000102	97.10	1380	100	0.0	2390	Xanthomonas vesicatoria str. SIM-11
+M01|gyrB	sim|SIM_000103	95.80	1380	99	0.0	2290	Xanthomonas hortorum pv. gardneri str. SIM-44
+M01|rpoD	sim|SIM_000201	99.88	1890	100	0.0	3473	Xanthomonas perforans str. SIM-91
+M01|rpoD	sim|SIM_000202	99.52	1890	100	0.0	3441	Xanthomonas euvesicatoria str. SIM-85
+M01|rpoD	sim|SIM_000203	96.40	1890	100	0.0	3190	Xanthomonas vesicatoria str. SIM-11
+M01|rpoB	sim|SIM_000301	99.65	4050	100	0.0	7395	Xanthomonas euvesicatoria str. SIM-85
+M01|rpoB	sim|SIM_000302	98.02	4050	100	0.0	7100	Xanthomonas vesicatoria str. SIM-11
+M02|gyrB	sim|SIM_000401	99.93	2412	100	0.0	4450	Pseudomonas syringae pv. tomato str. SIM-3000
+M02|gyrB	sim|SIM_000402	96.21	2412	100	0.0	4110	Pseudomonas syringae pv. syringae str. SIM-B728
+M02|rpoD	sim|SIM_000501	99.80	1851	100	0.0	3410	Pseudomonas syringae pv. tomato str. SIM-3000
+M02|rpoD	sim|SIM_000502	90.12	1851	98	0.0	2780	Pseudomonas cichorii str. SIM-12
+M02|rpoB	sim|SIM_000601	99.75	4074	100	0.0	7510	Pseudomonas syringae pv. tomato str. SIM-3000
+M02|rpoB	sim|SIM_000602	97.33	4074	100	0.0	7210	Pseudomonas syringae pv. syringae str. SIM-B728
+M03|gyrB	sim|SIM_000701	99.20	1380	100	0.0	2501	Xanthomonas vesicatoria str. SIM-11
+M03|gyrB	sim|SIM_000702	97.05	1380	100	0.0	2388	Xanthomonas euvesicatoria str. SIM-85
+M03|rpoD	sim|SIM_000801	98.95	1890	100	0.0	3400	Xanthomonas vesicatoria str. SIM-11
+M03|rpoD	sim|SIM_000802	96.31	1890	100	0.0	3185	Xanthomonas euvesicatoria str. SIM-85
+M03|rpoB	sim|SIM_000901	98.81	4050	100	0.0	7290	Xanthomonas euvesicatoria str. SIM-85
+M03|rpoB	sim|SIM_000902	98.64	4050	100	0.0	7262	Xanthomonas vesicatoria str. SIM-11
+M04|gyrB	sim|SIM_001001	93.10	2412	98	0.0	3880	Pseudomonas fluorescens str. SIM-F5
+M04|gyrB	sim|SIM_001002	92.40	2412	98	0.0	3820	Pseudomonas putida str. SIM-KT
+M04|rpoD	sim|SIM_001101	91.02	1851	97	0.0	2910	Pseudomonas sp. SIM-X7
+M04|rpoD	sim|SIM_001102	90.60	1851	97	0.0	2880	Pseudomonas fluorescens str. SIM-F5
+M04|rpoB	sim|SIM_001201	90.23	4074	99	0.0	6230	Pseudomonas putida str. SIM-KT
+M04|rpoB	sim|SIM_001202	82.15	1630	40	3e-150	1820	Pseudomonas cichorii str. SIM-12
+CTRL_POS|gyrB	sim|SIM_001301	99.93	1380	100	0.0	2541	Xanthomonas euvesicatoria str. SIM-85
+CTRL_POS|rpoD	sim|SIM_001401	99.90	1890	100	0.0	3478	Xanthomonas euvesicatoria str. SIM-85
+CTRL_POS|rpoB	sim|SIM_001501	99.88	4050	100	0.0	7420	Xanthomonas euvesicatoria str. SIM-85
+CTRL_NEG|gyrB	sim|SIM_001601	78.40	610	35	2e-45	410	Bacillus subtilis str. SIM-168

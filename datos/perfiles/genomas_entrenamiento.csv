@@ -1,0 +1,38 @@
+accesion,especie,patovar,cepa,uso,origen_etiqueta
+GCF_000765305.1,Pseudomonas syringae,tomato,NYS-T1,perfil,taxón NCBI pv. tomato
+GCF_001401135.1,Pseudomonas syringae,tomato,ICMP 2844,perfil,taxón NCBI pv. tomato
+GCF_001518465.1,Pseudomonas syringae,tomato,A9,perfil,taxón NCBI pv. tomato
+GCF_001518695.1,Pseudomonas syringae,tomato,407,perfil,taxón NCBI pv. tomato
+GCF_002024925.1,Pseudomonas syringae,tomato,PT23,perfil,taxón NCBI pv. tomato
+GCF_000738515.1,Pseudomonas syringae,syringae,Alf3,comparacion,taxón NCBI pv. syringae
+GCF_000935775.1,Pseudomonas syringae,syringae,41a,comparacion,taxón NCBI pv. syringae
+GCF_001913215.1,Pseudomonas syringae,actinidiae,ICMP 20586,comparacion,taxón NCBI pv. actinidiae
+GCF_001913235.1,Pseudomonas syringae,actinidiae,NZ-47,comparacion,taxón NCBI pv. actinidiae
+GCF_020879135.1,Xanthomonas euvesicatoria,euvesicatoria,Ps-7,perfil,taxón NCBI pv. euvesicatoria
+GCF_020879155.1,Xanthomonas euvesicatoria,euvesicatoria,Xv 79,perfil,taxón NCBI pv. euvesicatoria
+GCF_020879265.1,Xanthomonas euvesicatoria,euvesicatoria,Xv 72,perfil,taxón NCBI pv. euvesicatoria
+GCF_020879635.1,Xanthomonas euvesicatoria,euvesicatoria,Xcv DC 93-9,perfil,taxón NCBI pv. euvesicatoria
+GCF_001854165.1,Xanthomonas euvesicatoria,euvesicatoria,85-10,perfil,taxón NCBI pv. euvesicatoria
+GCF_001976075.1,Xanthomonas euvesicatoria,perforans,CFBP 7293,perfil,BioSample dice perforans
+GCF_003136155.1,Xanthomonas euvesicatoria,perforans,NI1,perfil,BioSample dice perforans
+GCF_017724035.1,Xanthomonas euvesicatoria,alfalfae,CFBP3836,comparacion,taxón NCBI pv. alfalfae
+GCF_002939715.1,Xanthomonas euvesicatoria,citrumelonis,CFBP3371,comparacion,BioSample dice citrumelonis
+GCF_000730305.1,Xanthomonas euvesicatoria,allii,CFBP 6369,comparacion,BioSample dice allii
+GCF_000803145.1,Xanthomonas vesicatoria,,53M,perfil,taxón NCBI X. vesicatoria
+GCF_000803155.1,Xanthomonas vesicatoria,,15b,perfil,taxón NCBI X. vesicatoria
+GCF_001469445.1,Xanthomonas vesicatoria,,LMG 919,perfil,taxón NCBI X. vesicatoria
+GCF_001908815.1,Xanthomonas vesicatoria,,LM159,perfil,taxón NCBI X. vesicatoria
+GCF_003992775.1,Xanthomonas vesicatoria,,DAR26931,perfil,taxón NCBI X. vesicatoria
+GCF_001009285.1,Xanthomonas hortorum,gardneri,SM406-11,perfil,taxón NCBI pv. gardneri
+GCF_001009295.1,Xanthomonas hortorum,gardneri,SM234-10,perfil,taxón NCBI pv. gardneri
+GCF_001009315.1,Xanthomonas hortorum,gardneri,SM413-11,perfil,taxón NCBI pv. gardneri
+GCF_001009325.1,Xanthomonas hortorum,gardneri,SM605-11,perfil,taxón NCBI pv. gardneri
+GCF_001009525.1,Xanthomonas hortorum,gardneri,SM194-10,perfil,taxón NCBI pv. gardneri
+GCF_012922215.1,Xanthomonas hortorum,pelargonii,CFBP2533,comparacion,taxón NCBI pv. pelargonii
+GCF_014338485.1,Xanthomonas hortorum,vitians,LM16734,comparacion,taxón NCBI pv. vitians
+GCF_040202155.2,Xanthomonas hortorum,hederae,WHRI 7734A,comparacion,taxón NCBI pv. hederae
+GCF_018343775.1,Pseudomonas cichorii,,DSM 50259,perfil,taxón NCBI P. cichorii
+GCF_003700275.1,Pseudomonas cichorii,,ICMP 3353,perfil,taxón NCBI P. cichorii
+GCF_003701435.1,Pseudomonas cichorii,,ICMP 6917,perfil,taxón NCBI P. cichorii
+GCF_015471365.1,Pseudomonas cichorii,,MAFF 301184,perfil,taxón NCBI P. cichorii
+GCF_015471425.1,Pseudomonas cichorii,,LMG 2162,perfil,taxón NCBI P. cichorii

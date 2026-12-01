@@ -1,0 +1,12 @@
+# Configuración de Streamlit para este proyecto.
+
+[server]
+# No intentar abrir un navegador al arrancar. En WSL no hay navegador gráfico,
+# y Streamlit abría "lynx" (un navegador de texto) dentro de la terminal, que lo dejaba bloqueado.
+headless = true
+# Tamaño máximo de cada archivo subido, en MB (las lecturas FASTQ pesan cientos de MB). Desde el 2026-12-01 (D51).
+maxUploadSize = 2000
+
+[browser]
+# No enviar estadísticas de uso a Streamlit.
+gatherUsageStats = false

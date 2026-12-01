@@ -1,0 +1,22 @@
+id_muestra,accesion,organismo_ncbi,cepa,etiqueta_esperada
+M01,GCF_002966555.1,Pseudomonas syringae pv. tomato,B13-200,P. syringae pv. tomato
+M02,GCF_000192045.2,Xanthomonas euvesicatoria,91-118,X. euvesicatoria pv. perforans (Torelli et al. 2015)
+M03,GCF_001908775.1,Xanthomonas hortorum pv. gardneri,ICMP 7383,X. hortorum pv. gardneri
+M05,GCF_003701175.1,Pseudomonas syringae pv. tomato,ICMP 7230,P. syringae pv. tomato
+M06,GCF_003701235.1,Pseudomonas syringae pv. tomato,ICMP 4263,P. syringae pv. tomato
+M07,GCF_003702935.1,Pseudomonas syringae pv. tomato,ICMP 2841,P. syringae pv. tomato
+M08,GCF_949769235.1,Pseudomonas syringae pv. tomato,DAPP-PG 215,P. syringae pv. tomato
+M09,GCF_020879655.1,Xanthomonas euvesicatoria pv. euvesicatoria,Xcv DC 97 P1A,X. euvesicatoria pv. euvesicatoria
+M10,GCF_020879745.1,Xanthomonas euvesicatoria pv. euvesicatoria,Xcv DC 96-3,X. euvesicatoria pv. euvesicatoria
+M11,GCF_020879775.1,Xanthomonas euvesicatoria pv. euvesicatoria,Xcv DC 96-1,X. euvesicatoria pv. euvesicatoria
+M12,GCF_003136175.1,Xanthomonas euvesicatoria,NI38,X. euvesicatoria pv. perforans (BioSample)
+M13,GCF_003992855.1,Xanthomonas vesicatoria,BRIP38861,X. vesicatoria
+M14,GCF_003992865.1,Xanthomonas vesicatoria,BRIP38864,X. vesicatoria
+M15,GCF_001009585.1,Xanthomonas hortorum pv. gardneri,SM182-10,X. hortorum pv. gardneri
+M16,GCF_001009535.1,Xanthomonas hortorum pv. gardneri,SM177-10,X. hortorum pv. gardneri
+M17,GCF_015471385.1,Pseudomonas cichorii,MAFF 301764,P. cichorii (no hay referencia de esta especie)
+M18,GCF_015471405.1,Pseudomonas cichorii,MAFF 302096,P. cichorii (no hay referencia de esta especie)
+M19,GCF_002024285.1,Pseudomonas syringae pv. actinidiae,CRAFRU 12.29,P. syringae pv. actinidiae (kiwi)
+M20,GCF_001535725.1,Pseudomonas syringae pv. syringae,2340,P. syringae pv. syringae
+CTRL_POS,GCF_041379965.2,Pseudomonas syringae pv. tomato,GM 113,control positivo
+CTRL_NEG,GCF_000005845.2,Escherichia coli K-12 MG1655,MG1655,control negativo

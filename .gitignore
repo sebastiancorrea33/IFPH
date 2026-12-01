@@ -1,24 +1,33 @@
-.venv/
-venv/
+# Python
 __pycache__/
-*.py[cod]
-*.egg-info/
+*.pyc
+.venv/
+.ipynb_checkpoints/
 .pytest_cache/
-tests/data/
+
+# Resultados generados (se regeneran al correr el programa)
+resultados/*
+!resultados/.gitkeep
+
+# Datos reales del laboratorio: NO se suben a GitHub
+datos/entrada/real/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+
+# IFPH: genomas, lecturas y corridas (pesan; se regeneran con los scripts)
+datos/genomas_referencia/
+datos/muestras/
+corridas/
 results/
+references/
 *.fastq
 *.fastq.gz
-*.fasta
-*.fasta.gz
-*.fa
-*.fa.gz
-*.fq
-*.fq.gz
-*.tmp
-*.log
-references/
-__pycache__/
-.pytest_cache/
-datos_prueba/
-results/*
-!results/.gitkeep
+corridas_log_*.txt
+datos/phibase/*.dmnd
+datos/phibase/*.faa
+datos/perfiles/genomas/
+datos/perfiles/virulencia/
+datos/subidas/

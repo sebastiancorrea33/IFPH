@@ -1,0 +1,5 @@
+id_muestra,plataforma,fecha,hospedante_origen,municipio
+M01,Illumina,2026-10-02,tomate,Rionegro
+M02,Nanopore,2026-10-02,tomate,Marinilla
+M03,PacBio,2026-10-09,pimentón,El Carmen de Viboral
+M04,Illumina,2026-10-09,papa,La Unión
