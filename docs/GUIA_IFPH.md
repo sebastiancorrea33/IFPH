@@ -96,6 +96,19 @@ Probado el 2026-12-01 con M21 y M22 (`datos/prueba_largas/`). Corrida completa: 
 - Resultado: M21 *X. euvesicatoria* pv. perforans y M22 *X. vesicatoria*, las dos con confianza alta. Corrida válida.
 - Los 7 archivos están en `datos/entrada/corrida_nanopore_4_muestras/`.
 
+Probado el 2026-12-02 con **PacBio HiFi**: M26 (`datos/prueba_pacbio_hifi/`, Revio). 12,4 min, máximo 1,42 GB de RAM.
+- `ifph.py` eligió solo `pacbio_hifi` (calidad mediana Q39,7). Flye tardó 9,8 min y dio 2 contigs circulares del mismo largo que el
+  genoma publicado (6 008 749 pb; 99,999 % de ANI).
+- M26 queda sin especie: es *P. syringae* en sentido estricto y la única referencia de *P. syringae* es pv. tomato (86,9 % de ANI).
+
+**PacBio crudas (CLR) y Nanopore crudas (`pacbio_clr`, `nanopore_raw`) necesitan unos 8 GB de RAM.** En esos modos Flye pide
+8 GiB de memoria de una vez (no usa minimizers). Con 4 GB de RAM + 1 GB de swap falla al instante con `std::bad_alloc`. Con más swap
+arranca, pero usa el disco como memoria y se vuelve tan lento que no termina: en la prueba de M24 pasó 1 hora en el primer paso
+(el mismo paso tardó menos de 1 minuto con HiFi). La prueba `datos/prueba_pacbio/` (M24, M25) queda para un equipo con más RAM.
+Para que Flye arranque hay que subir el swap, pero eso no basta para terminar. En WSL: crear `C:\Users\<usuario>\.wslconfig` con `[wsl2]`, `memory=` y `swap=`, y luego `wsl --shutdown` en PowerShell
+(`docs/PASO_A_PASO.md`, sección 3.2).
+Ojo: si las lecturas dicen "HiFi" pero Flye no arma nada y su log da una divergencia de ~10 %, son lecturas crudas (pasó con M25).
+
 Valores en `config.py`: `COBERTURA_LARGAS`, `TAMANO_GENOMA_PB`, `LARGO_MIN_LECTURA`, `CALIDAD_MIN_LECTURA`, `CALIDAD_NANO_HQ`.
 Limitación: no se pule el ensamblaje con medaka (pide más memoria y otro ambiente); con lecturas viejas (química R9) pueden
 quedar errores de una base que cortan algunos genes.
@@ -176,7 +189,8 @@ Ojo con las etiquetas de NCBI: no siempre dicen el patovar. Por ejemplo, NCBI no
 | Qué | Comando |
 | --- | --- |
 | Las 6 muestras de `datos/prueba_real/` (genomas y lecturas de M04) | `bash scripts/descargar_muestras_prueba.sh` |
-| Las lecturas Nanopore de `datos/prueba_largas/` (M21 y M22, ~650 MB cada una) | `bash scripts/descargar_lecturas_largas.sh` (y la anterior, para los controles) |
+| Las lecturas largas de `datos/prueba_largas/` (Nanopore), `datos/prueba_pacbio_hifi/` y `datos/prueba_pacbio/` (PacBio) | `bash scripts/descargar_lecturas_largas.sh` (y la anterior, para los controles) |
+| Las lecturas Illumina de `datos/prueba_illumina/` (M23, ~140 MB) | `bash scripts/descargar_lecturas_illumina.sh` (y la de `prueba_real`, para los controles) |
 | Las 21 muestras de `datos/prueba_muchas/` | `python scripts/descargar_genomas.py --tabla datos/prueba_muchas/accesiones.csv --destino datos/muestras` |
 | Las 14 referencias | `bash scripts/descargar_referencias.sh datos/genomas_referencia` (`ifph.py` lo hace solo si faltan) |
 | Los datos de las pruebas de IFPH | `bash scripts/preparar_datos_tests.sh` |
@@ -276,6 +290,8 @@ Carpetas listas en `datos/entrada/`:
 | `corrida_6_muestras/` | archivos reales de la corrida de 6 muestras | `python solanascan.py --entrada datos/entrada/corrida_6_muestras --salida resultados/corrida_6_muestras` |
 | `corrida_22_muestras/` | archivos reales de la corrida de 22 muestras | `python solanascan.py --entrada datos/entrada/corrida_22_muestras --salida resultados/corrida_22_muestras` |
 | `corrida_nanopore_4_muestras/` | archivos reales de la corrida con lecturas largas (M21, M22 y los controles) | `python solanascan.py --entrada datos/entrada/corrida_nanopore_4_muestras --salida resultados/corrida_nanopore` |
+| `corrida_illumina_3_muestras/` | archivos reales de la corrida con lecturas Illumina (M23 y los controles) | `python solanascan.py --entrada datos/entrada/corrida_illumina_3_muestras --salida resultados/corrida_illumina` |
+| `corrida_pacbio_hifi_3_muestras/` | archivos reales de la corrida con lecturas PacBio HiFi (M26 y los controles) | `python solanascan.py --entrada datos/entrada/corrida_pacbio_hifi_3_muestras --salida resultados/corrida_pacbio_hifi` |
 | `errores/1_...` a `errores/7_...` | la corrida de 22 con un error cada una (ver `errores/LEEME.md`) | `python solanascan.py --entrada datos/entrada/errores/2_archivo_vacio --salida resultados/errores/2` |
 | `real/` | para datos del laboratorio (no se sube a GitHub) | |
 

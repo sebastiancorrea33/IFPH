@@ -1,0 +1,4 @@
+id_muestra,genoma,lecturas_r1,lecturas_r2,lecturas_largas,tecnologia_largas,plataforma,fecha,hospedante_origen,municipio,origen_publico
+M23,,datos/muestras/illumina/SRR38483502_1.fastq.gz,datos/muestras/illumina/SRR38483502_2.fastq.gz,,,Illumina,2026-12-02,,,ENA SRR38483502 (X. euvesicatoria P750; EE. UU. 2008; Illumina pareadas 2x251; BioSample SAMN59623478)
+CTRL_POS,datos/muestras/CTRL_POS.fasta,,,,,Illumina,2026-12-02,,,NCBI GCF_041379965.2 (P. syringae pv. tomato GM 113)
+CTRL_NEG,datos/muestras/CTRL_NEG.fasta,,,,,Illumina,2026-12-02,,,NCBI GCF_000005845.2 (E. coli K-12 MG1655)

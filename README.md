@@ -85,6 +85,9 @@ M04,,datos/muestras/SRR5196181/M04_R1.fastq.gz,datos/muestras/SRR5196181/M04_R2.
 | `datos/prueba_real/` | `muestras.csv` y `controles.csv` con **genomas y lecturas públicas** | `bash scripts/descargar_muestras_prueba.sh` |
 | `datos/prueba_largas/` | `muestras.csv` con **lecturas Nanopore públicas** (M21 y M22) | `bash scripts/descargar_lecturas_largas.sh` |
 | `datos/entrada/corrida_nanopore_4_muestras/` | los 7 archivos de la corrida con lecturas largas, para correr solo SolanaScan | ya está |
+| `datos/prueba_illumina/` | `muestras.csv` con **lecturas Illumina públicas** (M23) | `bash scripts/descargar_lecturas_illumina.sh` |
+| `datos/prueba_pacbio_hifi/`, `datos/prueba_pacbio/` | **lecturas PacBio públicas**: HiFi (M26) y crudas (M24, M25; necesitan ~8 GB de RAM, ver `docs/GUIA_IFPH.md`) | `bash scripts/descargar_lecturas_largas.sh` |
+| `datos/entrada/corrida_illumina_3_muestras/`, `corrida_pacbio_hifi_3_muestras/` | los 7 archivos de esas corridas, para correr solo SolanaScan | ya están |
 | `datos/genomas_referencia/` | los 14 genomas de `docs/referencias_accesiones.csv` | `bash scripts/descargar_referencias.sh datos/genomas_referencia` (o solo, al correr `ifph.py`) |
 | `datos/phibase/` | PHI-base 4.19 (CC BY 4.0) | ya está el FASTA; la base de DIAMOND se crea sola |
 | `tests/data/`, `results/`, `references/` | datos de las pruebas originales de IFPH | `bash scripts/preparar_datos_tests.sh` |
@@ -128,11 +131,15 @@ Más detalle: `docs/PASO_A_PASO.md` (instalación en cada sistema) y `docs/GUIA_
 │   ├── entrada/                  # los 7 archivos de corridas para correr solo SolanaScan:
 │   │   ├── corrida_prueba/       #   datos simulados
 │   │   ├── corrida_6_muestras/, corrida_22_muestras/, corrida_nanopore_4_muestras/   # corridas reales
+│   │   ├── corrida_illumina_3_muestras/, corrida_pacbio_hifi_3_muestras/            # corridas reales con lecturas
 │   │   └── errores/              #   la corrida de 22 con un error a propósito cada una
 │   ├── referencia/               # hospedantes.csv y plantillas de genes marcadores
 │   ├── prueba_real/              # muestras.csv y controles.csv de la prueba con datos públicos
 │   ├── prueba_muchas/            # 20 muestras y 2 controles (genomas públicos)
 │   ├── prueba_largas/            # lecturas Nanopore públicas (M21, M22)
+│   ├── prueba_illumina/          # lecturas Illumina públicas (M23)
+│   ├── prueba_pacbio_hifi/       # lecturas PacBio HiFi públicas (M26)
+│   ├── prueba_pacbio/            # lecturas PacBio crudas públicas (M24, M25)
 │   └── phibase/                  # PHI-base 4.19
 ├── corridas/                 # salidas de ifph.py (no se suben)
 ├── docs/                     # PASO_A_PASO (instalación y uso), GUIA_IFPH (guía técnica), fuentes de hospedantes.csv,

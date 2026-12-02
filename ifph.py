@@ -383,6 +383,18 @@ def elegir_tecnologia(tecnologia, plataforma, mediana_calidad):
     return "nanopore_hq" if mediana_calidad >= config.CALIDAD_NANO_HQ else "nanopore_raw"
 
 
+def calidad_minima_para(tecnologia, plataforma):
+    """
+    Calidad promedio mínima para el filtro de lecturas largas (T24).
+
+    El filtro de calidad solo se usa con Nanopore. En PacBio la calidad del FASTQ no sirve para filtrar:
+    las sub-lecturas de RS II traen valores de Q0 a Q4 en casi todas las bases, y la copia de NCBI (SRA Lite)
+    pone Q3 en todas. Con config.CALIDAD_MIN_LECTURA se borrarían todas. Para PacBio solo queda el filtro de largo.
+    """
+    es_pacbio = "pacbio" in str(plataforma).lower() or str(tecnologia).strip().lower().startswith("pacbio")
+    return 0 if es_pacbio else config.CALIDAD_MIN_LECTURA
+
+
 def correr_flye_por_partes(lecturas, modo, carpeta, hilos):
     """
     Corre Flye en dos partes para que quepa en un equipo de 4 GB (T23):
@@ -422,7 +434,7 @@ def ensamblar_largas(id_muestra, lecturas, tecnologia, plataforma, trabajo, hilo
 
     objetivo = config.COBERTURA_LARGAS * config.TAMANO_GENOMA_PB
     filtradas = trabajo / "lecturas" / f"{id_muestra}_largas.fastq.gz"
-    filtro = submuestrear_largas(lecturas, filtradas, objetivo)
+    filtro = submuestrear_largas(lecturas, filtradas, objetivo, calidad_min=calidad_minima_para(tecnologia, plataforma))
     print(f"    lecturas: {filtro['lecturas_iniciales']} ({filtro['bases_iniciales'] / 1e6:.0f} Mb), mediana "
           f"{filtro['mediana_largo']} pb y calidad {filtro['mediana_calidad']}; se guardan {filtro['lecturas_guardadas']} "
           f"de >= {filtro['largo_corte']} pb ({filtro['bases_guardadas'] / 1e6:.0f} Mb, "

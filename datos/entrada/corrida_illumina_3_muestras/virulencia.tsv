@@ -1,0 +1,919 @@
+muestra	gen	pct_identidad	pct_cobertura	producto	base_datos
+M23	Pxo_03470	97.7	100.0	reduced_virulence	PHI-base 4.19
+M23	Pa2414	53.6	97.0	reduced_virulence	PHI-base 4.19
+M23	Stos__Pxo_rs21535_(stos)	96.0	100.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+M23	Xopi	91.3	99.8	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Kdpb	57.6	97.2	reduced_virulence	PHI-base 4.19
+M23	Aroqgamma	91.1	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Hpas	91.6	98.5	loss_of_pathogenicity	PHI-base 4.19
+M23	Hpar2	90.8	100.0	reduced_virulence	PHI-base 4.19
+M23	Fabb_(xc_3652)	94.0	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Pip_(proline_iminopeptidase)	90.1	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Xc_2203	100.0	100.0	reduced_virulence	PHI-base 4.19
+M23	Rcsa_(pa0565)	44.5	97.3	reduced_virulence	PHI-base 4.19
+M23	Yebn	92.7	99.5	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs23080	97.7	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Xopl	99.5	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Xc1210	54.6	95.4	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Xc_2359	95.7	100.0	reduced_virulence	PHI-base 4.19
+M23	Mexe	51.6	87.2	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Saxf_(xcc1440)	95.1	99.6	reduced_virulence	PHI-base 4.19
+M23	Gdpx1	95.7	100.0	increased_virulence_(hypervirulence); reduced_virulence	PHI-base 4.19
+M23	Xc2081	100.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Hopao2	60.3	92.2	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Flil	47.7	92.5	reduced_virulence	PHI-base 4.19
+M23	Hrcc	100.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Xopd	99.8	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Amic2	75.2	100.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+M23	Xc_2466	96.8	100.0	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs23555	98.2	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Rela	92.0	100.0	reduced_virulence	PHI-base 4.19
+M23	Pxo_03326	85.4	100.0	reduced_virulence	PHI-base 4.19
+M23	Rbfc	96.7	99.6	unaffected_pathogenicity	PHI-base 4.19
+M23	Xopv	78.9	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Xc_0630	97.9	91.8	reduced_virulence	PHI-base 4.19
+M23	Trea	97.6	95.4	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Lipa	99.0	100.0	reduced_virulence	PHI-base 4.19
+M23	Xc_0501	83.6	100.0	reduced_virulence	PHI-base 4.19
+M23	Xopf1	57.0	85.2	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Pxo_rs08775	97.1	99.8	unaffected_pathogenicity	PHI-base 4.19
+M23	Ybey_(pa14_12310)	61.7	92.5	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+M23	Hrpx	97.3	100.0	reduced_virulence	PHI-base 4.19
+M23	Hrpg	97.0	100.0	reduced_virulence	PHI-base 4.19
+M23	Xpse	97.6	100.0	reduced_virulence	PHI-base 4.19
+M23	Madb_(pxo_03973)	95.6	100.0	reduced_virulence	PHI-base 4.19
+M23	Hopd1	78.5	75.7	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Pxo_rs08330	98.5	73.5	unaffected_pathogenicity	PHI-base 4.19
+M23	Pxo_00049	90.6	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Xoc_3249	89.2	100.0	reduced_virulence	PHI-base 4.19
+M23	Xc_3287	92.1	100.0	reduced_virulence	PHI-base 4.19
+M23	Xopo	100.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Plch_(pa14_53360)	42.2	99.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Ompa1	82.5	99.7	reduced_virulence	PHI-base 4.19
+M23	Xc_1565	94.2	100.0	reduced_virulence	PHI-base 4.19
+M23	Xc_1481	86.9	96.6	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs06785	97.4	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Xoc_1643	93.7	100.0	reduced_virulence	PHI-base 4.19
+M23	Xc_3703	96.3	100.0	effector_(plant_avirulence_determinant); reduced_virulence	PHI-base 4.19
+M23	Xopak	100.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Vird4	42.9	84.3	unaffected_pathogenicity	PHI-base 4.19
+M23	Cspc_(_wp_011258799.1)	86.4	98.3	unaffected_pathogenicity	PHI-base 4.19
+M23	Clpv	40.8	78.6	unaffected_pathogenicity	PHI-base 4.19
+M23	Hgdpx2_(pxo_00476)	93.8	99.7	reduced_virulence	PHI-base 4.19
+M23	Pcah	86.5	99.2	reduced_virulence	PHI-base 4.19
+M23	Pcag	80.7	100.0	reduced_virulence	PHI-base 4.19
+M23	Tolb	100.0	100.0	reduced_virulence	PHI-base 4.19
+M23	Mcvr	42.2	94.3	reduced_virulence; increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Emvr_(xocgx_1445)	95.1	100.0	reduced_virulence	PHI-base 4.19
+M23	Phrp_(pxo_01585)	88.4	99.8	unaffected_pathogenicity	PHI-base 4.19
+M23	Xc_0690	97.4	100.0	reduced_virulence	PHI-base 4.19
+M23	Vrpa	98.6	100.0	loss_of_pathogenicity	PHI-base 4.19
+M23	Tfmr_(xac3052)	100.0	100.0	reduced_virulence	PHI-base 4.19
+M23	Xac1258	99.7	100.0	reduced_virulence	PHI-base 4.19
+M23	Xopav	100.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Xopau	100.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Pxo_rs20535	98.4	100.0	reduced_virulence	PHI-base 4.19
+M23	Pst-lov	40.7	73.6	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs15740	94.7	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Pa0508	53.4	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Xc_1368	97.2	100.0	reduced_virulence	PHI-base 4.19
+M23	Gumg	69.0	94.4	reduced_virulence	PHI-base 4.19
+M23	Gumi	89.7	100.0	reduced_virulence	PHI-base 4.19
+M23	Guml	90.5	100.0	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs15395	99.5	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Mexb	48.2	98.9	reduced_virulence	PHI-base 4.19
+M23	Tssm	45.1	99.7	increased_virulence_(hypervirulence); unaffected_pathogenicity	PHI-base 4.19
+M23	Pxo_rs19415	43.6	74.1	unaffected_pathogenicity	PHI-base 4.19
+M23	Desb	58.0	96.2	reduced_virulence	PHI-base 4.19
+M23	Hopz5	52.9	89.0	reduced_virulence; increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Dspi	65.6	93.0	reduced_virulence	PHI-base 4.19
+M23	Amic1_(xc_1816)	75.7	100.0	reduced_virulence	PHI-base 4.19
+M23	Vmsr_(xoc_2507)	95.1	99.9	reduced_virulence	PHI-base 4.19
+M23	Virb10	57.8	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Virb8	55.9	85.5	unaffected_pathogenicity	PHI-base 4.19
+M23	Vird4	42.6	80.3	unaffected_pathogenicity	PHI-base 4.19
+M23	Pilx_(pxo_01323)	48.6	99.3	reduced_virulence	PHI-base 4.19
+M23	Mura	64.5	99.3	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+M23	Gigx10	85.3	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Mcpb_(aer2__pa0176)	40.9	78.9	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+M23	Xc_2659	43.9	77.7	unaffected_pathogenicity	PHI-base 4.19
+M23	Hupb_(xac1081)	98.9	100.0	reduced_virulence	PHI-base 4.19
+M23	Lon	99.4	100.0	increased_virulence_(hypervirulence); reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+M23	Clpx	99.5	100.0	reduced_virulence	PHI-base 4.19
+M23	Clpp	100.0	100.0	reduced_virulence	PHI-base 4.19
+M23	Lpxo1	60.6	99.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+M23	Murf	41.5	96.3	unaffected_pathogenicity; loss_of_pathogenicity	PHI-base 4.19
+M23	Hcp2_(pxo_00264)__Hcp1_(pxo_00264)	76.5	99.4	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+M23	Pxo_rs20355	95.8	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Xc_0892	93.7	100.0	reduced_virulence	PHI-base 4.19
+M23	Tdrx2_(pxo_01883)	40.9	97.8	reduced_virulence	PHI-base 4.19
+M23	Thie_(pspto_4799)	44.3	93.2	reduced_virulence	PHI-base 4.19
+M23	Xc0965	95.6	99.1	reduced_virulence	PHI-base 4.19
+M23	Spot	98.3	100.0	reduced_virulence	PHI-base 4.19
+M23	Raxst	91.9	100.0	reduced_virulence	PHI-base 4.19
+M23	Xopaw	99.5	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Dgca	94.3	99.1	increased_virulence_(hypervirulence); unaffected_pathogenicity	PHI-base 4.19
+M23	Ampg	90.9	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Metb_(pxo_03157)	46.4	98.5	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs11220	66.0	74.1	unaffected_pathogenicity	PHI-base 4.19
+M23	Pxo_rs06090	43.1	95.8	reduced_virulence	PHI-base 4.19
+M23	Orn	68.5	93.3	reduced_virulence	PHI-base 4.19
+M23	Xoc_2335	88.3	100.0	reduced_virulence	PHI-base 4.19
+M23	Xc_0281	91.8	98.8	reduced_virulence	PHI-base 4.19
+M23	Avrxace1	92.3	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Pxo_rs12150/_pxo_rs13080	99.2	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Rsmaxoo	100.0	100.0	loss_of_pathogenicity	PHI-base 4.19
+M23	Folp	73.7	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Flic	92.8	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Pxo_rs11880/_pxo_rs12810	99.0	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Pdek	97.5	87.3	reduced_virulence	PHI-base 4.19
+M23	Aspc_(pxo_02420)	96.9	100.0	reduced_virulence	PHI-base 4.19
+M23	Hshc	96.2	99.5	reduced_virulence	PHI-base 4.19
+M23	Xc_2659	90.5	90.1	unaffected_pathogenicity	PHI-base 4.19
+M23	Osta__Otsa	99.6	100.0	reduced_virulence	PHI-base 4.19
+M23	Xc0541	81.1	76.9	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Xopax	100.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Srek	93.8	99.7	unaffected_pathogenicity	PHI-base 4.19
+M23	Srer__Pxo_rs04300__Pxo_rs04305	99.3	100.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+M23	Sres	98.0	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Xpse	42.3	84.5	reduced_virulence	PHI-base 4.19
+M23	Rsma	48.6	96.6	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+M23	Xc_3694	92.1	100.0	reduced_virulence	PHI-base 4.19
+M23	Acef	49.6	98.9	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+M23	Pa4431	55.9	100.0	reduced_virulence	PHI-base 4.19
+M23	Pa4430	64.4	99.5	reduced_virulence	PHI-base 4.19
+M23	Pa4429	43.8	99.6	reduced_virulence	PHI-base 4.19
+M23	Xc_3129	88.0	100.0	reduced_virulence	PHI-base 4.19
+M23	Xc_0450	94.9	100.0	reduced_virulence	PHI-base 4.19
+M23	Hmga	62.1	97.5	increased_virulence_(hypervirulence); reduced_virulence	PHI-base 4.19
+M23	Phac	94.4	100.0	reduced_virulence	PHI-base 4.19
+M23	Ax21_(synonym:_avrxa21)	92.8	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Xc_0979	95.8	100.0	reduced_virulence	PHI-base 4.19
+M23	Pxo_01628	95.3	100.0	reduced_virulence	PHI-base 4.19
+M23	Pa5176	53.5	84.6	reduced_virulence	PHI-base 4.19
+M23	Lola	95.2	100.0	reduced_virulence	PHI-base 4.19
+M23	Clpa	98.0	100.0	reduced_virulence	PHI-base 4.19
+M23	Clps	91.7	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Xope2_(xc_2602)__Xc2602	74.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Pell	90.1	75.7	unaffected_pathogenicity	PHI-base 4.19
+M23	Xc_0650	94.0	100.0	reduced_virulence	PHI-base 4.19
+M23	Hpap_(xc_1307)__Hpap	93.6	100.0	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs19035	43.4	86.2	unaffected_pathogenicity	PHI-base 4.19
+M23	Pgla	97.7	85.6	unaffected_pathogenicity	PHI-base 4.19
+M23	Alda_(pspto_0092)	41.0	95.2	reduced_virulence	PHI-base 4.19
+M23	Tssm	99.3	100.0	increased_virulence_(hypervirulence); unaffected_pathogenicity	PHI-base 4.19
+M23	Acp1_(pa1869)	50.6	97.5	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Fabb_(xc_3652)	42.9	99.8	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Xc_4002	90.3	99.5	unaffected_pathogenicity	PHI-base 4.19
+M23	Ecna	98.0	100.0	reduced_virulence	PHI-base 4.19
+M23	Rocf_(pxo_rs22625)	98.7	100.0	reduced_virulence	PHI-base 4.19
+M23	Tdrx2_(pxo_01883)	59.5	80.4	reduced_virulence	PHI-base 4.19
+M23	Cspd_(_wp_003488188.1)	100.0	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Efhxxfa	95.0	91.0	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs05400	87.1	98.6	unaffected_pathogenicity	PHI-base 4.19
+M23	Rhle1_(pa3950)__Rhle2_(pa0428)	41.0	86.9	reduced_virulence	PHI-base 4.19
+M23	Cara	70.0	99.7	reduced_virulence	PHI-base 4.19
+M23	Prc	98.3	81.9	reduced_virulence	PHI-base 4.19
+M23	Pa0336_(rpph)	60.1	96.2	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Clp	97.8	100.0	loss_of_pathogenicity	PHI-base 4.19
+M23	Trpc_(pxo_04004)	98.9	100.0	reduced_virulence	PHI-base 4.19
+M23	Xc_0481	96.4	100.0	reduced_virulence	PHI-base 4.19
+M23	This_(pspto_0433)	57.6	100.0	reduced_virulence	PHI-base 4.19
+M23	Thig_(pspto_0434)	69.7	96.2	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs11120	96.1	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Pa2567	41.0	87.4	reduced_virulence	PHI-base 4.19
+M23	Xc_0509	95.1	99.8	reduced_virulence	PHI-base 4.19
+M23	Ilvc_(pxo_02605)	97.3	100.0	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs14605	90.8	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Pxo_rs14600	88.4	99.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Pxo_rs14595	75.9	99.8	unaffected_pathogenicity	PHI-base 4.19
+M23	Pel	89.5	98.8	unaffected_pathogenicity	PHI-base 4.19
+M23	Mltb2.2_(xac_rs16355)	42.9	89.4	unaffected_pathogenicity	PHI-base 4.19
+M23	Xc_1510	95.5	82.3	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs02690	92.9	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Pxo_rs09090	97.1	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Aefr_(pspto_3549)	54.9	97.5	reduced_virulence	PHI-base 4.19
+M23	Xc_0249	85.2	99.4	reduced_virulence	PHI-base 4.19
+M23	Xc_0250	53.5	94.7	reduced_virulence	PHI-base 4.19
+M23	Mltb2.2_(xac_rs16355)	98.8	76.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Xc_2801	94.8	100.0	reduced_virulence	PHI-base 4.19
+M23	Xyla2_(xac4225)	97.5	73.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Faba_(xc_3651)	90.3	90.6	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Xc3221	97.4	100.0	reduced_virulence	PHI-base 4.19
+M23	Rhle1_(pa3950)__Rhle2_(pa0428)	46.9	86.0	reduced_virulence	PHI-base 4.19
+M23	Avrrxv	100.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Metb_(pxo_03157)	96.7	99.0	reduced_virulence	PHI-base 4.19
+M23	Wxcb	100.0	100.0	reduced_virulence	PHI-base 4.19
+M23	Xc_3615	94.3	100.0	reduced_virulence	PHI-base 4.19
+M23	Rmla	68.0	99.3	reduced_virulence; loss_of_pathogenicity	PHI-base 4.19
+M23	Xana	99.1	100.0	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs14460	91.6	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Hopa1	61.5	98.0	effector_(plant_avirulence_determinant); unaffected_pathogenicity	PHI-base 4.19
+M23	Xc_2162	76.6	99.3	reduced_virulence	PHI-base 4.19
+M23	Xrp8	86.9	89.2	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Pstb	99.6	100.0	loss_of_pathogenicity	PHI-base 4.19
+M23	Psca1	56.8	90.9	reduced_virulence	PHI-base 4.19
+M23	Rhle1_(pa3950)__Rhle2_(pa0428)	51.9	86.2	reduced_virulence	PHI-base 4.19
+M23	Raxb	91.5	99.7	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Gumf	79.3	79.4	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs03980	96.3	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Xc_0646	88.7	96.1	reduced_virulence	PHI-base 4.19
+M23	Chew1_(pxo_04752)	61.1	84.2	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs04760	95.6	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Xccbphp	85.4	99.4	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Poba	76.9	100.0	reduced_virulence	PHI-base 4.19
+M23	Pobr	67.7	98.7	reduced_virulence	PHI-base 4.19
+M23	Xrp2	56.8	100.0	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs22160	94.1	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Pilh_(xc_1184)	97.5	100.0	reduced_virulence	PHI-base 4.19
+M23	Pilg_(xc_1183)	97.7	100.0	reduced_virulence	PHI-base 4.19
+M23	Xc_1182	95.3	100.0	reduced_virulence	PHI-base 4.19
+M23	Xanb	98.5	100.0	reduced_virulence	PHI-base 4.19
+M23	Rpoe	98.5	98.1	reduced_virulence	PHI-base 4.19
+M23	Lrp_(pxo_03072)	95.6	100.0	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs07450	40.6	89.5	unaffected_pathogenicity	PHI-base 4.19
+M23	Xrp1	86.7	100.0	reduced_virulence	PHI-base 4.19
+M23	Mexa	56.1	93.2	unaffected_pathogenicity	PHI-base 4.19
+M23	Mexb	64.7	98.7	unaffected_pathogenicity	PHI-base 4.19
+M23	Nlpd_(xc_2522)	89.2	97.4	reduced_virulence	PHI-base 4.19
+M23	Raxh	95.7	99.5	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Mine_(pxo_04465)	100.0	100.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+M23	Mind_(pxo_04464)	99.3	100.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+M23	Minc_(pxo_04463)	95.1	100.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+M23	Pxo_rs06090	99.5	100.0	reduced_virulence	PHI-base 4.19
+M23	Xac1230	92.9	100.0	loss_of_pathogenicity; reduced_virulence	PHI-base 4.19
+M23	Xopj	100.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Pxo_rs06090	41.1	97.2	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs07450	91.5	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Cols	78.1	94.4	reduced_virulence	PHI-base 4.19
+M23	Colr	98.4	99.2	reduced_virulence	PHI-base 4.19
+M23	Galu	96.3	100.0	loss_of_pathogenicity	PHI-base 4.19
+M23	Hoph1	48.9	94.9	reduced_virulence; unaffected_pathogenicity; increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Pa2537	55.1	99.0	reduced_virulence	PHI-base 4.19
+M23	Xc_1308_(hprk)	99.2	75.6	reduced_virulence	PHI-base 4.19
+M23	Dgka_(pales_47610)	46.4	91.1	reduced_virulence	PHI-base 4.19
+M23	Ppk2b_(pa14_33240)	57.3	77.0	reduced_virulence	PHI-base 4.19
+M23	Xc_3374	92.5	100.0	reduced_virulence	PHI-base 4.19
+M23	Xc_1355_(hlp)	60.2	73.6	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+M23	Ravr	99.1	100.0	loss_of_pathogenicity; reduced_virulence	PHI-base 4.19
+M23	Pxo_rs06090	48.6	99.1	reduced_virulence	PHI-base 4.19
+M23	Pa4485	47.9	75.2	unaffected_pathogenicity	PHI-base 4.19
+M23	Pa2414	54.0	95.9	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs10155	95.5	99.5	unaffected_pathogenicity	PHI-base 4.19
+M23	Hcp2_(pxo_00264)__Hcp1_(pxo_00264)	97.0	100.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+M23	Sglt	96.1	99.8	reduced_virulence	PHI-base 4.19
+M23	Rhle1_(pa3950)__Rhle2_(pa0428)	42.6	81.7	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs02255__Pxo_rs02040	97.1	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Fha1	90.9	91.2	reduced_virulence	PHI-base 4.19
+M23	Pa3644	41.5	99.2	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs08445	98.3	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Hrcv	97.7	100.0	reduced_virulence	PHI-base 4.19
+M23	Hpac	100.0	100.0	loss_of_pathogenicity; effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Hrcq	99.7	100.0	reduced_virulence	PHI-base 4.19
+M23	Hpaa	100.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Hrpe	96.2	100.0	reduced_virulence	PHI-base 4.19
+M23	Hpab	99.4	100.0	loss_of_pathogenicity	PHI-base 4.19
+M23	Xopf1	78.5	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Hrpf	92.9	100.0	reduced_virulence	PHI-base 4.19
+M23	Aldb_(pspto_2673)	43.5	95.7	reduced_virulence	PHI-base 4.19
+M23	Trip_(pxo_04421)__Pxo_rs04595	97.0	100.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+M23	Hrrp_(pxo_04157)	92.5	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Hrpm	97.1	89.8	loss_of_pathogenicity	PHI-base 4.19
+M23	Asnb	97.3	100.0	reduced_virulence	PHI-base 4.19
+M23	Rpfb	94.1	100.0	reduced_virulence	PHI-base 4.19
+M23	Rpff	96.2	100.0	reduced_virulence	PHI-base 4.19
+M23	Rpfc__Rpfc_(xc_2333)	89.5	100.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+M23	Pxo_rs08270_(rpfg)	98.9	100.0	reduced_virulence	PHI-base 4.19
+M23	Xcc2366	86.8	100.0	reduced_virulence	PHI-base 4.19
+M23	Kata	44.3	98.3	unaffected_pathogenicity	PHI-base 4.19
+M23	Ppk1_(pa14_69230)	55.7	92.4	reduced_virulence	PHI-base 4.19
+M23	Phor	97.1	100.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+M23	Pxo_rs19870	98.7	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Xrp5	81.9	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Pxo_rs06355	94.7	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Pxo_rs06365__Edpx2_(pxo_04753)	95.2	99.8	unaffected_pathogenicity	PHI-base 4.19
+M23	Chew1_(pxo_04752)	92.4	100.0	reduced_virulence	PHI-base 4.19
+M23	Xc_0520_(flp)	97.5	87.8	reduced_virulence	PHI-base 4.19
+M23	Bifa	48.9	92.8	reduced_virulence	PHI-base 4.19
+M23	Xoc_1946	93.4	100.0	reduced_virulence	PHI-base 4.19
+M23	Hisb	95.2	100.0	reduced_virulence	PHI-base 4.19
+M23	Hisd_(pxo_00833)	95.4	100.0	reduced_virulence	PHI-base 4.19
+M23	Trpr_(xoc_2214)	93.5	100.0	reduced_virulence	PHI-base 4.19
+M23	Thrc_(pxo_00822)	96.8	99.8	reduced_virulence	PHI-base 4.19
+M23	Xopa	100.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Hpa2	96.4	84.6	reduced_virulence	PHI-base 4.19
+M23	Xc_0423	86.7	100.0	reduced_virulence	PHI-base 4.19
+M23	Trey	44.3	100.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+M23	Phoq	98.7	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Phop	100.0	100.0	reduced_virulence	PHI-base 4.19
+M23	Ankb_(xoc_4324)	92.8	100.0	reduced_virulence	PHI-base 4.19
+M23	Kata	41.8	96.9	unaffected_pathogenicity	PHI-base 4.19
+M23	Aroe_(xoc_4333)	93.3	100.0	reduced_virulence	PHI-base 4.19
+M23	Smc	41.1	100.0	reduced_virulence	PHI-base 4.19
+M23	Flic__Flic_(xoo2581)	97.2	100.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+M23	Flitx	92.6	100.0	reduced_virulence	PHI-base 4.19
+M23	Xc2249	80.5	100.0	reduced_virulence	PHI-base 4.19
+M23	Citb	99.5	100.0	reduced_virulence	PHI-base 4.19
+M23	Rpon2	89.7	99.6	unaffected_pathogenicity; reduced_virulence; increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Pxo_rs11975/_pxo_rs12905	99.2	96.0	reduced_virulence	PHI-base 4.19
+M23	Fleq	97.0	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Gigx1	92.4	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Gigx2	90.5	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Gigx3	91.3	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Gigx4	48.2	95.3	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Gigx5	45.3	98.8	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Gigx6	49.1	95.8	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Pxo_rs21790	88.9	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Xbmr	98.6	100.0	reduced_virulence	PHI-base 4.19
+M23	Dksa2	46.1	86.5	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+M23	Cspa_(wp_011258294.1)	98.6	100.0	reduced_virulence	PHI-base 4.19
+M23	Xc_2827	84.8	99.4	reduced_virulence	PHI-base 4.19
+M23	Filp	96.0	100.0	reduced_virulence	PHI-base 4.19
+M23	Suhb	47.0	95.9	loss_of_pathogenicity	PHI-base 4.19
+M23	Rhle1_(pa3950)__Rhle2_(pa0428)	43.5	81.5	reduced_virulence	PHI-base 4.19
+M23	Cspb_(wp_011408744.1)	95.7	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Pa3242	43.4	94.6	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Waaa	47.1	97.9	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+M23	Raxc	93.7	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Leuc_(pxo_02613)	96.9	100.0	reduced_virulence	PHI-base 4.19
+M23	Leud_(pxo_02612)	97.2	100.0	reduced_virulence	PHI-base 4.19
+M23	Leub_(pxo_02610)	99.2	100.0	reduced_virulence	PHI-base 4.19
+M23	Mcvr	78.5	98.4	reduced_virulence; increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Pxo_rs10565	90.1	99.4	unaffected_pathogenicity	PHI-base 4.19
+M23	Pxo_rs19400	98.6	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Pxo_rs19415	95.1	89.9	unaffected_pathogenicity	PHI-base 4.19
+M23	Pilc_(pxo_04887)	88.6	100.0	reduced_virulence	PHI-base 4.19
+M23	Pila_(pxo_04886)	50.0	97.9	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs06935__Pilr_(pxo_04881)	95.9	100.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+M23	Smp	54.0	97.6	unaffected_pathogenicity	PHI-base 4.19
+M23	Avrbs2	89.2	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Xylr	90.9	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Xc_3452	99.6	100.0	reduced_virulence	PHI-base 4.19
+M23	Amya_(xc3487)	88.9	71.8	reduced_virulence	PHI-base 4.19
+M23	Pxo_rs19870	42.1	96.5	unaffected_pathogenicity	PHI-base 4.19
+M23	Mexa	50.3	90.3	unaffected_pathogenicity	PHI-base 4.19
+M23	Mexb	56.1	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Protease_iv	51.0	74.7	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Xopap	100.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Pnp	62.3	98.4	reduced_virulence	PHI-base 4.19
+M23	Xac3311	99.1	83.3	reduced_virulence	PHI-base 4.19
+M23	Pyrg	91.7	100.0	unaffected_pathogenicity	PHI-base 4.19
+M23	Xac1722	97.6	100.0	reduced_virulence	PHI-base 4.19
+M23	Raxp_(cysd)	96.7	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Raxq	96.2	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Fur_(af146830)	98.5	100.0	reduced_virulence	PHI-base 4.19
+M23	Dnaj	63.9	74.3	reduced_virulence	PHI-base 4.19
+M23	Gdpx6_(pxo_02019)	94.5	100.0	unaffected_pathogenicity; reduced_virulence; increased_virulence_(hypervirulence)	PHI-base 4.19
+M23	Xopq	100.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+M23	Avrrxo1	86.7	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Pxo_rs06935__Pilr_(pxo_04881)	40.7	70.2	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Lrp_(pxo_03072)	83.1	96.9	reduced_virulence	PHI-base 4.19
+CTRL_POS	Alda_(pspto_0092)	99.8	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Crc	100.0	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Spot	99.9	100.0	reduced_virulence; lethal	PHI-base 4.19
+CTRL_POS	Oxyr_(pspph_0190)	99.3	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Cyaa	94.1	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Xc_0481	48.4	99.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Gsha	71.0	99.4	reduced_virulence	PHI-base 4.19
+CTRL_POS	Ompr	98.0	100.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Pxo_rs01340	40.1	80.4	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Ampdh2	61.3	95.8	reduced_virulence	PHI-base 4.19
+CTRL_POS	Dgcp	51.9	99.3	reduced_virulence	PHI-base 4.19
+CTRL_POS	Ntrc	91.6	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Ntrb	87.9	98.9	reduced_virulence	PHI-base 4.19
+CTRL_POS	Seta_(pspto_0362)	100.0	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Mate	100.0	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pspto_0371__Iaal	100.0	100.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Xc_3452	41.7	87.5	reduced_virulence	PHI-base 4.19
+CTRL_POS	Dipa	70.0	99.7	reduced_virulence	PHI-base 4.19
+CTRL_POS	This_(pspto_0433)	100.0	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Thig_(pspto_0434)	100.0	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Aldb_(pspto_2673)	43.8	97.2	reduced_virulence	PHI-base 4.19
+CTRL_POS	Ecf6	91.9	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pspto_4541	43.7	99.6	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Bioh_(pa0502)	60.5	99.6	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pa0508	78.4	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Rsma	96.6	100.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Xc_0481	66.7	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Trpc_(pxo_04004)	64.6	97.7	reduced_virulence	PHI-base 4.19
+CTRL_POS	Vfr	93.0	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pxo_rs06935__Pilr_(pxo_04881)	61.4	99.6	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Hopd1	98.3	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Hopq1-1__Hopq1__Ptohopq1	99.6	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Avra__Ppg6l3__Ppg6l3/_avra	97.5	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Hoph1	98.0	100.0	reduced_virulence; unaffected_pathogenicity; increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Hopt1-2	71.7	97.2	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Hopo1-1	97.2	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Hopr1	96.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Scrb	91.4	98.8	loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Scry	91.8	100.0	loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Hopag	100.0	97.4	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Hopah1	99.5	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Hopai1__Hopai	78.2	100.0	unaffected_pathogenicity; effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Pspto0907	99.5	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pxo_rs06355	69.8	92.6	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Chew1_(pxo_04752)	58.7	87.1	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pxo_rs08445	56.5	99.1	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Ndh	76.6	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Pilc_(pxo_04887)	51.9	97.6	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pila_(pxo_04886)	54.5	97.2	reduced_virulence	PHI-base 4.19
+CTRL_POS	Ampd	71.5	98.9	reduced_virulence	PHI-base 4.19
+CTRL_POS	Ntrc	44.4	78.6	reduced_virulence	PHI-base 4.19
+CTRL_POS	Cbra	80.7	99.8	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Dksa2	82.3	99.3	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Ilvc_(pxo_02605)	56.5	93.1	reduced_virulence	PHI-base 4.19
+CTRL_POS	Mksb	80.6	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pspto_4541	40.3	99.3	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pcs	95.4	97.6	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pspto_1008	99.8	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Ecf11	94.1	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Rmla	69.8	98.3	reduced_virulence; loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Ecf5	92.2	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pa3898	47.9	99.0	increased_virulence_(hypervirulence); reduced_virulence	PHI-base 4.19
+CTRL_POS	Alg8	87.1	70.4	reduced_virulence	PHI-base 4.19
+CTRL_POS	Algd	100.0	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Rhle1_(pa3950)__Rhle2_(pa0428)	40.3	81.3	reduced_virulence	PHI-base 4.19
+CTRL_POS	Cspb_(wp_011408744.1)	83.8	98.6	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pxo_rs02690	43.4	75.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Phur	65.3	96.9	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Ecf7	88.2	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Trip_(pxo_04421)__Pxo_rs04595	41.6	99.1	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Colr_(pales_47611)	43.9	99.6	reduced_virulence	PHI-base 4.19
+CTRL_POS	Xac1258	58.7	84.6	reduced_virulence	PHI-base 4.19
+CTRL_POS	Hopaa1-1	98.6	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Hopm1__Cel	99.2	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Avre1	95.1	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Ipx10	99.8	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Hrpr_(pspto_1379)	99.7	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Hrps	99.7	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Hrpg	99.3	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Hrcc	100.0	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Hrpv	100.0	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Hrpp	98.9	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Flil	45.7	91.4	reduced_virulence	PHI-base 4.19
+CTRL_POS	Hrpl	91.3	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Hopf2	94.9	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Suhb	87.1	100.0	loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Ndk	80.9	98.6	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Pa3755	66.5	95.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pa3754	77.1	94.6	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pspto_1493	99.3	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pxo_01122	44.6	96.2	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pa3646	72.5	98.9	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pa3644	87.6	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pyrg	64.9	97.3	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Xac1722	59.5	95.2	reduced_virulence	PHI-base 4.19
+CTRL_POS	Nlpd_(xc_2522)	42.0	98.1	reduced_virulence	PHI-base 4.19
+CTRL_POS	Rpos	88.7	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pa3611	70.0	95.6	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pxo_rs23555	52.2	91.9	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Dgka_(pales_47610)	75.6	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Cspa_(wp_011258294.1)	60.3	88.7	reduced_virulence	PHI-base 4.19
+CTRL_POS	Tolb	78.1	99.3	reduced_virulence	PHI-base 4.19
+CTRL_POS	Avrrpt2	99.6	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Pgla	49.8	92.4	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pspto_3957	98.8	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Xc_3129	41.2	95.5	reduced_virulence	PHI-base 4.19
+CTRL_POS	Lpxo2	73.4	100.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Pxo_rs23080	42.5	99.5	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Prc	41.7	92.6	reduced_virulence	PHI-base 4.19
+CTRL_POS	Mine_(pxo_04465)	49.4	95.3	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Mind_(pxo_04464)	69.3	100.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pa3242	78.7	99.4	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Smp	42.7	95.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Acp1_(pa1869)	52.1	92.4	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Xc3221	63.1	94.9	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pvra_(pa2957)	89.1	99.5	reduced_virulence	PHI-base 4.19
+CTRL_POS	Metb_(pxo_03157)	45.6	94.5	reduced_virulence	PHI-base 4.19
+CTRL_POS	Yebn	56.5	99.5	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pspto_1008	46.1	94.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Ppib	74.4	98.8	reduced_virulence	PHI-base 4.19
+CTRL_POS	Clpp	80.6	99.1	reduced_virulence	PHI-base 4.19
+CTRL_POS	Clpx	78.7	99.3	reduced_virulence	PHI-base 4.19
+CTRL_POS	Lon	65.3	94.7	increased_virulence_(hypervirulence); reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Hupb_(xac1081)	65.6	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Lov	40.7	73.2	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pa2414	51.0	98.9	reduced_virulence	PHI-base 4.19
+CTRL_POS	Smc	77.0	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Colr_(pales_47611)	43.4	96.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Ampc	48.4	93.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pxo_rs15740	44.1	77.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Ankb_(xoc_4324)	65.4	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Kata	41.7	97.5	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pspto_4541	43.6	99.8	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Rsmaxoo	73.1	74.3	loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Xc_0450	53.4	90.7	reduced_virulence	PHI-base 4.19
+CTRL_POS	Hmga	72.4	98.1	increased_virulence_(hypervirulence); reduced_virulence	PHI-base 4.19
+CTRL_POS	Aefr_(pspto_3549)	100.0	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Psld	50.8	99.2	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pxo_rs11880/_pxo_rs12810	48.2	97.5	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Nagz	84.9	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Dksa1	43.9	98.5	reduced_virulence	PHI-base 4.19
+CTRL_POS	Phac	53.2	89.5	reduced_virulence	PHI-base 4.19
+CTRL_POS	Gigx1	41.6	97.8	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Cvsr_(pspto_3383_)	99.0	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Cvss_(pspto_3382)	100.0	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Phop	49.8	96.9	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pa2649	75.7	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Nuoj_(pa2645)	78.3	100.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Nuoi_(pa2644)	90.7	100.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Nuog	81.2	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Srba	52.8	97.4	reduced_virulence	PHI-base 4.19
+CTRL_POS	Cspd_(_wp_003488188.1)	56.1	94.1	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Clps/clpa	80.2	99.2	reduced_virulence	PHI-base 4.19
+CTRL_POS	Clpa	64.5	98.2	reduced_virulence	PHI-base 4.19
+CTRL_POS	Lola	71.2	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Apra	63.5	97.7	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pspto_3331	100.0	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Xpse	63.4	95.8	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pspto_4541	45.6	99.8	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pstb	73.9	94.8	loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Colr_(pales_47611)	55.9	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Mpar	72.4	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Mate	44.9	94.3	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pxo_rs02690	40.1	81.3	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Trey	58.7	98.6	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Trez	58.9	94.2	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Galu	47.1	91.2	loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Mexf	98.2	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Mexe	71.3	94.9	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Hopab2__Avrptob	60.2	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Alda_(pspto_0092)	48.9	99.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Fleq	42.4	71.0	unaffected_pathogenicity; reduced_virulence; increased_virulence_(hypervirulence); loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Gaca	98.2	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Xyla2_(xac4225)	51.6	97.1	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Pspto_4541	42.0	99.4	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Moda	78.9	97.2	reduced_virulence	PHI-base 4.19
+CTRL_POS	Fleq	43.1	70.2	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pst-lov	99.8	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Bsi	97.6	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Pspto_1008	46.3	94.6	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pvdh	57.7	93.2	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Ecf5	51.9	91.6	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Xoc_2335	46.1	98.6	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pa4130	61.5	98.9	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pst-lov	40.5	72.3	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pspto_2696	100.0	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pspto_2691	99.6	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Aldb_(pspto_2673)	99.6	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pa3755	45.6	91.3	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Bphp1	50.4	98.8	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Raxr	51.8	92.9	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Bifa	98.7	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pchd	48.1	92.3	reduced_virulence; increased_virulence_(hypervirulence); loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Pchb	51.5	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pcha	40.9	96.2	unaffected_pathogenicity; loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Mexa	40.4	96.6	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Mexb	93.6	99.5	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Tssj	96.3	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pxo_rs02690	43.7	76.3	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Clpv	41.7	97.1	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pspto_2691	49.8	95.3	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pspto_2526	99.8	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pscc_(pspto_2448)	99.8	100.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pspto_5352	41.0	94.2	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Cspb_(wp_011408744.1)	70.6	97.1	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Fpvr	51.4	95.8	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Pcah	47.7	89.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Oprf	65.7	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Cysb	89.8	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Kdpd	97.1	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Kdpb	82.4	99.9	reduced_virulence	PHI-base 4.19
+CTRL_POS	Trip_(pxo_04421)__Pxo_rs04595	46.4	97.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Faba_(xc_3651)	66.7	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Fabb_(xc_3652)	65.0	99.8	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Mpar	41.8	98.9	reduced_virulence	PHI-base 4.19
+CTRL_POS	Xc_3615	51.8	98.1	reduced_virulence	PHI-base 4.19
+CTRL_POS	Leub_(pxo_02610)	82.4	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Leud_(pxo_02612)	80.1	98.1	reduced_virulence	PHI-base 4.19
+CTRL_POS	Leuc_(pxo_02613)	85.2	97.9	reduced_virulence	PHI-base 4.19
+CTRL_POS	Aigb	50.5	99.9	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pvdd	88.7	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pvdj	89.6	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pvdh	84.2	99.8	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pvdl	71.9	100.0	loss_of_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Pvdg	51.8	99.6	loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Pvds	84.8	91.4	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pspto_2130	99.5	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pxo_rs05400	42.3	91.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pxo_rs05395	51.9	86.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Mlaa/vacj	65.8	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pspto2105__Apbe_(pspto_2105)	100.0	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Xc_1565	50.5	94.5	reduced_virulence	PHI-base 4.19
+CTRL_POS	Ccon1_(pa14_44370)	84.8	100.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Anr	85.6	99.6	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pxo_rs12150/_pxo_rs13080	75.0	98.5	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Flil	85.0	99.1	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pxo_rs01340	41.6	99.4	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Fleq	44.3	99.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Flic	87.2	100.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Cher1	82.9	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pxo_rs11880/_pxo_rs12810	48.2	96.8	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Gigx1	66.3	98.1	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Pobr	40.5	96.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Poba	62.0	98.5	reduced_virulence	PHI-base 4.19
+CTRL_POS	Bphp1	89.4	99.9	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Pxo_rs19035	50.3	94.1	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Aldb_(pspto_2673)	45.4	91.1	reduced_virulence	PHI-base 4.19
+CTRL_POS	Amrz	100.0	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Rsmaxoo	75.9	75.7	loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Aspc_(pxo_02420)	43.5	92.4	reduced_virulence	PHI-base 4.19
+CTRL_POS	Rhle1_(pa3950)__Rhle2_(pa0428)	40.5	82.9	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pa0805.1	55.4	98.7	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pa2414	52.6	99.1	reduced_virulence	PHI-base 4.19
+CTRL_POS	Rela	99.9	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Phop	53.2	96.9	reduced_virulence	PHI-base 4.19
+CTRL_POS	Eprs	65.8	97.3	reduced_virulence	PHI-base 4.19
+CTRL_POS	Ppk2c_(pa14_19410)	72.4	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Rsmaxoo	64.7	72.9	loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Rhle1_(pa3950)__Rhle2_(pa0428)	41.6	82.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Hopaf1	98.6	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Ppib	51.9	98.2	reduced_virulence	PHI-base 4.19
+CTRL_POS	Fadd1__Pa0508	80.2	100.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Fadd2	75.3	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Aiga	62.8	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Cspb_(wp_011408744.1)	71.0	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Aatj_(pspto_4171)	98.7	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Aaus_(pspto_4175)	100.0	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Aaur	96.6	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Xc_0570	43.1	96.9	reduced_virulence	PHI-base 4.19
+CTRL_POS	Xc_2659	40.1	99.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Cip1	100.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Mucb	99.7	100.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Muca	100.0	100.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Algu_(vto41)	99.5	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pxo_rs19415	43.7	74.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Aaur	50.2	98.4	reduced_virulence	PHI-base 4.19
+CTRL_POS	Mexa	66.4	97.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Mexb	96.7	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Colr_(pa4318)	57.7	94.3	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pa4351	65.2	95.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Colr_(pales_47611)	87.7	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Ampg	55.8	98.7	reduced_virulence	PHI-base 4.19
+CTRL_POS	Xc_3703	50.9	100.0	effector_(plant_avirulence_determinant); reduced_virulence	PHI-base 4.19
+CTRL_POS	Pa4400	74.9	98.7	reduced_virulence	PHI-base 4.19
+CTRL_POS	Murd	79.0	100.0	reduced_virulence; loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Murf	72.2	100.0	unaffected_pathogenicity; loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Raxq	47.5	99.3	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Raxp_(cysd)	65.8	98.3	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Hisd_(pxo_00833)	41.6	98.4	reduced_virulence	PHI-base 4.19
+CTRL_POS	Mura	86.5	100.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Lpth	64.9	98.9	reduced_virulence; loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Rpon	81.7	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Hpap_(xc_1307)__Hpap	44.8	99.3	reduced_virulence	PHI-base 4.19
+CTRL_POS	Xc_1510	66.7	98.5	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pa4485	60.0	98.4	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pnp	85.6	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Folp	47.8	91.3	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Cara	99.7	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Dnaj	84.5	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Fur	87.8	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pvdj	43.9	96.6	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pspto_4541	98.7	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pa2567	53.3	99.5	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pxo_rs11120	48.8	96.6	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Hopo1-3	99.4	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Hopt1-2	100.0	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Hopo1-1	82.1	89.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Hops1	98.3	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Mora	65.4	70.2	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Hopae1	72.5	99.1	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Rhle1_(pa3950)__Rhle2_(pa0428)	71.4	97.3	reduced_virulence	PHI-base 4.19
+CTRL_POS	Hopi1	59.3	98.6	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Smp	71.0	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pspto_1008	54.9	94.6	reduced_virulence	PHI-base 4.19
+CTRL_POS	Lrp_(pxo_03072)	40.8	95.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Thid_(pspto_4798)	98.1	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Thie_(pspto_4799)	100.0	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Xc_0892	63.4	98.4	reduced_virulence	PHI-base 4.19
+CTRL_POS	Ybey_(pa14_12310)	77.5	93.8	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pa3984	70.5	98.2	reduced_virulence	PHI-base 4.19
+CTRL_POS	Mltb2.1_(xac_rs22275)	51.2	88.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pa4485	52.7	74.4	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pprb	47.4	92.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pa4841	73.1	98.8	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Xc_0509	70.1	99.1	reduced_virulence	PHI-base 4.19
+CTRL_POS	Rets	58.8	94.1	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Amic2	41.0	95.9	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Orn	85.5	99.4	reduced_virulence	PHI-base 4.19
+CTRL_POS	Waaa	73.6	99.5	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Acef	77.0	100.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Rhle1_(pa3950)__Rhle2_(pa0428)	40.4	80.2	reduced_virulence	PHI-base 4.19
+CTRL_POS	Puta	49.7	97.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pxo_rs20535	55.9	92.2	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pilg_(xc_1183)	82.5	90.2	reduced_virulence	PHI-base 4.19
+CTRL_POS	Gshb	79.8	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Rhle1_(pa3950)__Rhle2_(pa0428)	50.5	81.7	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pa0423	60.9	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Rsme	94.9	100.0	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Pip_(proline_iminopeptidase)	56.5	98.4	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Ecf18	94.7	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pspto_5240	100.0	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Ppk1_(pa14_69230)	84.1	95.7	reduced_virulence	PHI-base 4.19
+CTRL_POS	Psca1	75.2	95.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Kata	40.6	98.1	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Znua	59.4	99.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pa0336_(rpph)	89.3	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Aigc	69.0	99.6	reduced_virulence	PHI-base 4.19
+CTRL_POS	C_22735_(tetr1)	98.2	96.9	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Lsfa	87.7	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pspto_5352	99.1	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Hopa1	56.1	99.2	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Pa5156	64.6	97.1	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Avrpto1__Avrpto	100.0	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Aaur	49.9	99.8	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pa5176	81.3	99.5	reduced_virulence	PHI-base 4.19
+CTRL_POS	Tssm	73.3	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Hupb_(xac1081)	52.2	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pxo_rs19870	60.9	98.3	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pstb	58.1	94.8	loss_of_pathogenicity	PHI-base 4.19
+CTRL_POS	Amic2	42.9	99.2	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_POS	Pa2537	69.4	98.6	reduced_virulence	PHI-base 4.19
+CTRL_POS	Pxo_rs10155	63.8	98.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Pa0005	69.2	96.9	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_POS	Pa0011	79.0	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Aroe_(xoc_4333)	46.0	95.8	reduced_virulence	PHI-base 4.19
+CTRL_POS	Xc_1368	53.7	92.4	reduced_virulence	PHI-base 4.19
+CTRL_POS	Algr	82.3	100.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Avrrps4	74.1	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Cor	100.0	100.0	reduced_virulence	PHI-base 4.19
+CTRL_POS	Avrd1	87.5	100.0	effector_(plant_avirulence_determinant); unaffected_pathogenicity	PHI-base 4.19
+CTRL_POS	Hopd1	99.4	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_POS	Hopq1-1__Hopq1__Ptohopq1	97.5	100.0	effector_(plant_avirulence_determinant)	PHI-base 4.19
+CTRL_NEG	Dnaj	62.3	100.0	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Cara	69.1	100.0	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Rsma	51.9	95.9	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_NEG	Leud_(pxo_02612)	63.4	95.3	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Leuc_(pxo_02613)	63.3	97.9	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Leub_(pxo_02610)	52.7	98.9	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Murf	47.2	96.9	unaffected_pathogenicity; loss_of_pathogenicity	PHI-base 4.19
+CTRL_NEG	Murd	50.6	97.5	reduced_virulence; loss_of_pathogenicity	PHI-base 4.19
+CTRL_NEG	Ampd	58.6	96.3	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Acef	54.1	99.3	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_NEG	Xc_2466	51.2	97.6	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Dksa2	75.2	89.9	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_NEG	Xc_0892	63.4	98.4	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pxo_01122	40.2	99.1	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pa3646	46.3	94.9	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pa3644	52.7	78.7	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Hopa1	42.8	96.6	effector_(plant_avirulence_determinant); unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Aldb_(pspto_2673)	40.7	96.8	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Hpar2	40.2	70.7	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Psca1	47.8	83.9	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Hopa1	42.8	96.6	effector_(plant_avirulence_determinant); unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Pxo_rs19870	59.0	99.1	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Xc_3703	51.8	100.0	effector_(plant_avirulence_determinant); reduced_virulence	PHI-base 4.19
+CTRL_NEG	Xac1258	57.7	89.7	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Clpp	70.2	97.7	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Clpx	75.8	98.4	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Lon	65.8	95.6	increased_virulence_(hypervirulence); reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Hupb_(xac1081)	67.8	100.0	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Mexb	70.6	98.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Mexa	58.4	93.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Ppib	67.1	99.4	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Hopa1	42.8	96.6	effector_(plant_avirulence_determinant); unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Detr__Pxo_rs05125_(detr)	40.3	92.4	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pchd	46.7	95.6	reduced_virulence; increased_virulence_(hypervirulence); loss_of_pathogenicity	PHI-base 4.19
+CTRL_NEG	Phzd1	46.8	98.1	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Cspd_(_wp_003488188.1)	63.9	89.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Aatj_(pspto_4171)	55.8	94.8	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pa3984	40.2	96.9	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Ybey_(pa14_12310)	58.3	93.1	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Asnb	59.5	99.5	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Fur_(af146830)	60.5	91.2	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Kdpe	52.0	96.1	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_NEG	Kdpb	59.1	98.7	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Tolb	46.9	99.1	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Rhle1_(pa3950)__Rhle2_(pa0428)	58.3	84.2	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Ampdh3	45.6	92.5	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Cspd_(_wp_003488188.1)	63.2	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Clps/clpa	60.2	76.2	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Clpa	63.8	96.8	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Lrp_(pxo_03072)	59.9	95.6	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Faba_(xc_3651)	60.9	98.8	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_NEG	Cspd_(_wp_003488188.1)	57.4	89.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Puta	48.6	96.0	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Hopa1	42.8	96.6	effector_(plant_avirulence_determinant); unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Pa3242	47.7	97.1	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_NEG	Pa0423	74.7	99.5	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Acp1_(pa1869)	49.3	92.4	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_NEG	Fabb_(xc_3652)	40.1	99.8	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_NEG	Nagz	52.6	95.2	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Ndh	56.9	99.3	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_NEG	Phop	42.6	97.8	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Mine_(pxo_04465)	53.0	95.3	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Mind_(pxo_04464)	69.3	100.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Trea	52.3	96.7	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_NEG	Galu	45.5	97.6	loss_of_pathogenicity	PHI-base 4.19
+CTRL_NEG	Xc_0481	41.7	98.4	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Cysb	63.7	99.4	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Alda_(pspto_0092)	58.2	98.8	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Hrps	44.6	70.2	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Anr	53.5	92.6	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Rhle1_(pa3950)__Rhle2_(pa0428)	41.3	82.6	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Mpar	45.6	99.2	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Xc_1368	51.7	100.0	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Cspb_(wp_011408744.1)	55.7	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Cspd_(_wp_003488188.1)	59.0	89.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Xoc_3249	61.6	89.2	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Nqre_(pa2995)	42.0	99.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Kata	41.0	99.4	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Rpfb	58.5	98.2	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pa3754	40.8	87.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Pspto_2691	51.9	94.5	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Yebn	51.9	97.4	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Cspd_(_wp_003488188.1)	57.8	94.1	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Prc	43.3	88.2	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pxo_rs12150/_pxo_rs13080	63.2	96.2	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Pxo_rs08330	54.9	96.6	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Osta__Otsa	49.3	100.0	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Gaca	57.3	98.2	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Rhlr	40.8	98.8	loss_of_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_NEG	Flil	62.4	89.4	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Cysb	42.2	96.6	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Hisd_(pxo_00833)	51.4	98.6	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Hisb	52.2	98.9	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Rmla	75.8	98.6	reduced_virulence; loss_of_pathogenicity	PHI-base 4.19
+CTRL_NEG	Galu	42.9	96.0	loss_of_pathogenicity	PHI-base 4.19
+CTRL_NEG	Xana	57.9	98.7	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pspto_2691	45.7	96.8	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Pxo_rs06785	41.0	98.3	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Hopa1	42.8	96.6	effector_(plant_avirulence_determinant); unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Xc_2359	42.0	99.5	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pxo_rs06090	43.6	95.3	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Ntrc	40.6	98.9	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pa2649	63.3	98.4	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_NEG	Nuoj_(pa2645)	66.9	98.2	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_NEG	Nuoi_(pa2644)	86.0	94.5	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_NEG	Nuog	67.0	100.0	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Aspc_(pxo_02420)	43.0	94.1	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Fabb_(xc_3652)	62.4	100.0	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_NEG	Xc_1565	50.2	94.8	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pa3242	46.5	96.8	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_NEG	Mexb	62.0	98.6	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Hrps	48.7	74.5	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Xc_2203	63.1	100.0	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Suhb	55.0	100.0	loss_of_pathogenicity	PHI-base 4.19
+CTRL_NEG	Pxo_rs02690	41.0	99.8	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Algu	64.2	98.4	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Rhle1_(pa3950)__Rhle2_(pa0428)	41.6	86.2	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Clpv	41.6	76.9	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Aldb_(pspto_2673)	40.7	97.2	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Gsha	44.1	87.3	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Rsmaxoo	90.4	74.3	loss_of_pathogenicity	PHI-base 4.19
+CTRL_NEG	Pxo_rs06935__Pilr_(pxo_04881)	40.3	71.9	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_NEG	Fleq	41.4	78.2	unaffected_pathogenicity; reduced_virulence; increased_virulence_(hypervirulence); loss_of_pathogenicity	PHI-base 4.19
+CTRL_NEG	Seta_(pspto_0362)	43.1	97.3	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Rpos	76.2	82.9	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Xac1722	53.2	94.0	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Raxp_(cysd)	67.3	98.3	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_NEG	Pyrg	63.9	97.5	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Rela	50.1	90.9	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pa0336_(rpph)	67.1	95.6	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_NEG	Pspto_2691	53.7	91.3	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Nlpd_(xc_2522)	44.4	75.9	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pxo_rs02690	45.8	71.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Gshb	65.1	98.4	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pxo_rs19035	48.1	89.2	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Rhle1_(pa3950)__Rhle2_(pa0428)	42.3	83.5	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pnp	64.6	98.7	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Folp	50.2	91.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Mura	60.1	100.0	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Rpon	56.4	80.9	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Hpap_(xc_1307)__Hpap	48.4	95.7	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Xc_1510	62.6	98.8	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Xc_0520_(flp)	52.8	80.0	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Mexa	52.0	94.5	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Mexb	66.9	98.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Aroe_(xoc_4333)	44.6	94.7	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Xpse	43.2	79.3	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Vfr	64.9	94.4	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_NEG	Xc_0481	60.4	100.0	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Ppib	54.9	98.2	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pa5176	47.3	96.8	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Ompr	68.5	95.5	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_NEG	Feob	67.3	96.7	increased_virulence_(hypervirulence); loss_of_pathogenicity	PHI-base 4.19
+CTRL_NEG	Mexa	46.7	97.9	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Mexb	62.7	98.6	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Trea	52.2	87.7	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_NEG	Cspd_(_wp_003488188.1)	61.3	91.2	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Xyla1_(xac1776)	51.7	99.5	increased_virulence_(hypervirulence)	PHI-base 4.19
+CTRL_NEG	Alda_(pspto_0092)	42.3	95.8	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Waaa	53.7	96.5	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19
+CTRL_NEG	Spot	53.6	99.3	reduced_virulence; lethal	PHI-base 4.19
+CTRL_NEG	Pstb	66.5	94.0	loss_of_pathogenicity	PHI-base 4.19
+CTRL_NEG	Rhle1_(pa3950)__Rhle2_(pa0428)	43.2	81.3	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Rmla	66.0	97.3	reduced_virulence; loss_of_pathogenicity	PHI-base 4.19
+CTRL_NEG	Ntrc	69.4	96.6	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Ntrb	47.3	96.6	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Metb_(pxo_03157)	45.6	94.7	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Oxyr_(pspph_0190)	40.7	96.1	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Thig_(pspto_0434)	45.1	95.8	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Hupb_(xac1081)	62.9	98.9	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pxo_rs02690	45.7	98.2	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Xc_0509	69.5	99.3	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Dgka_(pales_47610)	49.1	91.1	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Pxo_rs19035	43.1	89.2	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Ampc	43.2	90.7	unaffected_pathogenicity	PHI-base 4.19
+CTRL_NEG	Orn	67.4	98.9	reduced_virulence	PHI-base 4.19
+CTRL_NEG	Ecf6	48.0	87.2	unaffected_pathogenicity	PHI-base 4.19

@@ -1,0 +1,14 @@
+genomas/M26.fasta	referencias/REF_Pst_01.fasta	86.9049	1541	2002
+genomas/M26.fasta	referencias/REF_Pvi_01.fasta	84.0914	1307	2002
+genomas/M26.fasta	referencias/REF_Pca_01.fasta	82.8435	1157	2002
+genomas/M26.fasta	referencias/REF_Pme_01.fasta	80.7663	892	2002
+genomas/M26.fasta	referencias/REF_Pco_01.fasta	80.518	850	2002
+genomas/M26.fasta	referencias/REF_Ppu_01.fasta	79.8301	756	2002
+genomas/M26.fasta	referencias/REF_Pae_01.fasta	78.8662	619	2002
+genomas/CTRL_POS.fasta	referencias/REF_Pst_01.fasta	98.6521	1863	2108
+genomas/CTRL_POS.fasta	referencias/REF_Pvi_01.fasta	84.2844	1342	2108
+genomas/CTRL_POS.fasta	referencias/REF_Pca_01.fasta	82.7992	1171	2108
+genomas/CTRL_POS.fasta	referencias/REF_Pme_01.fasta	80.7007	879	2108
+genomas/CTRL_POS.fasta	referencias/REF_Pco_01.fasta	80.429	835	2108
+genomas/CTRL_POS.fasta	referencias/REF_Ppu_01.fasta	79.7609	745	2108
+genomas/CTRL_POS.fasta	referencias/REF_Pae_01.fasta	78.541	615	2108

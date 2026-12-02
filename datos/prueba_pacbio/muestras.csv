@@ -1,0 +1,5 @@
+id_muestra,genoma,lecturas_r1,lecturas_r2,lecturas_largas,tecnologia_largas,plataforma,fecha,hospedante_origen,municipio,origen_publico
+M24,,,,datos/muestras/pacbio/M24_pacbio.fastq.gz,,PacBio,2026-12-02,tomate,,ENA SRR1973780 (P. syringae pv. tomato B13-200; tomate; Canadá 2013; PacBio RS II; BioSample SAMN03481242)
+M25,,,,datos/muestras/pacbio/M25_pacbio.fastq.gz,,PacBio,2026-12-02,frijol,,"ENA SRR22094557 (X. phaseoli pv. phaseoli BRA241; fríjol; Brasil 1981; PacBio Sequel II, sub-lecturas crudas aunque el protocolo dice HiFi; BioSample SAMN31508446)"
+CTRL_POS,datos/muestras/CTRL_POS.fasta,,,,,Illumina,2026-12-02,,,NCBI GCF_041379965.2 (P. syringae pv. tomato GM 113)
+CTRL_NEG,datos/muestras/CTRL_NEG.fasta,,,,,Illumina,2026-12-02,,,NCBI GCF_000005845.2 (E. coli K-12 MG1655)

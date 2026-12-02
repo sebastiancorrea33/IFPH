@@ -130,6 +130,11 @@ cómodo.
 4. En PowerShell: `wsl --shutdown`. Vuelve a abrir Ubuntu.
 5. En Ubuntu, `free -h` muestra la memoria nueva (fila `Mem:`, columna `total`).
 
+**Lecturas largas crudas** (PacBio CLR o Nanopore viejas, modos `pacbio_clr` y `nanopore_raw`): Flye pide 8 GiB de memoria de
+una vez. Necesitas unos 8 GB de RAM para Ubuntu (`memory=8GB`, o sea un computador de 16 GB). Con menos RAM y mucho swap Flye
+arranca, pero no termina: se probó con 3,7 GB de RAM + 10 GB de swap y pasó 1 hora en el primer paso. Para Illumina, Nanopore nuevas
+y PacBio HiFi bastan los 3,7 GB.
+
 ### 3.3 Dónde quedan los archivos
 
 - **Para ver los archivos de Ubuntu desde Windows:** en el Explorador de archivos, escribe en la barra de direcciones

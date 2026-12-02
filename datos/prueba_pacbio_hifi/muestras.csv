@@ -1,0 +1,4 @@
+id_muestra,genoma,lecturas_r1,lecturas_r2,lecturas_largas,tecnologia_largas,plataforma,fecha,hospedante_origen,municipio,origen_publico
+M26,,,,datos/muestras/pacbio/M26_pacbio.fastq.gz,,PacBio,2026-12-02,manzano,,ENA SRR36530850 (P. syringae ABR5; manzano; EE. UU. 2022; PacBio Revio HiFi; BioSample SAMN50736749)
+CTRL_POS,datos/muestras/CTRL_POS.fasta,,,,,Illumina,2026-12-02,,,NCBI GCF_041379965.2 (P. syringae pv. tomato GM 113)
+CTRL_NEG,datos/muestras/CTRL_NEG.fasta,,,,,Illumina,2026-12-02,,,NCBI GCF_000005845.2 (E. coli K-12 MG1655)
