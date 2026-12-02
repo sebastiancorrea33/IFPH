@@ -142,7 +142,9 @@ Más detalle: `docs/instalacion.md` y `docs/DEPENDENCIAS.md`.
 
 ## Limitaciones
 
-- Los textos de `datos/referencia/hospedantes.csv` son **ilustrativos** hasta verificarlos con literatura. Los perfiles de genes se
+- Los textos de `datos/referencia/hospedantes.csv` (enfermedad, hospedantes, síntomas y manejo) tienen fuente desde el 2026-12-01
+  (`docs/fuentes_hospedantes.md`). Las fuentes son de EE. UU. y África, no de Colombia. No se revisó el registro de productos ante el ICA.
+  El manejo de *P. cichorii* es por analogía con la peca bacteriana. Los perfiles de genes se
   calcularon con PHI-base y 37 genomas de NCBI (`docs/perfiles_virulencia.md`), con pocos genomas por patovar.
 - Los umbrales de `config.py` son una propuesta sin calibrar.
 - El árbol MLSA usa 3 genes: tiene menos resolución que GToTree (172 genes).

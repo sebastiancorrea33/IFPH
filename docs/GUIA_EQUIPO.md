@@ -26,7 +26,8 @@ No ensambla ni corre BLAST. Eso ya viene hecho. Usa tres evidencias para la espe
 Y una para el patovar: `virulencia.tsv`.
 
 **Importante:** los datos de `datos/entrada/corrida_prueba/` son **simulados**. Los hice para probar cada caso.
-Los textos y perfiles de genes de `hospedantes.csv` son **ilustrativos** hasta verificarlos con literatura.
+Los textos de `hospedantes.csv` tienen fuente desde el 2026-12-01 (`docs/fuentes_hospedantes.md`); los de `hospedantes_simulado.csv`
+(los que usan los datos simulados) siguen siendo ilustrativos.
 
 ---
 

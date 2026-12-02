@@ -701,6 +701,29 @@ programas se llaman:
   se resuelven en las tres plataformas. No se instaló el ambiente completo ni se hizo una corrida con él. Con conda llegan versiones más
   nuevas que las probadas con `apt` (IQ-TREE 3.1.4, SPAdes 4.3, BLAST 2.17).
 
+**D55. Los textos de `hospedantes.csv` con fuente (ya no "ilustrativos")** (2026-12-01)
+Le pedí a Claude revisar en literatura las recomendaciones de manejo y citarlas todas. Claude revisó también la enfermedad, los
+hospedantes y los síntomas, porque son parte del mismo aviso de "ilustrativo".
+- **Fuentes (12):** 11 artículos de PubMed y la guía de NC State Extension (Scherer et al. 2019). De Jibrin et al. 2022 y de Scherer et al.
+  2019 se leyó el texto completo; de los demás, el resumen. Detalle, frases textuales y qué dato sale de cuál: `docs/fuentes_hospedantes.md`.
+- **Cómo quedó:** cada recomendación de manejo lleva su cita entre paréntesis, así el reporte la muestra en cada viñeta. La columna `fuente`
+  lista las referencias con su DOI, y como ya no empieza con "ILUSTRATIVO", el reporte deja de mostrar el aviso. No cambió el formato del archivo.
+- **Lo que se corrigió porque no tenía fuente:**
+  - "manchas grandes" en *X. gardneri* y "halo clorótico" en *X. vesicatoria*: no se encontraron síntomas propios de esas especies, así que
+    se usan los de la mancha bacteriana;
+  - los síntomas de *P. cichorii*.
+- **Lo que se agregó porque las fuentes lo dicen:**
+  - tratamiento de semilla, malezas solanáceas, no manipular plantas mojadas;
+  - cobre con mancozeb solo preventivo, vigilar la resistencia al cobre, acibenzolar-S-metilo;
+  - variedades resistentes de pimentón;
+  - lechuga como hospedante de *P. cichorii*.
+- **Decisiones de Claude que se pueden cambiar:**
+  - no poner la estreptomicina que menciona Preston 2000: es un antibiótico, y hay cepas tolerantes (Adhikari et al. 2019);
+  - el manejo de *P. cichorii* es **por analogía** con la peca bacteriana, porque no se encontró una guía propia, y así se dice en el archivo.
+- **Límites:** fuentes de EE. UU. y África, no de Colombia; no se revisó el registro de productos ante el ICA; sin dosis.
+- `hospedantes_simulado.csv` (el de los datos simulados) sigue siendo ilustrativo: lo usan las pruebas. Pasan las 106 pruebas de SolanaScan
+  y de la integración.
+
 ## 4. Resultados y hallazgos
 
 Todos salen de `notebooks/01_exploracion.ipynb` (ejecutado completo el 2026-11-28) y de los archivos de `corrida_prueba`.
@@ -1169,6 +1192,7 @@ Uso Claude Code (modelo Claude Opus 5.5) dentro de VS Code y la terminal de WSL.
 | 2026-12-01 | Que instalara Flye, lo conectara al flujo de la forma más eficaz para este equipo, probara con lecturas largas de la web y dejara los resultados | Claude instaló Flye, agregó las lecturas largas a `ifph.py` y a la app (filtro a 40x y Flye en dos partes, D53), buscó y bajó dos secuenciaciones Nanopore públicas, resolvió la falta de memoria (T23) y la descarga lenta (T22), corrió el flujo (R28) y lo comparó con los genomas publicados. |
 | 2026-12-01 | Que corrigiera el README y escribiera un paso a paso muy completo para un usuario nuevo | Claude escribió `docs/PASO_A_PASO.md` (Windows con WSL, Ubuntu, otros Linux y Mac; qué descargar, cómo instalar, primera corrida, app y problemas) y `scripts/revisar_instalacion.py`, y corrigió el README (el `environment.yml` original no sirve para el flujo completo). El camino con conda para Mac no está probado. |
 | 2026-12-01 | Que borrara las dos corridas fallidas y revisara `environment.yml` y `requirements.txt` | Claude borró `corridas/prueba_lecturas_largas` y `corridas/lecturas_largas_intento_1` (~515 MB), revisó qué usa el código y rehízo `environment.yml` (más `environment_flye.yml` y `environment_gtotree.yml`), comprobado con `--dry-run` en Linux y Mac (D54). |
+| 2026-12-01 | Que revisara en literatura las recomendaciones de manejo de `hospedantes.csv` y las citara todas, para quitar el "ilustrativo" | Claude buscó en PubMed y en guías de extensión, reescribió enfermedad, hospedantes, síntomas y manejo con una cita en cada recomendación, escribió `docs/fuentes_hospedantes.md` con frases textuales y marcó lo que es por analogía (*P. cichorii*) (D55). Me falta revisar las fuentes y si sirven para Colombia. |
 
 ## 6. Entrega
 

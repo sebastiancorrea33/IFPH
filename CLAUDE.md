@@ -38,8 +38,9 @@ solo: el flujo sí ensambla, alinea y corre BLAST (ver `README.md`). Desde el 20
   Úsalo para comprobar que el código funciona.
 - `pruebas/casos_error/` tiene archivos con errores a propósito.
 - Los datos reales de bioinformática irán en `datos/entrada/real/` (ignorada por git: no se suben).
-- `datos/referencia/hospedantes.csv` es nuestra base de conocimiento. Sus textos y perfiles de genes
-  son ILUSTRATIVOS hasta que los verifiquemos con literatura. No inventes datos biológicos:
+- `datos/referencia/hospedantes.csv` es nuestra base de conocimiento. Desde el 2026-12-01 sus textos tienen fuente
+  (`docs/fuentes_hospedantes.md`) y sus perfiles de genes salen de PHI-base (`docs/perfiles_virulencia.md`).
+  `hospedantes_simulado.csv` sigue siendo ilustrativo (lo usan las pruebas). No inventes datos biológicos:
   si falta algo, pregúntame o márcalo como pendiente.
 
 ## Cómo quiero que me ayudes (muy importante)
