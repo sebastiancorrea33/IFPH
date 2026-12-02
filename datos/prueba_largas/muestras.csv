@@ -1,0 +1,5 @@
+id_muestra,genoma,lecturas_r1,lecturas_r2,lecturas_largas,tecnologia_largas,plataforma,fecha,hospedante_origen,municipio,origen_publico
+M21,,,,datos/muestras/nanopore/M21_nanopore.fastq.gz,,Nanopore,2026-12-01,tomate,,ENA SRR26415500 (X. euvesicatoria T0319-01; tomate; Taiwán; GridION; BioSample SAMN37865270)
+M22,,,,datos/muestras/nanopore/M22_nanopore.fastq.gz,,Nanopore,2026-12-01,tomate,,ENA SRR30293567 (X. vesicatoria WHRI 8302; tomate; Argentina; PromethION; BioSample SAMN40354507)
+CTRL_POS,datos/muestras/CTRL_POS.fasta,,,,,Illumina,2026-12-01,,,NCBI GCF_041379965.2 (P. syringae pv. tomato GM 113)
+CTRL_NEG,datos/muestras/CTRL_NEG.fasta,,,,,Illumina,2026-12-01,,,NCBI GCF_000005845.2 (E. coli K-12 MG1655)

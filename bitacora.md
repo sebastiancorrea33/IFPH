@@ -225,6 +225,28 @@ Trabajo con Valentina Mariño en la programación. Sebastián Correa y Valentina
   completa ya mostraba LG+R4 entre los mejores por BIC. Con el cambio eligió LG+F+R4 y toda la corrida tardó 47,6 min.
 - **Aprendizaje:** medir cuánto tarda cada paso antes de decidir si hay que cambiar el método.
 
+**T22. Las lecturas Nanopore bajaban muy lento desde ENA** (2026-12-01)
+- **Qué pasó:** los dos archivos de lecturas largas (~650 MB cada uno) bajaban de ENA a 70-300 KB/s: entre 40 minutos y más de 2 horas por archivo.
+- **Causa:** la velocidad del servidor de ENA hacia este equipo (por HTTPS y por FTP fue igual de lenta: 25 KB/s en una prueba de 12 s).
+- **Solución:** NCBI tiene un servicio que entrega el FASTQ directo (`trace.ncbi.nlm.nih.gov/Traces/sra-reads-be/fastq`): ~2 MB/s y con las
+  calidades reales (no las simplificadas de "SRA Lite"). Como no es el mismo archivo que el de ENA, el MD5 de ENA no sirve. Por eso
+  `scripts/descargar_lecturas_largas.sh` comprueba que lleguen las lecturas y las bases que publica ENA. La otra opción, AWS (18 MB/s),
+  entrega formato SRA y pedía instalar sra-tools.
+- **Aprendizaje:** medir la velocidad de cada fuente unos segundos antes de una descarga grande.
+
+**T23. Flye se quedó sin memoria en la etapa de consenso** (2026-12-01)
+- **Qué pasó:** primera corrida con lecturas largas (`corridas/prueba_lecturas_largas/`, 8 hilos). La etapa 1 de Flye (disjointigs) terminó
+  en 33 min y usó como máximo 1,25 GB. A los 2 min de la etapa 2 (consenso) Flye se detuvo: "Looks like the system ran out of memory".
+- **Causa:** en el consenso, Flye abre **un proceso por hilo** y cada uno carga sus datos ("One of the processes exited with code: -9", es decir,
+  el sistema lo mató por falta de memoria). Además, VS Code y Claude Code ocupaban ~1,5 GB de RAM y el swap de 1 GB estaba lleno.
+- **Cómo se confirmó:** se retomó Flye donde quedó (`--resume`, sin repetir los 33 min de la etapa 1): con 4 hilos también se quedó sin memoria
+  (a los 7 min); con 2 hilos pasó y terminó en 5,7 min, máximo 1,26 GB.
+- **Solución:** `correr_flye_por_partes` en `ifph.py`. La etapa de ensamblaje va con todos los hilos (`--stop-after assembly`) y el resto con
+  `config.HILOS_FLYE_CONSENSO = 2` (`--resume`). Confirmado con R28: 37,8 min y máximo 1,26 GB para la corrida entera.
+- **Otro error mío en el camino:** la primera versión de `correr_flye_por_partes` no creaba la carpeta `trabajo/ensamblaje/` y Flye falló al
+  arrancar (el módulo de IFPH sí la creaba). Se arregló y se agregó una prueba con un Flye de mentira que revisa las opciones de cada parte.
+- **Aprendizaje:** que una etapa quepa en memoria no quiere decir que quepan las siguientes; hay que medir el pico de todo el programa.
+
 ## 3. Decisiones
 
 **D1. Cómo leer `ani.tsv` y `blast.tsv`** (2026-11-19)
@@ -632,6 +654,29 @@ errores o subir) y ver corridas. Decisiones de Claude:
 Yo elegí instalar Miniforge y el ambiente `gtotree` (la otra opción era solo desactivar GToTree en la app). Claude agregó la revisión del contenido
 de los archivos (T20) y limitó ModelFinder para GToTree (T21). Para la búsqueda completa: `OPCIONES_IQTREE_GTOTREE = []` en `config.py`.
 
+**D53. Lecturas largas con Flye, pensadas para un equipo de 4 GB** (2026-12-01)
+Le pedí a Claude instalar Flye, conectarlo al flujo y buscar la forma más eficaz de que corra en este equipo (3,7 GB de RAM).
+- **Instalación:** Flye 2.9.7 en su propio ambiente de conda (`flye`, ~280 MB), con el Miniforge de D52. `ifph.py` lo encuentra solo
+  (`preparar_flye`) y agrega su carpeta al final del `PATH`, para no cambiar los demás programas.
+- **Se usa el módulo de IFPH** (`modules/long_read_assembly.py`, de Sebastián y Valentina), sin cambiarlo.
+- **`muestras.csv`:** dos columnas opcionales, `lecturas_largas` y `tecnologia_largas`. Los `muestras.csv` de antes siguen sirviendo.
+  No cambia el contrato de datos (los 7 archivos).
+- **Para que quepa en poca memoria:** antes de Flye se guardan solo las lecturas más largas (≥ 1000 pb, calidad ≥ Q8) hasta ~40x de un genoma
+  de 6 Mb (240 Mb), como hace Filtlong. Opciones que se descartaron:
+
+  | Opción | Ventaja | Desventaja |
+  | --- | --- | --- |
+  | Todas las lecturas | nada se pierde | más memoria y tiempo; con 140x no aporta más (lo que limita es el largo, no la cantidad) |
+  | Las primeras N lecturas (como con Illumina) | simple | se pierden las lecturas largas que estén al final del archivo |
+  | `--asm-coverage` de Flye | ya viene en Flye | Flye igual lee todo el archivo |
+  | Instalar Filtlong | es el estándar | otro programa más; hace lo mismo que 60 líneas de Python |
+  | **Las más largas hasta 40x (elegida)** | menos memoria, lecturas largas cierran el genoma | se pierden lecturas cortas, que casi no ayudan |
+
+- **Modo de Flye:** si no se dice, se elige con la plataforma y la mediana de calidad (Nanopore ≥ Q13 → `--nano-hq`; si no, `--nano-raw`).
+- **App:** un FASTQ que no termina en `_R1`/`_R2` se toma como lecturas largas, con plataforma Nanopore. Si Flye no está, la app no deja correr.
+- **Sin pulido con medaka:** pide más memoria y otro ambiente. Queda como limitación (ver R28: algunos genes de virulencia salen cortados).
+- **Flye en dos partes** (agregado después de T23): ensamblaje con todos los hilos y consenso y pulido con 2.
+
 ## 4. Resultados y hallazgos
 
 Todos salen de `notebooks/01_exploracion.ipynb` (ejecutado completo el 2026-11-28) y de los archivos de `corrida_prueba`.
@@ -1023,6 +1068,32 @@ Limitación: el simulador de Streamlit no puede subir archivos, así que la subi
   genes marcadores) y el control negativo pasa.
 Limitación: una sola corrida y pocas muestras; GToTree es lento en este equipo.
 
+**R28. Primera corrida con lecturas largas Nanopore** (2026-12-01)
+`python ifph.py --muestras datos/prueba_largas/muestras.csv --controles datos/prueba_largas/controles.csv --nombre lecturas_largas --hilos 8`
+→ `corridas/lecturas_largas/` (no se sube). Los 7 archivos están en `datos/entrada/corrida_nanopore_4_muestras/` y una copia de los reportes
+en `~/bioinformatica/presentacion/resultados_lecturas_largas/`. Datos: SRR26415500 (M21, *X. euvesicatoria* T0319-01, tomate, Taiwán, GridION)
+y SRR30293567 (M22, *X. vesicatoria* WHRI 8302, tomate, Argentina, PromethION), bajados de NCBI (T22).
+
+| | M21 | M22 |
+| --- | --- | --- |
+| Lecturas (mediana de largo y calidad) | 60 538, 10 238 pb, Q24,3 | 109 946, 2 752 pb, Q36,3 |
+| Guardadas (40x) | 8 967 de ≥ 20 368 pb | 8 603 de ≥ 20 075 pb |
+| Modo de Flye | `nanopore_hq` | `nanopore_hq` |
+| Tiempo de Flye (parte 1 + parte 2) | 8,8 + 9,2 = 18,0 min | 9,4 + 6,7 = 16,1 min |
+| Ensamblaje | 4 contigs circulares, 5 407 343 pb | 2 contigs circulares, 5 057 601 pb |
+| Genoma publicado | GCF_033122725.1: 4 contigs, 5 407 166 pb (solo Nanopore) | GCF_040202575.2: 2 contigs, 5 057 587 pb (Illumina + Nanopore) |
+| ANI Flye vs. publicado (fastANI) | 99,98 % | 99,997 % |
+| Resultado | *X. euvesicatoria* pv. perforans, alta (ANI 98,79 %, bootstrap 100, Jaccard 0,71) | *X. vesicatoria*, alta (ANI 98,84 %, bootstrap 100), sin patovar |
+
+- Corrida válida (CTRL_POS *P. syringae* pv. tomato; CTRL_NEG sin especie). Total 37,8 min (36 de ellos ensamblando); máximo 1,26 GB de RAM.
+- Las especies coinciden con NCBI. El patovar de M21 no se puede comprobar: NCBI no lo dice y el BioProject (PRJNA1029321) habla de
+  "a new lineage of *Xanthomonas euvesicatoria*".
+- **Control:** el mismo flujo con los genomas publicados da las mismas especies, patovares y confianzas
+  (`corridas/lecturas_largas_genomas_publicados/`, 0,9 min). Solo cambia el Jaccard de M21 (0,83 contra 0,71). Con Flye faltan, por ejemplo,
+  `Xopap`, `Phob` y `Spot`: genes cortados por errores de una base que no se pulieron. Con M22 el Jaccard es igual (0,80).
+Limitaciones: solo dos muestras, las dos *Xanthomonas* y con lecturas de buena calidad (química nueva); no se probó con lecturas viejas
+(R9, menor calidad) ni con PacBio.
+
 **Limitaciones:** los datos son simulados. El contrato de datos y los umbrales de `config.py` son propuestas sin confirmar con bioinformática.
 
 ## 5. Declaración de uso de IA
@@ -1071,6 +1142,8 @@ Uso Claude Code (modelo Claude Opus 5.5) dentro de VS Code y la terminal de WSL.
 | 2026-12-01 | Árbol entendible (género + árbol de muestras), tarjeta de genes "encajan con la referencia X", app del flujo completo y dos documentos para la presentación | Yo decidí: árbol solo del género y otro solo de muestras; no ampliar los genes marcadores sino cambiar la tarjeta; la app con los dos modos. Claude escribió D49 a D51 (`identificacion.py`, `filogenia.py`, `reporte.py`, plantilla, `app.py`, `src/flujo_app.py`, `ifph.py --max-pares`), las pruebas, corrió las pruebas de la app (R26) y escribió `CONTEXTO_PROYECTO.md` y `USO_APP.md` en `~/bioinformatica/presentacion/`, con referencias buscadas en PubMed. Claude corrigió algo que me había dicho: que el gen `cor` del perfil de tomato es la coronatina no estaba verificado. Yo: *pendiente* probar la app en el navegador. |
 | 2026-12-01 | Hacer el pull request y subir el proyecto también al repositorio de Sebastián, aparte | Claude creó el PR #1 en mi repositorio, armó la rama `integracion-solanascan` en el de IFPH sobre su `main` y la subió, comprobó las dos con un clon limpio y encontró y corrigió que faltaban 3 archivos de prueba (T18). Yo: *pendiente* revisar y fusionar el PR, y avisarle a Sebastián de la rama. |
 | 2026-12-01 | Que me ayudara a resolver por qué no pude correr con GToTree | Claude encontró dos problemas (faltaba conda; los archivos que subí no eran genomas). Yo elegí instalar Miniforge. Claude lo instaló con el ambiente `gtotree`, agregó la revisión de archivos en `ifph.py` y en la app, limitó ModelFinder, escribió pruebas y corrió el flujo con GToTree (R27). |
+| 2026-12-01 | Que instalara Flye, lo conectara al flujo de la forma más eficaz para este equipo, probara con lecturas largas de la web y dejara los resultados | Claude instaló Flye, agregó las lecturas largas a `ifph.py` y a la app (filtro a 40x y Flye en dos partes, D53), buscó y bajó dos secuenciaciones Nanopore públicas, resolvió la falta de memoria (T23) y la descarga lenta (T22), corrió el flujo (R28) y lo comparó con los genomas publicados. |
+| 2026-12-01 | Que corrigiera el README y escribiera un paso a paso muy completo para un usuario nuevo | Claude escribió `docs/PASO_A_PASO.md` (Windows con WSL, Ubuntu, otros Linux y Mac; qué descargar, cómo instalar, primera corrida, app y problemas) y `scripts/revisar_instalacion.py`, y corrigió el README (el `environment.yml` original no sirve para el flujo completo). El camino con conda para Mac no está probado. |
 
 ## 6. Entrega
 
@@ -1124,6 +1197,8 @@ Uso Claude Code (modelo Claude Opus 5.5) dentro de VS Code y la terminal de WSL.
   - `653e6c7` (rama `ifph`) App del flujo completo, árbol legible y tarjeta de genes por referencia
   - `ca3b87e` (rama `ifph`) GToTree funcionando y revisión de los archivos de entrada
   - `c78254a` (rama `ifph`) Bitácora: main y la rama de IFPH al día con GToTree
+  - `ae67f07` (rama `ifph`) Lecturas largas con Flye: filtro a 40x, Flye en dos partes y prueba con Nanopore
+  - `f410e17` (rama `ifph`) Guía paso a paso para un usuario nuevo y README corregido
   - pull request #2 (`ifph` → `main`, sin fusionar): GToTree y revisión de los archivos de entrada
 - **Guía para el equipo** (2026-11-28): `docs/GUIA_EQUIPO.md`, para que Sebastián y Valentina puedan clonar el proyecto, correr el programa
   y la app, leer los reportes y probar los errores. Incluye qué necesito que bioinformática me confirme. Está en el repositorio
@@ -1139,7 +1214,8 @@ Uso Claude Code (modelo Claude Opus 5.5) dentro de VS Code y la terminal de WSL.
   quedaron fuera de `main`. A mi pedido ("sube y actualiza todo en github, en los 3 sitios") Claude abrió el
   [pull request #2](https://github.com/sciencegalliart/solanascan/pull/2). *Pendiente:* que yo lo fusione (a Claude no se lo permitió
   el sistema de permisos).
-  Ese mismo día Claude subió los commits de GToTree a la rama `integracion-solanascan` del repositorio de IFPH y abrió allá un pull request a su `main`.
+  Ese mismo día Claude subió los commits de GToTree a la rama `integracion-solanascan` del repositorio de IFPH (commit `0795400`) y abrió allá el [pull request #15](https://github.com/sebastiancorrea33/IFPH/pull/15) a su `main`.
+  Clonada desde GitHub: 251 pruebas pasan; las 25 que fallan son las mismas de antes (faltan datos de prueba o `minimap2`).
 - **Repositorio de IFPH** (2026-12-01): ya soy colaborador de `sebastiancorrea33/IFPH`. Claude subió el proyecto unido **aparte**, en la rama
   `integracion-solanascan` (commit `a3b6e45`), construida sobre su `main` (`e977fb0`) para que se pueda revisar como un pull request normal.
   Después Sebastián la fusionó en su `main` (su pull request #14, commit `a66f79c`). Antes se comprobó que su `main` era idéntico al zip que se integró.

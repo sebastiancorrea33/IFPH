@@ -11,13 +11,18 @@ Uso (desde la raíz del proyecto, con el entorno activado):
 
 muestras.csv tiene una fila por muestra (o control) con estas columnas:
     id_muestra, genoma, lecturas_r1, lecturas_r2, plataforma, fecha, hospedante_origen, municipio
-Cada fila trae O un genoma ensamblado (FASTA) O lecturas Illumina pareadas (FASTQ, se ensamblan).
+y, si hay lecturas largas, también lecturas_largas y tecnologia_largas (opcionales).
+Cada fila trae UNA de tres cosas:
+  - un genoma ensamblado (FASTA, de cualquier plataforma),
+  - lecturas Illumina pareadas (lecturas_r1 y lecturas_r2; se ensamblan con SPAdes), o
+  - lecturas largas Nanopore o PacBio (lecturas_largas, un solo FASTQ; se ensamblan con Flye).
 Los controles (CTRL_POS, CTRL_NEG) van en muestras.csv como una muestra más; lo que se espera de
 ellos va en controles.csv.
 
 Etapas:
   0. Preparar la carpeta de la corrida y las referencias
-  1. Lecturas -> control de calidad (fastp, FastQC) -> ensamblaje (SPAdes)   [solo si hay lecturas]
+  1. Lecturas -> control de calidad (fastp, FastQC) -> ensamblaje (SPAdes)   [solo si hay lecturas Illumina]
+     Lecturas largas -> las más largas hasta 40x -> ensamblaje (Flye)         [solo si hay lecturas largas]
   2. ANI (fastANI)                                         -> ani.tsv
   3. Genes marcadores gyrB, rpoD, rpoB (blastn)            -> blast.tsv
   4. Árbol (MLSA: MAFFT + IQ-TREE, o GToTree + IQ-TREE)    -> arbol.nwk
@@ -44,7 +49,7 @@ import solanascan
 from modules.identification import cargar_referencias, identificar_varias
 from modules.markers import escribir_blast_marcadores, escribir_marcadores, extraer_marcadores
 from modules.phylogeny import arbol_mlsa, correr_gtotree, correr_iqtree, enraizar_punto_medio, escribir_arbol
-from modules.sequence_reader import revisar_genoma, revisar_lecturas
+from modules.sequence_reader import calidad_promedio, revisar_genoma, revisar_lecturas
 from modules.virulence import buscar_virulencia, preparar_phibase
 
 CONTROLES = {"CTRL_POS", "CTRL_NEG"}
@@ -93,6 +98,33 @@ def comando_gtotree():
     return None
 
 
+def preparar_flye():
+    """
+    Busca Flye y devuelve su ruta, o None si no está.
+
+    Flye vive en su propio ambiente de conda (config.AMBIENTE_FLYE). Si no está en el PATH, se busca la carpeta
+    del ambiente y su bin/ se agrega al FINAL del PATH: así modules/long_read_assembly.py (de IFPH) lo encuentra,
+    y los demás programas (python, blastn...) siguen siendo los de siempre.
+    """
+    if shutil.which("flye"):
+        return shutil.which("flye")
+    candidatos = [shutil.which("conda")] + [str(c) for c in config.CONDA_POSIBLES]
+    for conda in candidatos:
+        if not conda or not Path(conda).exists():
+            continue
+        try:
+            ambientes = subprocess.run([conda, "env", "list"], capture_output=True, text=True, check=True).stdout
+        except (OSError, subprocess.CalledProcessError):
+            continue
+        for linea in ambientes.splitlines():
+            partes = linea.split()
+            if partes and partes[0] == config.AMBIENTE_FLYE and (Path(partes[-1]) / "bin" / "flye").exists():
+                carpeta_bin = str(Path(partes[-1]) / "bin")
+                os.environ["PATH"] = os.pathsep.join([os.environ.get("PATH", ""), carpeta_bin])
+                return str(Path(carpeta_bin) / "flye")
+    return None
+
+
 def revisar_archivos(muestras):
     """
     Revisa que cada genoma sea de verdad un genoma de ADN y que las lecturas sean FASTQ de ADN (D52).
@@ -104,6 +136,8 @@ def revisar_archivos(muestras):
             e, a, _ = revisar_genoma(fila["genoma"])
             errores += [f"{fila['id_muestra']}: {m}" for m in e]
             avisos += [f"{fila['id_muestra']}: {m}" for m in a]
+        elif not vacio(fila.get("lecturas_largas")):
+            errores += [f"{fila['id_muestra']}: {m}" for m in revisar_lecturas(fila["lecturas_largas"])]
         else:
             for columna in ["lecturas_r1", "lecturas_r2"]:
                 errores += [f"{fila['id_muestra']}: {m}" for m in revisar_lecturas(fila[columna])]
@@ -145,8 +179,18 @@ def paso(numero, texto):
 # --------------------------------------------------------------------------
 
 def leer_muestras(ruta):
-    """Lee muestras.csv y comprueba que cada fila tenga genoma o lecturas (no las dos ni ninguna)."""
+    """
+    Lee muestras.csv y comprueba que cada fila tenga UNA sola fuente: genoma, lecturas Illumina o lecturas largas.
+
+    Las columnas lecturas_largas y tecnologia_largas son opcionales: si no están, se agregan vacías
+    (así siguen sirviendo los muestras.csv de antes).
+    """
+    from modules.long_read_assembly import MODOS_FLYE
+
     tabla = pd.read_csv(ruta, dtype=str)
+    for columna in ["lecturas_largas", "tecnologia_largas"]:
+        if columna not in tabla.columns:
+            tabla[columna] = pd.NA
     obligatorias = ["id_muestra", "genoma", "lecturas_r1", "lecturas_r2"] + config.COLUMNAS_METADATOS[1:]
     faltantes = set(obligatorias) - set(tabla.columns)
     if faltantes:
@@ -157,8 +201,14 @@ def leer_muestras(ruta):
     for _, fila in tabla.iterrows():
         tiene_genoma = not vacio(fila["genoma"])
         tiene_lecturas = not vacio(fila["lecturas_r1"]) and not vacio(fila["lecturas_r2"])
-        if tiene_genoma == tiene_lecturas:
-            raise SystemExit(f"{ruta}: {fila['id_muestra']} debe tener un genoma O dos archivos de lecturas.")
+        tiene_largas = not vacio(fila["lecturas_largas"])
+        if tiene_genoma + tiene_lecturas + tiene_largas != 1:
+            raise SystemExit(f"{ruta}: {fila['id_muestra']} debe tener UNA de estas: un genoma, dos archivos de "
+                             f"lecturas Illumina (lecturas_r1 y lecturas_r2) o un archivo de lecturas largas.")
+        tecnologia = fila["tecnologia_largas"]
+        if not vacio(tecnologia) and str(tecnologia).strip().lower() not in MODOS_FLYE:
+            raise SystemExit(f"{ruta}: {fila['id_muestra']}: tecnologia_largas '{tecnologia}' no existe. "
+                             f"Opciones: {', '.join(MODOS_FLYE)} (o vacío para elegirla sola).")
     return tabla
 
 
@@ -257,6 +307,150 @@ def escribir_metadatos(muestras, carpeta):
 # Programa principal
 # --------------------------------------------------------------------------
 
+def submuestrear_largas(entrada, salida, bases_objetivo, largo_min=None, calidad_min=None):
+    """
+    Guarda solo las lecturas largas más largas hasta juntar `bases_objetivo` bases (como Filtlong, D53).
+
+    Se lee el archivo dos veces para no tenerlo entero en memoria:
+      1. se anota el largo y la calidad promedio de cada lectura y se elige el largo de corte;
+      2. se copian las lecturas buenas con largo >= ese corte.
+    Lee .fastq o .fastq.gz y escribe .fastq.gz. Devuelve un diccionario con los números del filtro.
+    """
+    import gzip
+    from statistics import median
+
+    largo_min = config.LARGO_MIN_LECTURA if largo_min is None else largo_min
+    calidad_min = config.CALIDAD_MIN_LECTURA if calidad_min is None else calidad_min
+    abrir = gzip.open if str(entrada).endswith(".gz") else open
+
+    def lecturas(archivo):
+        """Da (encabezado, secuencia, calidad) de cada lectura; cada lectura FASTQ ocupa 4 líneas."""
+        while True:
+            encabezado = archivo.readline()
+            if not encabezado:
+                return
+            secuencia = archivo.readline().rstrip("\n")
+            archivo.readline()
+            calidad = archivo.readline().rstrip("\n")
+            yield encabezado, secuencia, calidad
+
+    # Pasada 1: largo y calidad de todas las lecturas
+    largos, calidades, buenas = [], [], []
+    with abrir(entrada, "rt") as archivo:
+        for _, secuencia, calidad in lecturas(archivo):
+            q = calidad_promedio(calidad)
+            largos.append(len(secuencia))
+            calidades.append(q)
+            if len(secuencia) >= largo_min and q >= calidad_min:
+                buenas.append(len(secuencia))
+    if not buenas:
+        raise SystemExit(f"{entrada}: ninguna lectura mide >= {largo_min} pb con calidad >= {calidad_min}.")
+
+    # Largo de corte: se suman las lecturas buenas de la más larga a la más corta hasta llegar al objetivo.
+    corte, juntadas = largo_min, 0
+    for largo in sorted(buenas, reverse=True):
+        juntadas += largo
+        corte = largo
+        if juntadas >= bases_objetivo:
+            break
+
+    # Pasada 2: copiar las lecturas elegidas
+    guardadas, bases_guardadas = 0, 0
+    Path(salida).parent.mkdir(parents=True, exist_ok=True)
+    with abrir(entrada, "rt") as archivo, gzip.open(salida, "wt", compresslevel=1) as destino:
+        for encabezado, secuencia, calidad in lecturas(archivo):
+            if len(secuencia) >= corte and calidad_promedio(calidad) >= calidad_min:
+                destino.write(f"{encabezado}{secuencia}\n+\n{calidad}\n")
+                guardadas += 1
+                bases_guardadas += len(secuencia)
+    return {"lecturas_iniciales": len(largos), "bases_iniciales": sum(largos),
+            "mediana_largo": int(median(largos)), "mediana_calidad": round(median(calidades), 1),
+            "largo_corte": corte, "lecturas_guardadas": guardadas, "bases_guardadas": bases_guardadas}
+
+
+def elegir_tecnologia(tecnologia, plataforma, mediana_calidad):
+    """
+    Modo de Flye para unas lecturas largas.
+
+    Si muestras.csv trae tecnologia_largas, se usa esa. Si no, se elige con la plataforma y la calidad:
+    PacBio con mediana >= 20 -> pacbio_hifi; otro PacBio -> pacbio_clr;
+    Nanopore con mediana >= config.CALIDAD_NANO_HQ -> nanopore_hq; si no -> nanopore_raw.
+    """
+    if not vacio(tecnologia):
+        return str(tecnologia).strip().lower()
+    if "pacbio" in str(plataforma).lower():
+        return "pacbio_hifi" if mediana_calidad >= 20 else "pacbio_clr"
+    return "nanopore_hq" if mediana_calidad >= config.CALIDAD_NANO_HQ else "nanopore_raw"
+
+
+def correr_flye_por_partes(lecturas, modo, carpeta, hilos):
+    """
+    Corre Flye en dos partes para que quepa en un equipo de 4 GB (T23):
+      1. etapa de ensamblaje (disjointigs) con todos los hilos: --stop-after assembly
+      2. el resto (consenso, grafo de repeticiones, contigs, pulido) con config.HILOS_FLYE_CONSENSO hilos: --resume
+    Usa las funciones del módulo de IFPH (modules/long_read_assembly.py) para revisar Flye, las lecturas y el modo.
+    Devuelve {"version", "modo", "ensamblaje", "segundos_parte_1", "segundos_parte_2"}.
+    """
+    from modules.long_read_assembly import obtener_modo_flye, obtener_version_flye, validar_lecturas_largas, verificar_flye
+
+    validar_lecturas_largas(str(lecturas))
+    Path(carpeta).parent.mkdir(parents=True, exist_ok=True)      # Flye crea la carpeta, pero no la de arriba
+    base = [verificar_flye(), obtener_modo_flye(modo), str(Path(lecturas).resolve()),
+            "--out-dir", str(Path(carpeta).resolve()), "--iterations", "1"]
+    hilos_resto = min(hilos, config.HILOS_FLYE_CONSENSO)
+    partes = [(f"parte 1 (ensamblaje, {hilos} hilos)", ["--threads", str(hilos), "--stop-after", "assembly"]),
+              (f"parte 2 (consenso y pulido, {hilos_resto} hilos)", ["--threads", str(hilos_resto), "--resume"])]
+    segundos = []
+    for texto, extra in partes:
+        print(f"    Flye en modo {modo}, {texto} (puede tardar)", flush=True)
+        t0 = time.time()
+        resultado = subprocess.run(base + extra, capture_output=True, text=True)
+        segundos.append(round(time.time() - t0))
+        if resultado.returncode != 0:
+            raise SystemExit(f"Flye terminó con error en la {texto}. Mira {carpeta}/flye.log.\n"
+                             f"{resultado.stderr[-1500:]}")
+    ensamblaje = Path(carpeta) / "assembly.fasta"
+    if not ensamblaje.is_file() or ensamblaje.stat().st_size == 0:
+        raise SystemExit(f"Flye terminó, pero no generó {ensamblaje}.")
+    return {"version": obtener_version_flye(), "modo": modo, "ensamblaje": str(ensamblaje),
+            "segundos_parte_1": segundos[0], "segundos_parte_2": segundos[1]}
+
+
+def ensamblar_largas(id_muestra, lecturas, tecnologia, plataforma, trabajo, hilos):
+    """Lecturas largas -> las más largas hasta 40x -> Flye -> contigs >= LONGITUD_MIN_CONTIG pb. Devuelve el FASTA."""
+    from modules.assembly import analizar_ensamblaje
+
+    objetivo = config.COBERTURA_LARGAS * config.TAMANO_GENOMA_PB
+    filtradas = trabajo / "lecturas" / f"{id_muestra}_largas.fastq.gz"
+    filtro = submuestrear_largas(lecturas, filtradas, objetivo)
+    print(f"    lecturas: {filtro['lecturas_iniciales']} ({filtro['bases_iniciales'] / 1e6:.0f} Mb), mediana "
+          f"{filtro['mediana_largo']} pb y calidad {filtro['mediana_calidad']}; se guardan {filtro['lecturas_guardadas']} "
+          f"de >= {filtro['largo_corte']} pb ({filtro['bases_guardadas'] / 1e6:.0f} Mb, "
+          f"~{filtro['bases_guardadas'] / config.TAMANO_GENOMA_PB:.0f}x)")
+
+    modo = elegir_tecnologia(tecnologia, plataforma, filtro["mediana_calidad"])
+    carpeta_flye = trabajo / "ensamblaje" / id_muestra
+    if carpeta_flye.exists():
+        shutil.rmtree(carpeta_flye)
+    flye = correr_flye_por_partes(filtradas, modo, carpeta_flye, hilos)
+
+    contigs = [r for r in SeqIO.parse(carpeta_flye / "assembly.fasta", "fasta") if len(r.seq) >= LONGITUD_MIN_CONTIG]
+    salida = trabajo / "ensamblaje" / f"{id_muestra}{config.EXT_FASTA}"
+    SeqIO.write(contigs, salida, "fasta")
+    estadisticas = analizar_ensamblaje(salida)
+    # assembly_info.txt de Flye dice qué contigs quedaron circulares (cromosoma o plásmido completo).
+    info = pd.read_csv(carpeta_flye / "assembly_info.txt", sep="\t")
+    circulares = info.loc[info["circ."] == "Y", ["#seq_name", "length", "cov."]].values.tolist()
+    resumen = {"filtro_lecturas": filtro, "modo_flye": modo, "version_flye": flye["version"],
+               "segundos_flye": [flye["segundos_parte_1"], flye["segundos_parte_2"]],
+               "contigs_circulares": circulares, **estadisticas}
+    (trabajo / "ensamblaje" / f"{id_muestra}_estadisticas.json").write_text(
+        json.dumps(resumen, indent=2, ensure_ascii=False, default=str))
+    print(f"    ensamblaje: {len(contigs)} contigs >= {LONGITUD_MIN_CONTIG} pb, {len(circulares)} circulares, "
+          f"estadísticas: {estadisticas}")
+    return salida
+
+
 def leer_argumentos(argumentos=None):
     p = argparse.ArgumentParser(description="IFPH: de genomas o lecturas a un reporte por muestra.")
     p.add_argument("--muestras", required=True, help="CSV con una fila por muestra (ver el inicio de ifph.py)")
@@ -281,6 +475,7 @@ def main(argumentos=None):
     muestras = leer_muestras(a.muestras)
     revisar_archivos(muestras)
     hay_lecturas = muestras["lecturas_r1"].notna().any()
+    hay_largas = muestras["lecturas_largas"].notna().any()
 
     iqtree = elegir_iqtree()
     necesarios = ["fastANI", "blastn", "diamond"]
@@ -294,6 +489,9 @@ def main(argumentos=None):
             raise SystemExit("Falta IQ-TREE (iqtree3, iqtree2 o iqtree).")
     if hay_lecturas:
         necesarios += ["fastp", "fastqc", "spades.py"]
+    if hay_largas and preparar_flye() is None:
+        raise SystemExit("Hay lecturas largas, pero Flye no está disponible: falta conda o el ambiente 'flye'. "
+                         "Instálalo (docs/GUIA_IFPH.md, sección Instalación).")
     revisar_programas(necesarios)
 
     nombre = a.nombre or f"corrida_{datetime.now():%Y%m%d_%H%M}"
@@ -325,6 +523,10 @@ def main(argumentos=None):
             if not genoma.exists():
                 raise SystemExit(f"No existe el genoma de {id_muestra}: {genoma}")
             print(f"    {id_muestra}: genoma {genoma}")
+        elif not vacio(fila["lecturas_largas"]):
+            print(f"    {id_muestra}: lecturas largas -> filtro y ensamblaje con Flye (puede tardar)")
+            genoma = ensamblar_largas(id_muestra, fila["lecturas_largas"], fila["tecnologia_largas"],
+                                      fila["plataforma"], trabajo, a.hilos)
         else:
             print(f"    {id_muestra}: lecturas -> control de calidad y ensamblaje (puede tardar)")
             genoma = ensamblar(id_muestra, fila["lecturas_r1"], fila["lecturas_r2"], trabajo, a.hilos, a.memoria,

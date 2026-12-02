@@ -2,7 +2,8 @@
 Funciones de apoyo de la app para el flujo completo (decisión D51, 2026-12-01).
 
 La app (app.py) usa estas funciones para:
-  1. reconocer qué archivos subió la persona (FASTA = genoma; FASTQ = lecturas, en pares R1/R2),
+  1. reconocer qué archivos subió la persona (FASTA = genoma; FASTQ en pares R1/R2 = lecturas Illumina;
+     FASTQ sin pareja = lecturas largas Nanopore o PacBio, D53),
   2. guardarlos y escribir muestras.csv y controles.csv,
   3. lanzar ifph.py como un proceso aparte (tarda de minutos a casi una hora) y seguir su avance.
 
@@ -57,21 +58,24 @@ def agrupar_archivos(nombres):
     Agrupa los nombres de archivo en muestras.
 
     Retorna (muestras, problemas):
-    - muestras: lista de diccionarios {id_muestra, genoma, lecturas_r1, lecturas_r2, tipo}
+    - muestras: lista de diccionarios {id_muestra, genoma, lecturas_r1, lecturas_r2, lecturas_largas, tipo}
       (los valores son los nombres de archivo tal como se subieron).
     - problemas: lista de mensajes (archivo que no es FASTA ni FASTQ, lectura sin su pareja...).
+
+    Un FASTQ cuyo nombre no termina en _R1/_R2 (o _1/_2) se toma como lecturas largas (D53).
     """
+    vacia = {"genoma": "", "lecturas_r1": "", "lecturas_r2": "", "lecturas_largas": ""}
     muestras, problemas, pares = [], [], {}
     for nombre in sorted(nombres):
         tipo = tipo_de_archivo(nombre)
         base = quitar_extension(Path(nombre).name)
         if tipo == "fasta":
-            muestras.append({"id_muestra": limpiar_id(base), "genoma": nombre,
-                             "lecturas_r1": "", "lecturas_r2": "", "tipo": "genoma"})
+            muestras.append({"id_muestra": limpiar_id(base), **vacia, "genoma": nombre, "tipo": "genoma"})
         elif tipo == "fastq":
             coincidencia = PATRON_PAR.match(base)
             if not coincidencia:
-                problemas.append(f"{nombre}: no se sabe si es R1 o R2 (el nombre debe terminar en _R1 / _R2 o _1 / _2)")
+                muestras.append({"id_muestra": limpiar_id(base), **vacia, "lecturas_largas": nombre,
+                                 "tipo": "lecturas largas"})
                 continue
             par = pares.setdefault(coincidencia["base"], {})
             par[coincidencia["lectura"]] = nombre
@@ -80,11 +84,12 @@ def agrupar_archivos(nombres):
 
     for base, par in sorted(pares.items()):
         if "1" in par and "2" in par:
-            muestras.append({"id_muestra": limpiar_id(base), "genoma": "",
-                             "lecturas_r1": par["1"], "lecturas_r2": par["2"], "tipo": "lecturas"})
+            muestras.append({"id_muestra": limpiar_id(base), **vacia, "lecturas_r1": par["1"],
+                             "lecturas_r2": par["2"], "tipo": "lecturas"})
         else:
             falta = "R2" if "1" in par else "R1"
-            problemas.append(f"{base}: falta el archivo {falta} de las lecturas")
+            problemas.append(f"{base}: falta el archivo {falta} de las lecturas. Si son lecturas largas (un solo "
+                             f"archivo), quita el _1 o _R1 del nombre.")
 
     vistos = set()
     for muestra in muestras:
@@ -109,7 +114,12 @@ def revisar_subidos(archivos, muestras):
     errores, avisos = [], []
     with tempfile.TemporaryDirectory() as temporal:
         for muestra in muestras:
-            nombres = [muestra["genoma"]] if muestra["genoma"] else [muestra["lecturas_r1"], muestra["lecturas_r2"]]
+            if muestra["genoma"]:
+                nombres = [muestra["genoma"]]
+            elif muestra.get("lecturas_largas"):
+                nombres = [muestra["lecturas_largas"]]
+            else:
+                nombres = [muestra["lecturas_r1"], muestra["lecturas_r2"]]
             for nombre in nombres:
                 ruta = Path(temporal) / Path(nombre).name
                 ruta.write_bytes(archivos[nombre])
@@ -127,6 +137,12 @@ def gtotree_disponible():
     """True si hay conda y el ambiente 'gtotree' (ver ifph.comando_gtotree)."""
     import ifph
     return ifph.comando_gtotree() is not None
+
+
+def flye_disponible():
+    """True si Flye está en el PATH o en el ambiente de conda 'flye' (ver ifph.preparar_flye)."""
+    import ifph
+    return ifph.preparar_flye() is not None
 
 
 def nombre_de_corrida(texto=None):
@@ -162,6 +178,8 @@ def preparar_entradas(nombre, archivos, tabla_muestras, controles, controles_de_
             "genoma": ruta(fila.get("genoma", "")),
             "lecturas_r1": ruta(fila.get("lecturas_r1", "")),
             "lecturas_r2": ruta(fila.get("lecturas_r2", "")),
+            "lecturas_largas": ruta(fila.get("lecturas_largas", "")),
+            "tecnologia_largas": "",                  # vacío: ifph.py la elige con la plataforma y la calidad
             **{columna: ("" if pd.isna(fila.get(columna, "")) else fila.get(columna, ""))
                for columna in config.COLUMNAS_METADATOS[1:]},
         })
@@ -170,7 +188,8 @@ def preparar_entradas(nombre, archivos, tabla_muestras, controles, controles_de_
             genoma = config.RAIZ / "datos" / "muestras" / f"{id_control}.fasta"
             if genoma.exists() and id_control not in {f["id_muestra"] for f in filas}:
                 filas.append({"id_muestra": id_control, "genoma": str(genoma.resolve()), "lecturas_r1": "",
-                              "lecturas_r2": "", "plataforma": "Illumina",
+                              "lecturas_r2": "", "lecturas_largas": "", "tecnologia_largas": "",
+                              "plataforma": "Illumina",
                               "fecha": f"{datetime.now():%Y-%m-%d}", "hospedante_origen": "", "municipio": ""})
     pd.DataFrame(filas).to_csv(carpeta / "muestras.csv", index=False)
     if controles is not None and not controles.empty:

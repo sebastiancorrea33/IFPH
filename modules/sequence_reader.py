@@ -143,6 +143,13 @@ def revisar_genoma(ruta):
     return errores, avisos, resumen
 
 
+def calidad_promedio(texto_calidad):
+    """Calidad Phred promedio de una lectura a partir de su línea de calidad FASTQ ('I' = 40, '+' = 10)."""
+    if not texto_calidad:
+        return 0.0
+    return sum(texto_calidad.encode()) / len(texto_calidad) - 33
+
+
 def revisar_lecturas(ruta, cuantas=1000):
     """Revisa las primeras `cuantas` lecturas de un FASTQ (.fastq o .fastq.gz). Devuelve una lista de errores."""
     nombre = Path(ruta).name

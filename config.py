@@ -98,6 +98,23 @@ AMBIENTE_GTOTREE = "gtotree"
 # matriz LG con dos formas de variación entre sitios (D52). Para la búsqueda completa: OPCIONES_IQTREE_GTOTREE = [].
 OPCIONES_IQTREE_GTOTREE = ["-mset", "LG", "-mrate", "G4,R4"]
 
+# Lecturas largas (Nanopore o PacBio) -> Flye (D53). Flye vive en su propio ambiente de conda.
+AMBIENTE_FLYE = "flye"
+# Antes de Flye se guardan solo las lecturas más largas hasta juntar COBERTURA_LARGAS x TAMANO_GENOMA_PB bases
+# (como hace Filtlong). Con 40x Flye ensambla bien un genoma bacteriano y cabe en un equipo de 4 GB de RAM.
+COBERTURA_LARGAS = 40
+TAMANO_GENOMA_PB = 6_000_000        # Pseudomonas ~6 Mb, Xanthomonas ~5 Mb: se usa el más grande
+LARGO_MIN_LECTURA = 1000            # lecturas más cortas no ayudan a Flye
+CALIDAD_MIN_LECTURA = 8             # calidad Phred promedio mínima de una lectura
+# Si la mediana de calidad de las lecturas Nanopore es >= este valor se usa el modo --nano-hq de Flye
+# (lecturas de química R10 / basecalling SUP, < 5 % de error); si no, --nano-raw.
+CALIDAD_NANO_HQ = 13
+# Flye se corre en dos partes (T23): la etapa 1 (disjointigs) con todos los hilos, porque ahí está casi todo el tiempo,
+# y el resto (consenso, grafo, pulido) con pocos hilos, porque en esas etapas Flye abre un proceso por hilo y cada
+# uno carga sus datos. En este equipo (3,7 GB): con 8 y con 4 hilos se quedó sin memoria en el consenso; con 2 pasó
+# (máximo 1,26 GB).
+HILOS_FLYE_CONSENSO = 2
+
 # --- Archivos de IFPH ---
 ARCHIVO_REFERENCIAS_SOLANACEAS = RAIZ / "docs" / "referencias_solanaceas.csv"
 ARCHIVO_ACCESIONES = RAIZ / "docs" / "referencias_accesiones.csv"
