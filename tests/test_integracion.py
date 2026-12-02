@@ -314,6 +314,24 @@ def test_submuestrear_largas_sin_lecturas_buenas(tmp_path):
         ifph.submuestrear_largas(entrada, tmp_path / "s.fastq.gz", 1000, largo_min=1000, calidad_min=8)
 
 
+def test_calidad_minima_solo_para_nanopore():
+    import config
+    # PacBio RS II trae calidades de Q0 a Q4 (T24): no se filtra por calidad, solo por largo
+    assert ifph.calidad_minima_para("", "PacBio") == 0
+    assert ifph.calidad_minima_para("pacbio_clr", "") == 0
+    assert ifph.calidad_minima_para("", "Nanopore") == config.CALIDAD_MIN_LECTURA
+    assert ifph.calidad_minima_para(None, "Nanopore") == config.CALIDAD_MIN_LECTURA
+
+
+def test_submuestrear_largas_pacbio_con_calidad_baja(tmp_path):
+    entrada = tmp_path / "pacbio.fastq"
+    escribir_fastq(entrada, [(3000, "$"), (5000, "$"), (500, "$")])     # Q3 en todo, como la copia de NCBI
+    filtro = ifph.submuestrear_largas(entrada, tmp_path / "s.fastq.gz", 6000, largo_min=1000,
+                                      calidad_min=ifph.calidad_minima_para("", "PacBio"))
+    assert filtro["lecturas_guardadas"] == 2 and filtro["mediana_calidad"] == 3
+    assert ifph.elegir_tecnologia("", "PacBio", filtro["mediana_calidad"]) == "pacbio_clr"
+
+
 def test_elegir_tecnologia():
     assert ifph.elegir_tecnologia("pacbio_hifi", "Nanopore", 10) == "pacbio_hifi"     # lo que diga muestras.csv
     assert ifph.elegir_tecnologia("", "Nanopore", 18) == "nanopore_hq"

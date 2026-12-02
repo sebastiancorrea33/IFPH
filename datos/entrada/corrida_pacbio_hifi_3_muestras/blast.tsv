@@ -1,0 +1,30 @@
+CTRL_POS|gyrB	REF_Pst_01|gyrB	98.801	2418	100	0.0	4231	Pseudomonas syringae pv. tomato
+CTRL_POS|gyrB	REF_Pvi_01|gyrB	90.116	2418	100	0.0	3284	Pseudomonas viridiflava
+CTRL_POS|gyrB	REF_Pca_01|gyrB	88.907	2416	99	0.0	3149	Pseudomonas capsici
+CTRL_POS|gyrB	REF_Pme_01|gyrB	86.973	2418	99	0.0	2934	Pseudomonas mediterranea
+CTRL_POS|gyrB	REF_Pco_01|gyrB	86.435	2418	99	0.0	2875	Pseudomonas corrugata
+CTRL_POS|rpoB	REF_Pst_01|rpoB	99.730	4074	100	0.0	7298	Pseudomonas syringae pv. tomato
+CTRL_POS|rpoB	REF_Pvi_01|rpoB	92.955	4074	100	0.0	6054	Pseudomonas viridiflava
+CTRL_POS|rpoB	REF_Pca_01|rpoB	92.072	4074	100	0.0	5891	Pseudomonas capsici
+CTRL_POS|rpoB	REF_Pme_01|rpoB	89.568	4074	100	0.0	5432	Pseudomonas mediterranea
+CTRL_POS|rpoB	REF_Pco_01|rpoB	89.568	4074	100	0.0	5432	Pseudomonas corrugata
+CTRL_POS|rpoD	REF_Pst_01|rpoD	99.352	1851	100	0.0	3285	Pseudomonas syringae pv. tomato
+CTRL_POS|rpoD	REF_Pvi_01|rpoD	93.247	1851	100	0.0	2775	Pseudomonas viridiflava
+CTRL_POS|rpoD	REF_Pca_01|rpoD	91.100	1854	100	0.0	2597	Pseudomonas capsici
+CTRL_POS|rpoD	REF_Pco_01|rpoD	86.933	1852	99	0.0	2249	Pseudomonas corrugata
+CTRL_POS|rpoD	REF_Pme_01|rpoD	86.717	1852	99	0.0	2231	Pseudomonas mediterranea
+M26|gyrB	REF_Pst_01|gyrB	93.135	2418	100	0.0	3613	Pseudomonas syringae pv. tomato
+M26|gyrB	REF_Pvi_01|gyrB	90.488	2418	100	0.0	3324	Pseudomonas viridiflava
+M26|gyrB	REF_Pca_01|gyrB	89.445	2416	99	0.0	3208	Pseudomonas capsici
+M26|gyrB	REF_Pme_01|gyrB	87.009	2417	99	0.0	2944	Pseudomonas mediterranea
+M26|gyrB	REF_Pco_01|gyrB	86.554	2417	99	0.0	2894	Pseudomonas corrugata
+M26|rpoB	REF_Pst_01|rpoB	95.336	4074	100	0.0	6491	Pseudomonas syringae pv. tomato
+M26|rpoB	REF_Pvi_01|rpoB	93.888	4074	100	0.0	6225	Pseudomonas viridiflava
+M26|rpoB	REF_Pca_01|rpoB	92.489	4074	100	0.0	5968	Pseudomonas capsici
+M26|rpoB	REF_Pme_01|rpoB	89.912	4074	100	0.0	5495	Pseudomonas mediterranea
+M26|rpoB	REF_Pco_01|rpoB	89.863	4074	100	0.0	5486	Pseudomonas corrugata
+M26|rpoD	REF_Pst_01|rpoD	95.732	1851	100	0.0	2983	Pseudomonas syringae pv. tomato
+M26|rpoD	REF_Pvi_01|rpoD	93.571	1851	100	0.0	2802	Pseudomonas viridiflava
+M26|rpoD	REF_Pca_01|rpoD	91.518	1851	100	0.0	2631	Pseudomonas capsici
+M26|rpoD	REF_Pme_01|rpoD	87.095	1852	99	0.0	2262	Pseudomonas mediterranea
+M26|rpoD	REF_Pco_01|rpoD	86.792	1855	99	0.0	2241	Pseudomonas corrugata

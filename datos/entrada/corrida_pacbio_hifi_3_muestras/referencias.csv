@@ -1,0 +1,15 @@
+id_referencia,especie,patovar
+REF_Pst_01,Pseudomonas syringae,pv. tomato
+REF_Pca_01,Pseudomonas capsici,
+REF_Pco_01,Pseudomonas corrugata,
+REF_Pme_01,Pseudomonas mediterranea,
+REF_Pvi_01,Pseudomonas viridiflava,
+REF_Ppu_01,Pseudomonas putida,
+REF_Pae_01,Pseudomonas aeruginosa,
+REF_Xeu_01,Xanthomonas euvesicatoria,pv. euvesicatoria
+REF_Xeu_02,Xanthomonas euvesicatoria,pv. euvesicatoria
+REF_Xeu_03,Xanthomonas euvesicatoria,pv. perforans
+REF_Xho_01,Xanthomonas hortorum,pv. gardneri
+REF_Xve_01,Xanthomonas vesicatoria,
+REF_Xar_01,Xanthomonas arboricola,
+REF_Xca_01,Xanthomonas campestris,pv. campestris

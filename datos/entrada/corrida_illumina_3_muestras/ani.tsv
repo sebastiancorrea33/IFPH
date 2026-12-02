@@ -1,0 +1,14 @@
+genomas/M23.fasta	referencias/REF_Xeu_01.fasta	99.8681	1405	1446
+genomas/M23.fasta	referencias/REF_Xeu_02.fasta	99.2234	1020	1446
+genomas/M23.fasta	referencias/REF_Xeu_03.fasta	98.3483	1251	1446
+genomas/M23.fasta	referencias/REF_Xar_01.fasta	87.2566	1099	1446
+genomas/M23.fasta	referencias/REF_Xho_01.fasta	86.726	1045	1446
+genomas/M23.fasta	referencias/REF_Xve_01.fasta	86.5966	1153	1446
+genomas/M23.fasta	referencias/REF_Xca_01.fasta	85.766	1106	1446
+genomas/CTRL_POS.fasta	referencias/REF_Pst_01.fasta	98.6521	1863	2108
+genomas/CTRL_POS.fasta	referencias/REF_Pvi_01.fasta	84.2844	1342	2108
+genomas/CTRL_POS.fasta	referencias/REF_Pca_01.fasta	82.7992	1171	2108
+genomas/CTRL_POS.fasta	referencias/REF_Pme_01.fasta	80.7007	879	2108
+genomas/CTRL_POS.fasta	referencias/REF_Pco_01.fasta	80.429	835	2108
+genomas/CTRL_POS.fasta	referencias/REF_Ppu_01.fasta	79.7609	745	2108
+genomas/CTRL_POS.fasta	referencias/REF_Pae_01.fasta	78.541	615	2108
