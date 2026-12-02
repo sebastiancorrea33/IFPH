@@ -102,14 +102,14 @@ Resumen de lo que se probó, en Ubuntu 22.04 (WSL 2) con 3,7 GB de RAM y 12 núc
 2. fastANI 1.34 (GitHub ParBLiSS/FastANI) y `datasets` (NCBI), sueltos en `~/bioinformatica/software/fastani/` y
    `~/bioinformatica/software/ncbi/`. `ifph.py` los busca ahí aunque no estén en el `PATH` (`config.CARPETAS_PROGRAMAS_EXTRA`).
 3. Python: `python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`
-4. Opcional, con Miniforge en `~/miniforge3`: los ambientes de conda `gtotree` (para `--arbol gtotree`, ~2,1 GB) y `flye`
-   (para lecturas largas, ~280 MB). `ifph.py` los encuentra solo (`config.CONDA_POSIBLES`).
+4. Opcional, con Miniforge en `~/miniforge3`: `conda env create -f environment_gtotree.yml` (para `--arbol gtotree`, ~2,1 GB) y
+   `conda env create -f environment_flye.yml` (para lecturas largas, ~280 MB). `ifph.py` encuentra los ambientes solo (`config.CONDA_POSIBLES`).
 5. Comprobar: `python scripts/revisar_instalacion.py`.
 
-En Mac y en Linux que no sean Ubuntu, todo se instala con conda (`docs/PASO_A_PASO.md`, sección 7). Ese camino **no se ha probado**
-de punta a punta; solo se comprobó que bioconda tiene todos los programas para esos sistemas.
-`environment.yml` es el original de IFPH: le faltan SPAdes, fastp y FastQC, y trae Bakta y MacSyFinder, que este flujo no usa.
-No sirve para instalar el flujo completo.
+En Mac y en Linux que no sean Ubuntu, todo se instala con conda: `conda env create -f environment.yml` (programas del flujo, filtro
+de hospedante y las librerías de `requirements.txt`). Conda resuelve los tres archivos `environment*.yml` en Linux, Mac Intel y
+Mac Apple Silicon (comprobado con `--dry-run` el 2026-12-01). Pero ese camino **no se ha probado** con una corrida completa, y trae
+versiones más nuevas (IQ-TREE 3, SPAdes 4). Detalle: `docs/PASO_A_PASO.md`, sección 7.
 
 Más detalle: `docs/instalacion.md` y `docs/DEPENDENCIAS.md`.
 

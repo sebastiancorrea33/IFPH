@@ -321,18 +321,18 @@ La opción `-b` instala sin preguntas y sin cambiar la configuración de tu term
 
 ### 7.2 Crear el ambiente `ifph` con todo
 
-```bash
-~/miniforge3/bin/conda create -y -n ifph -c conda-forge -c bioconda --strict-channel-priority \
-    python=3.11 fastani ncbi-datasets-cli blast mafft iqtree diamond spades fastp fastqc
-```
-
-Tarda de 5 a 15 minutos. Luego, las librerías de Python:
+El archivo `environment.yml` del proyecto trae la lista de programas y, al final, instala las librerías de Python de
+`requirements.txt`:
 
 ```bash
-source ~/miniforge3/bin/activate ifph
 cd ~/bioinformatica/proyecto/solanascan
-pip install -r requirements.txt
+~/miniforge3/bin/conda env create -f environment.yml
+source ~/miniforge3/bin/activate ifph
 ```
+
+Tarda de 5 a 15 minutos. El 2026-12-01 se comprobó que conda puede resolver este archivo (sin instalarlo, con `--dry-run`) para
+Linux, Mac Intel y Mac Apple Silicon. Instala versiones más nuevas que las probadas con `apt`: IQ-TREE 3.1.4, SPAdes 4.3,
+BLAST 2.17, DIAMOND 2.2. Si algo cambia por eso, avisa al equipo.
 
 **Cada vez** que abras una terminal nueva: `source ~/miniforge3/bin/activate ifph` (en vez del `.venv` del camino A).
 
@@ -351,12 +351,16 @@ Los dos se instalan con conda, cada uno en su propio ambiente (necesitan otras v
 Si hiciste el camino A, primero instala Miniforge (sección 7.1, solo esa parte).
 
 ```bash
+cd ~/bioinformatica/proyecto/solanascan
+
 # GToTree (~2,1 GB; probado, versión 1.8.19)
-~/miniforge3/bin/conda create -y -n gtotree -c conda-forge -c bioconda --strict-channel-priority gtotree
+~/miniforge3/bin/conda env create -f environment_gtotree.yml
 
 # Flye (~280 MB; probado, versión 2.9.7)
-~/miniforge3/bin/conda create -y -n flye -c conda-forge -c bioconda --strict-channel-priority flye
+~/miniforge3/bin/conda env create -f environment_flye.yml
 ```
+
+(Es lo mismo que `conda create -n gtotree -c conda-forge -c bioconda gtotree`, como se instalaron en el equipo de prueba.)
 
 **No hay que activarlos.** `ifph.py` los encuentra solo si se llaman exactamente `gtotree` y `flye`.
 

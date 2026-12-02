@@ -1,8 +1,11 @@
-pandas
-biopython
-matplotlib
-seaborn
-jinja2
-pytest
-jupyter
-streamlit
+# Librerías de Python del proyecto. Se instalan con:  pip install -r requirements.txt
+# Entre paréntesis, la versión probada el 2026-12-01 (Python 3.10, Ubuntu 22.04).
+# Los programas de bioinformática (fastANI, BLAST, SPAdes...) no se instalan con pip: ver environment.yml o docs/PASO_A_PASO.md.
+pandas          # tablas (2.3.3)
+biopython       # leer FASTA/FASTQ y árboles Newick (1.88)
+matplotlib      # figuras (3.10.9)
+seaborn         # mapa de calor de virulencia (0.13.2)
+jinja2          # plantilla HTML del reporte (3.1.6)
+streamlit>=1.65 # app web; la probada. Versiones viejas no tienen st.fragment ni width="stretch", que usa app.py
+pytest          # pruebas automáticas (9.2.0)
+jupyter         # cuadernos de notebooks/ (1.1.1); no hace falta para correr el flujo

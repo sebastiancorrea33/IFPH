@@ -677,6 +677,26 @@ Le pedí a Claude instalar Flye, conectarlo al flujo y buscar la forma más efic
 - **Sin pulido con medaka:** pide más memoria y otro ambiente. Queda como limitación (ver R28: algunos genes de virulencia salen cortados).
 - **Flye en dos partes** (agregado después de T23): ensamblaje con todos los hilos y consenso y pulido con 2.
 
+**D54. `environment.yml` y `requirements.txt` con todo lo que usa el flujo** (2026-12-01)
+Le pedí a Claude revisar que estos dos archivos tuvieran todos los programas. Claude buscó en el código qué librerías se importan y qué
+programas se llaman:
+- **`requirements.txt`** ya tenía las 7 librerías que se usan (pandas, biopython, matplotlib, seaborn, jinja2, streamlit, pytest) y jupyter
+  para los cuadernos. Solo se agregaron comentarios con la versión probada y `streamlit>=1.65`, porque `app.py` usa `st.fragment` y
+  `width="stretch"`, que no existen en versiones viejas.
+- **`environment.yml`** era el original de IFPH y no servía para el flujo completo:
+
+  | Antes | Ahora | Por qué |
+  | --- | --- | --- |
+  | sin SPAdes, fastp ni FastQC | agregados | se usan para ensamblar lecturas Illumina |
+  | sin bowtie2, samtools ni minimap2 | agregados | los usa el filtro de hospedante de IFPH y sus pruebas |
+  | bakta, macsyfinder | quitados (anotados al final, con cómo instalarlos aparte) | `ifph.py` no anota; Bakta además pide una base de datos aparte |
+  | sin pip | instala `requirements.txt` | un solo comando deja todo listo |
+  | — | `environment_flye.yml` y `environment_gtotree.yml` | van en ambientes aparte (otro Python); `ifph.py` los busca por nombre |
+
+- **Cómo se comprobó:** `conda env create --dry-run` (resuelve sin instalar) para Linux, Mac Intel y Mac Apple Silicon: los tres archivos
+  se resuelven en las tres plataformas. No se instaló el ambiente completo ni se hizo una corrida con él. Con conda llegan versiones más
+  nuevas que las probadas con `apt` (IQ-TREE 3.1.4, SPAdes 4.3, BLAST 2.17).
+
 ## 4. Resultados y hallazgos
 
 Todos salen de `notebooks/01_exploracion.ipynb` (ejecutado completo el 2026-11-28) y de los archivos de `corrida_prueba`.
@@ -1144,6 +1164,7 @@ Uso Claude Code (modelo Claude Opus 5.5) dentro de VS Code y la terminal de WSL.
 | 2026-12-01 | Que me ayudara a resolver por qué no pude correr con GToTree | Claude encontró dos problemas (faltaba conda; los archivos que subí no eran genomas). Yo elegí instalar Miniforge. Claude lo instaló con el ambiente `gtotree`, agregó la revisión de archivos en `ifph.py` y en la app, limitó ModelFinder, escribió pruebas y corrió el flujo con GToTree (R27). |
 | 2026-12-01 | Que instalara Flye, lo conectara al flujo de la forma más eficaz para este equipo, probara con lecturas largas de la web y dejara los resultados | Claude instaló Flye, agregó las lecturas largas a `ifph.py` y a la app (filtro a 40x y Flye en dos partes, D53), buscó y bajó dos secuenciaciones Nanopore públicas, resolvió la falta de memoria (T23) y la descarga lenta (T22), corrió el flujo (R28) y lo comparó con los genomas publicados. |
 | 2026-12-01 | Que corrigiera el README y escribiera un paso a paso muy completo para un usuario nuevo | Claude escribió `docs/PASO_A_PASO.md` (Windows con WSL, Ubuntu, otros Linux y Mac; qué descargar, cómo instalar, primera corrida, app y problemas) y `scripts/revisar_instalacion.py`, y corrigió el README (el `environment.yml` original no sirve para el flujo completo). El camino con conda para Mac no está probado. |
+| 2026-12-01 | Que borrara las dos corridas fallidas y revisara `environment.yml` y `requirements.txt` | Claude borró `corridas/prueba_lecturas_largas` y `corridas/lecturas_largas_intento_1` (~515 MB), revisó qué usa el código y rehízo `environment.yml` (más `environment_flye.yml` y `environment_gtotree.yml`), comprobado con `--dry-run` en Linux y Mac (D54). |
 
 ## 6. Entrega
 
@@ -1199,6 +1220,7 @@ Uso Claude Code (modelo Claude Opus 5.5) dentro de VS Code y la terminal de WSL.
   - `c78254a` (rama `ifph`) Bitácora: main y la rama de IFPH al día con GToTree
   - `ae67f07` (rama `ifph`) Lecturas largas con Flye: filtro a 40x, Flye en dos partes y prueba con Nanopore
   - `f410e17` (rama `ifph`) Guía paso a paso para un usuario nuevo y README corregido
+  - `b9dbfba` (rama `ifph`) environment.yml con todo el flujo, ambientes de Flye y GToTree, requirements comentado
   - pull request #2 (`ifph` → `main`, sin fusionar): GToTree y revisión de los archivos de entrada
 - **Guía para el equipo** (2026-11-28): `docs/GUIA_EQUIPO.md`, para que Sebastián y Valentina puedan clonar el proyecto, correr el programa
   y la app, leer los reportes y probar los errores. Incluye qué necesito que bioinformática me confirme. Está en el repositorio

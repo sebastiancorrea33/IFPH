@@ -1,0 +1,9 @@
+# GToTree, para el árbol con ~170 genes (--arbol gtotree). Probado el 2026-12-01 (GToTree 1.8.19, ~2,1 GB).
+#   conda env create -f environment_gtotree.yml
+# No hay que activarlo: ifph.py busca el ambiente "gtotree" (ifph.comando_gtotree).
+name: gtotree
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - gtotree

@@ -1,17 +1,38 @@
+# Ambiente de conda con todo lo que usa el flujo completo (ifph.py, solanascan.py y app.py).
+# Revisado por Claude el 2026-12-01 (antes era el original de IFPH: le faltaban SPAdes, fastp y FastQC).
+#
+#   conda env create -f environment.yml      # desde la raíz del proyecto (lee requirements.txt)
+#   conda activate ifph                      # o: source ~/miniforge3/bin/activate ifph
+#
+# GToTree y Flye van en ambientes aparte (environment_gtotree.yml y environment_flye.yml), porque piden otras
+# versiones de Python y de sus dependencias. ifph.py los encuentra solos si se llaman "gtotree" y "flye".
+# Versiones probadas en Ubuntu (instaladas con apt, no con conda): ver docs/PASO_A_PASO.md, sección 6.
 name: ifph
 channels:
   - conda-forge
   - bioconda
 dependencies:
   - python=3.11
-  - pandas
-  - biopython
-  - pytest
-  - fastani
-  - ncbi-datasets-cli
-  - bakta
-  - blast
-  - diamond
-  - mafft
-  - iqtree
-  - macsyfinder
+  - pip
+  # Programas del flujo (etapa de ifph.py en la que se usan)
+  - fastani              # [2] ANI contra las referencias
+  - ncbi-datasets-cli    # [0] bajar las referencias de NCBI
+  - blast                # [3] genes marcadores (blastn)
+  - mafft                # [4] alinear los genes marcadores
+  - iqtree               # [4] árbol (ifph.py acepta iqtree3, iqtree2 o iqtree)
+  - diamond              # [5] genes de virulencia contra PHI-base
+  - spades               # [1] ensamblar lecturas Illumina
+  - fastp                # [1] limpiar lecturas Illumina
+  - fastqc               # [1] calidad de lecturas Illumina
+  # Filtro de lecturas del hospedante (modules/host_filter.py de IFPH). ifph.py todavía no lo usa,
+  # pero sus pruebas (tests/test_host_filter.py) sí necesitan estos programas.
+  - bowtie2
+  - samtools
+  - minimap2
+  # Librerías de Python (las mismas de requirements.txt)
+  - pip:
+      - -r requirements.txt
+# No se incluyen (estaban en el original de IFPH):
+#   - bakta, macsyfinder: anotación (modules/annotation.py). ifph.py no la usa; Bakta además necesita una base de datos
+#     aparte (bakta_db download) y tardó ~2,5 h por genoma en un portátil. Si se necesita:
+#     conda create -n bakta -c conda-forge -c bioconda bakta
