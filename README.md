@@ -13,8 +13,7 @@ Este proyecto une dos partes que antes iban separadas:
 
 Las dos partes se hablan por el **contrato de datos** (`docs/contrato_datos.md`): 7 archivos por corrida.
 
-> Rama `ifph`: integración hecha el 2026-11-30 (la armó Claude a pedido de Santiago; ver `bitacora.md`).
-> Proyecto de las materias de Bioinformática y de Fundamentos de programación para ciencias biológicas,
+> Rama `ifph`: Proyecto de las materias de Bioinformática y de Fundamentos de programación para ciencias biológicas,
 > Universidad Nacional de Colombia.
 
 > **¿Primera vez?** Empieza por [`docs/PASO_A_PASO.md`](docs/PASO_A_PASO.md): desde un computador vacío (Windows, Linux o Mac)
