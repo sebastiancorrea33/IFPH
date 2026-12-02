@@ -1225,6 +1225,8 @@ Uso Claude Code (modelo Claude Opus 5.5) dentro de VS Code y la terminal de WSL.
   - `ae67f07` (rama `ifph`) Lecturas largas con Flye: filtro a 40x, Flye en dos partes y prueba con Nanopore
   - `f410e17` (rama `ifph`) Guía paso a paso para un usuario nuevo y README corregido
   - `b9dbfba` (rama `ifph`) environment.yml con todo el flujo, ambientes de Flye y GToTree, requirements comentado
+  - `25a5cc8` (rama `ifph`) environment.yml sobre la versión de Valentina; pandas<3 también en requirements
+  - `a3aabbf` (rama `ifph`) README: el mismo cambio que hizo Valentina en IFPH (67e68d5)
   - pull request #2 (`ifph` → `main`, sin fusionar): GToTree y revisión de los archivos de entrada
 - **Guía para el equipo** (2026-11-28): `docs/GUIA_EQUIPO.md`, para que Sebastián y Valentina puedan clonar el proyecto, correr el programa
   y la app, leer los reportes y probar los errores. Incluye qué necesito que bioinformática me confirme. Está en el repositorio
@@ -1243,7 +1245,15 @@ Uso Claude Code (modelo Claude Opus 5.5) dentro de VS Code y la terminal de WSL.
   Ese mismo día Claude subió los commits de GToTree a la rama `integracion-solanascan` del repositorio de IFPH (commit `0795400`) y abrió allá el [pull request #15](https://github.com/sebastiancorrea33/IFPH/pull/15) a su `main`.
   Yo fusioné el #15 el 2026-12-01 (20:06). Después, Claude subió a la misma rama las lecturas largas y la guía paso a paso (commit `086475e`)
   y abrió el [pull request #16](https://github.com/sebastiancorrea33/IFPH/pull/16). También actualizó la descripción del #2 de mi repositorio,
-  que ahora lleva GToTree, la revisión de archivos, las lecturas largas y la guía. *Pendiente:* fusionar el #2 (mío) y el #16 (IFPH).
+  que ahora lleva GToTree, la revisión de archivos, las lecturas largas y la guía.
+  - Fusioné el #2 en `c3b1d63`, antes de que subiera las lecturas largas, y `vals09` fusionó el #16 con las lecturas largas y la guía.
+    Lo de `environment.yml` llegó a las ramas después.
+  - En el `main` de IFPH, Valentina corrigió `environment.yml` (`3e6750a`) y quitó una línea del README (`67e68d5`).
+    - Claude unió su `main` con la rama `integracion-solanascan` sin forzar nada.
+    - Primero dejó el README como estaba en `ifph`, lo que deshacía el cambio de Valentina (error de Claude). Lo corrigió aplicando el
+      mismo cambio en `ifph` antes de abrir el pull request; ese commit no llegó a ningún `main`.
+  - Claude abrió el pull request #3 en mi repositorio y el #17 en IFPH con lo que falta (lecturas largas en `main` de solanascan,
+    `environment.yml`). *Pendiente:* fusionarlos.
   Clonada desde GitHub: 251 pruebas pasan; las 25 que fallan son las mismas de antes (faltan datos de prueba o `minimap2`).
 - **Repositorio de IFPH** (2026-12-01): ya soy colaborador de `sebastiancorrea33/IFPH`. Claude subió el proyecto unido **aparte**, en la rama
   `integracion-solanascan` (commit `a3b6e45`), construida sobre su `main` (`e977fb0`) para que se pueda revisar como un pull request normal.
