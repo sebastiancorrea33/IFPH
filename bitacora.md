@@ -1215,6 +1215,9 @@ Uso Claude Code (modelo Claude Opus 5.5) dentro de VS Code y la terminal de WSL.
   [pull request #2](https://github.com/sciencegalliart/solanascan/pull/2). *Pendiente:* que yo lo fusione (a Claude no se lo permitió
   el sistema de permisos).
   Ese mismo día Claude subió los commits de GToTree a la rama `integracion-solanascan` del repositorio de IFPH (commit `0795400`) y abrió allá el [pull request #15](https://github.com/sebastiancorrea33/IFPH/pull/15) a su `main`.
+  Yo fusioné el #15 el 2026-12-01 (20:06). Después, Claude subió a la misma rama las lecturas largas y la guía paso a paso (commit `086475e`)
+  y abrió el [pull request #16](https://github.com/sebastiancorrea33/IFPH/pull/16). También actualizó la descripción del #2 de mi repositorio,
+  que ahora lleva GToTree, la revisión de archivos, las lecturas largas y la guía. *Pendiente:* fusionar el #2 (mío) y el #16 (IFPH).
   Clonada desde GitHub: 251 pruebas pasan; las 25 que fallan son las mismas de antes (faltan datos de prueba o `minimap2`).
 - **Repositorio de IFPH** (2026-12-01): ya soy colaborador de `sebastiancorrea33/IFPH`. Claude subió el proyecto unido **aparte**, en la rama
   `integracion-solanascan` (commit `a3b6e45`), construida sobre su `main` (`e977fb0`) para que se pueda revisar como un pull request normal.
