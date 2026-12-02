@@ -1,0 +1,9 @@
+# Flye, para ensamblar lecturas largas (Nanopore o PacBio). Probado el 2026-12-01 (Flye 2.9.7, ~280 MB).
+#   conda env create -f environment_flye.yml
+# No hay que activarlo: ifph.py busca el ambiente "flye" (ifph.preparar_flye).
+name: flye
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - flye

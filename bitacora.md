@@ -677,6 +677,53 @@ Le pedí a Claude instalar Flye, conectarlo al flujo y buscar la forma más efic
 - **Sin pulido con medaka:** pide más memoria y otro ambiente. Queda como limitación (ver R28: algunos genes de virulencia salen cortados).
 - **Flye en dos partes** (agregado después de T23): ensamblaje con todos los hilos y consenso y pulido con 2.
 
+**D54. `environment.yml` y `requirements.txt` con todo lo que usa el flujo** (2026-12-01)
+Le pedí a Claude revisar que estos dos archivos tuvieran todos los programas. Claude buscó en el código qué librerías se importan y qué
+programas se llaman:
+- **`requirements.txt`** ya tenía las 7 librerías que se usan (pandas, biopython, matplotlib, seaborn, jinja2, streamlit, pytest) y jupyter
+  para los cuadernos. Solo se agregaron comentarios con la versión probada y `streamlit>=1.65`, porque `app.py` usa `st.fragment` y
+  `width="stretch"`, que no existen en versiones viejas.
+- **`environment.yml`** era el original de IFPH y no servía para el flujo completo:
+
+  | Antes | Ahora | Por qué |
+  | --- | --- | --- |
+  | sin SPAdes, fastp ni FastQC | agregados | se usan para ensamblar lecturas Illumina |
+  | sin bowtie2, samtools ni minimap2 | agregados | los usa el filtro de hospedante de IFPH y sus pruebas |
+  | bakta, macsyfinder | quitados (anotados al final, con cómo instalarlos aparte) | `ifph.py` no anota; Bakta además pide una base de datos aparte |
+  | sin librerías de Python | pandas<3, biopython, matplotlib, seaborn, jinja2, pytest, streamlit>=1.65 | un solo comando deja todo listo |
+  | — | `environment_flye.yml` y `environment_gtotree.yml` | van en ambientes aparte (otro Python); `ifph.py` los busca por nombre |
+
+- **Valentina hizo casi lo mismo** en el `main` de IFPH (commit `3e6750a`, 22:25): quitó Bakta y MacSyFinder y agregó SPAdes, fastp, FastQC
+  y las librerías, con `pandas<3`. Claude usó el archivo de ella como base y le agregó bowtie2, samtools, minimap2, `streamlit>=1.65` y los
+  comentarios. También puso `pandas<3` en `requirements.txt`: con Python 3.11 o más, pip ya instalaría pandas 3, con el que el código no
+  se ha probado. Con Python 3.10, el de este equipo, pip solo llega a 2.3.3.
+- **Cómo se comprobó:** `conda env create --dry-run` (resuelve sin instalar) para Linux, Mac Intel y Mac Apple Silicon: los tres archivos
+  se resuelven en las tres plataformas. No se instaló el ambiente completo ni se hizo una corrida con él. Con conda llegan versiones más
+  nuevas que las probadas con `apt` (IQ-TREE 3.1.4, SPAdes 4.3, BLAST 2.17).
+
+**D55. Los textos de `hospedantes.csv` con fuente (ya no "ilustrativos")** (2026-12-01)
+Le pedí a Claude revisar en literatura las recomendaciones de manejo y citarlas todas. Claude revisó también la enfermedad, los
+hospedantes y los síntomas, porque son parte del mismo aviso de "ilustrativo".
+- **Fuentes (12):** 11 artículos de PubMed y la guía de NC State Extension (Scherer et al. 2019). De Jibrin et al. 2022 y de Scherer et al.
+  2019 se leyó el texto completo; de los demás, el resumen. Detalle, frases textuales y qué dato sale de cuál: `docs/fuentes_hospedantes.md`.
+- **Cómo quedó:** cada recomendación de manejo lleva su cita entre paréntesis, así el reporte la muestra en cada viñeta. La columna `fuente`
+  lista las referencias con su DOI, y como ya no empieza con "ILUSTRATIVO", el reporte deja de mostrar el aviso. No cambió el formato del archivo.
+- **Lo que se corrigió porque no tenía fuente:**
+  - "manchas grandes" en *X. gardneri* y "halo clorótico" en *X. vesicatoria*: no se encontraron síntomas propios de esas especies, así que
+    se usan los de la mancha bacteriana;
+  - los síntomas de *P. cichorii*.
+- **Lo que se agregó porque las fuentes lo dicen:**
+  - tratamiento de semilla, malezas solanáceas, no manipular plantas mojadas;
+  - cobre con mancozeb solo preventivo, vigilar la resistencia al cobre, acibenzolar-S-metilo;
+  - variedades resistentes de pimentón;
+  - lechuga como hospedante de *P. cichorii*.
+- **Decisiones de Claude que se pueden cambiar:**
+  - no poner la estreptomicina que menciona Preston 2000: es un antibiótico, y hay cepas tolerantes (Adhikari et al. 2019);
+  - el manejo de *P. cichorii* es **por analogía** con la peca bacteriana, porque no se encontró una guía propia, y así se dice en el archivo.
+- **Límites:** fuentes de EE. UU. y África, no de Colombia; no se revisó el registro de productos ante el ICA; sin dosis.
+- `hospedantes_simulado.csv` (el de los datos simulados) sigue siendo ilustrativo: lo usan las pruebas. Pasan las 106 pruebas de SolanaScan
+  y de la integración.
+
 ## 4. Resultados y hallazgos
 
 Todos salen de `notebooks/01_exploracion.ipynb` (ejecutado completo el 2026-11-28) y de los archivos de `corrida_prueba`.
@@ -1144,6 +1191,8 @@ Uso Claude Code (modelo Claude Opus 5.5) dentro de VS Code y la terminal de WSL.
 | 2026-12-01 | Que me ayudara a resolver por qué no pude correr con GToTree | Claude encontró dos problemas (faltaba conda; los archivos que subí no eran genomas). Yo elegí instalar Miniforge. Claude lo instaló con el ambiente `gtotree`, agregó la revisión de archivos en `ifph.py` y en la app, limitó ModelFinder, escribió pruebas y corrió el flujo con GToTree (R27). |
 | 2026-12-01 | Que instalara Flye, lo conectara al flujo de la forma más eficaz para este equipo, probara con lecturas largas de la web y dejara los resultados | Claude instaló Flye, agregó las lecturas largas a `ifph.py` y a la app (filtro a 40x y Flye en dos partes, D53), buscó y bajó dos secuenciaciones Nanopore públicas, resolvió la falta de memoria (T23) y la descarga lenta (T22), corrió el flujo (R28) y lo comparó con los genomas publicados. |
 | 2026-12-01 | Que corrigiera el README y escribiera un paso a paso muy completo para un usuario nuevo | Claude escribió `docs/PASO_A_PASO.md` (Windows con WSL, Ubuntu, otros Linux y Mac; qué descargar, cómo instalar, primera corrida, app y problemas) y `scripts/revisar_instalacion.py`, y corrigió el README (el `environment.yml` original no sirve para el flujo completo). El camino con conda para Mac no está probado. |
+| 2026-12-01 | Que borrara las dos corridas fallidas y revisara `environment.yml` y `requirements.txt` | Claude borró `corridas/prueba_lecturas_largas` y `corridas/lecturas_largas_intento_1` (~515 MB), revisó qué usa el código y rehízo `environment.yml` (más `environment_flye.yml` y `environment_gtotree.yml`), comprobado con `--dry-run` en Linux y Mac (D54). |
+| 2026-12-01 | Que revisara en literatura las recomendaciones de manejo de `hospedantes.csv` y las citara todas, para quitar el "ilustrativo" | Claude buscó en PubMed y en guías de extensión, reescribió enfermedad, hospedantes, síntomas y manejo con una cita en cada recomendación, escribió `docs/fuentes_hospedantes.md` con frases textuales y marcó lo que es por analogía (*P. cichorii*) (D55). Me falta revisar las fuentes y si sirven para Colombia. |
 
 ## 6. Entrega
 
@@ -1199,6 +1248,10 @@ Uso Claude Code (modelo Claude Opus 5.5) dentro de VS Code y la terminal de WSL.
   - `c78254a` (rama `ifph`) Bitácora: main y la rama de IFPH al día con GToTree
   - `ae67f07` (rama `ifph`) Lecturas largas con Flye: filtro a 40x, Flye en dos partes y prueba con Nanopore
   - `f410e17` (rama `ifph`) Guía paso a paso para un usuario nuevo y README corregido
+  - `b9dbfba` (rama `ifph`) environment.yml con todo el flujo, ambientes de Flye y GToTree, requirements comentado
+  - `25a5cc8` (rama `ifph`) environment.yml sobre la versión de Valentina; pandas<3 también en requirements
+  - `a3aabbf` (rama `ifph`) README: el mismo cambio que hizo Valentina en IFPH (67e68d5)
+  - `f570244` (rama `ifph`) hospedantes.csv con fuentes: manejo, síntomas y hospedantes citados
   - pull request #2 (`ifph` → `main`, sin fusionar): GToTree y revisión de los archivos de entrada
 - **Guía para el equipo** (2026-11-28): `docs/GUIA_EQUIPO.md`, para que Sebastián y Valentina puedan clonar el proyecto, correr el programa
   y la app, leer los reportes y probar los errores. Incluye qué necesito que bioinformática me confirme. Está en el repositorio
@@ -1217,7 +1270,15 @@ Uso Claude Code (modelo Claude Opus 5.5) dentro de VS Code y la terminal de WSL.
   Ese mismo día Claude subió los commits de GToTree a la rama `integracion-solanascan` del repositorio de IFPH (commit `0795400`) y abrió allá el [pull request #15](https://github.com/sebastiancorrea33/IFPH/pull/15) a su `main`.
   Yo fusioné el #15 el 2026-12-01 (20:06). Después, Claude subió a la misma rama las lecturas largas y la guía paso a paso (commit `086475e`)
   y abrió el [pull request #16](https://github.com/sebastiancorrea33/IFPH/pull/16). También actualizó la descripción del #2 de mi repositorio,
-  que ahora lleva GToTree, la revisión de archivos, las lecturas largas y la guía. *Pendiente:* fusionar el #2 (mío) y el #16 (IFPH).
+  que ahora lleva GToTree, la revisión de archivos, las lecturas largas y la guía.
+  - Fusioné el #2 en `c3b1d63`, antes de que subiera las lecturas largas, y `vals09` fusionó el #16 con las lecturas largas y la guía.
+    Lo de `environment.yml` llegó a las ramas después.
+  - En el `main` de IFPH, Valentina corrigió `environment.yml` (`3e6750a`) y quitó una línea del README (`67e68d5`).
+    - Claude unió su `main` con la rama `integracion-solanascan` sin forzar nada.
+    - Primero dejó el README como estaba en `ifph`, lo que deshacía el cambio de Valentina (error de Claude). Lo corrigió aplicando el
+      mismo cambio en `ifph` antes de abrir el pull request; ese commit no llegó a ningún `main`.
+  - Claude abrió el pull request #3 en mi repositorio y el #17 en IFPH con lo que falta (lecturas largas en `main` de solanascan,
+    `environment.yml`). *Pendiente:* fusionarlos.
   Clonada desde GitHub: 251 pruebas pasan; las 25 que fallan son las mismas de antes (faltan datos de prueba o `minimap2`).
 - **Repositorio de IFPH** (2026-12-01): ya soy colaborador de `sebastiancorrea33/IFPH`. Claude subió el proyecto unido **aparte**, en la rama
   `integracion-solanascan` (commit `a3b6e45`), construida sobre su `main` (`e977fb0`) para que se pueda revisar como un pull request normal.

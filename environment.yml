@@ -1,22 +1,43 @@
+# Ambiente de conda con todo lo que usa el flujo completo (ifph.py, solanascan.py y app.py).
+#   conda env create -f environment.yml      # desde la raíz del proyecto
+#   conda activate ifph                      # o: source ~/miniforge3/bin/activate ifph
+#
+# Historia: el original de IFPH traía Bakta y MacSyFinder y le faltaban SPAdes, fastp y FastQC. Valentina lo corrigió
+# el 2026-12-01 (commit 3e6750a del repositorio de IFPH: librerías de Python, pandas<3, SPAdes, fastp, FastQC).
+# Ese mismo día Claude le agregó el filtro de hospedante (bowtie2, samtools, minimap2) y los comentarios.
+# Conda lo resuelve en Linux, Mac Intel y Mac Apple Silicon (comprobado con --dry-run el 2026-12-01).
+#
+# GToTree y Flye van en ambientes aparte (environment_gtotree.yml y environment_flye.yml), porque piden otras
+# versiones de Python. ifph.py los encuentra solos si se llaman "gtotree" y "flye".
 name: ifph
 channels:
   - conda-forge
   - bioconda
 dependencies:
   - python=3.11
-  - pandas<3         
+  # Librerías de Python (las mismas de requirements.txt)
+  - pandas<3           # el código se probó con pandas 2.3; con pandas 3 no se ha probado
   - biopython
   - matplotlib
   - seaborn
   - jinja2
   - pytest
-  - streamlit
-  - fastani
-  - blast
-  - diamond
-  - mafft
-  - iqtree
-  - fastp
-  - fastqc
-  - spades
-  - ncbi-datasets-cli
+  - streamlit>=1.65    # app.py usa st.fragment y width="stretch"
+  # Programas del flujo (etapa de ifph.py en la que se usan)
+  - fastani            # [2] ANI contra las referencias
+  - ncbi-datasets-cli  # [0] bajar las referencias de NCBI
+  - blast              # [3] genes marcadores (blastn)
+  - mafft              # [4] alinear los genes marcadores
+  - iqtree             # [4] árbol (ifph.py acepta iqtree3, iqtree2 o iqtree)
+  - diamond            # [5] genes de virulencia contra PHI-base
+  - spades             # [1] ensamblar lecturas Illumina
+  - fastp              # [1] limpiar lecturas Illumina
+  - fastqc             # [1] calidad de lecturas Illumina
+  # Filtro de lecturas del hospedante (modules/host_filter.py de IFPH). ifph.py todavía no lo usa,
+  # pero sus pruebas (tests/test_host_filter.py) sí necesitan estos programas.
+  - bowtie2
+  - samtools
+  - minimap2
+# No se incluyen: bakta y macsyfinder (anotación, modules/annotation.py). ifph.py no anota; Bakta además necesita una base de
+# datos aparte (bakta_db download) y tardó ~2,5 h por genoma en un portátil. Si se necesita, en su propio ambiente:
+#   conda create -n bakta -c conda-forge -c bioconda bakta
