@@ -1,0 +1,45 @@
+CTRL_POS|gyrB	REF_Pst_01|gyrB	98.801	2418	100	0.0	4231	Pseudomonas syringae pv. tomato
+CTRL_POS|gyrB	REF_Pvi_01|gyrB	90.116	2418	100	0.0	3284	Pseudomonas viridiflava
+CTRL_POS|gyrB	REF_Pca_01|gyrB	88.907	2416	99	0.0	3149	Pseudomonas capsici
+CTRL_POS|gyrB	REF_Pme_01|gyrB	86.973	2418	99	0.0	2934	Pseudomonas mediterranea
+CTRL_POS|gyrB	REF_Pco_01|gyrB	86.435	2418	99	0.0	2875	Pseudomonas corrugata
+CTRL_POS|rpoB	REF_Pst_01|rpoB	99.730	4074	100	0.0	7298	Pseudomonas syringae pv. tomato
+CTRL_POS|rpoB	REF_Pvi_01|rpoB	92.955	4074	100	0.0	6054	Pseudomonas viridiflava
+CTRL_POS|rpoB	REF_Pca_01|rpoB	92.072	4074	100	0.0	5891	Pseudomonas capsici
+CTRL_POS|rpoB	REF_Pme_01|rpoB	89.568	4074	100	0.0	5432	Pseudomonas mediterranea
+CTRL_POS|rpoB	REF_Pco_01|rpoB	89.568	4074	100	0.0	5432	Pseudomonas corrugata
+CTRL_POS|rpoD	REF_Pst_01|rpoD	99.352	1851	100	0.0	3285	Pseudomonas syringae pv. tomato
+CTRL_POS|rpoD	REF_Pvi_01|rpoD	93.247	1851	100	0.0	2775	Pseudomonas viridiflava
+CTRL_POS|rpoD	REF_Pca_01|rpoD	91.100	1854	100	0.0	2597	Pseudomonas capsici
+CTRL_POS|rpoD	REF_Pco_01|rpoD	86.933	1852	99	0.0	2249	Pseudomonas corrugata
+CTRL_POS|rpoD	REF_Pme_01|rpoD	86.717	1852	99	0.0	2231	Pseudomonas mediterranea
+M21|gyrB	REF_Xeu_03|gyrB	99.959	2445	100	0.0	4406	Xanthomonas euvesicatoria pv. perforans
+M21|gyrB	REF_Xeu_02|gyrB	99.059	2445	100	0.0	4306	Xanthomonas euvesicatoria pv. euvesicatoria
+M21|gyrB	REF_Xeu_01|gyrB	99.059	2445	100	0.0	4306	Xanthomonas euvesicatoria pv. euvesicatoria
+M21|gyrB	REF_Xar_01|gyrB	93.415	2445	100	0.0	3684	Xanthomonas arboricola
+M21|gyrB	REF_Xho_01|gyrB	92.843	2445	100	0.0	3621	Xanthomonas hortorum pv. gardneri
+M21|rpoB	REF_Xeu_03|rpoB	100.000	4152	100	0.0	7488	Xanthomonas euvesicatoria pv. perforans
+M21|rpoB	REF_Xeu_01|rpoB	99.205	4152	100	0.0	7340	Xanthomonas euvesicatoria pv. euvesicatoria
+M21|rpoB	REF_Xve_01|rpoB	96.122	4152	100	0.0	6763	Xanthomonas vesicatoria
+M21|rpoB	REF_Xar_01|rpoB	95.809	4152	100	0.0	6704	Xanthomonas arboricola
+M21|rpoB	REF_Xho_01|rpoB	95.687	4150	99	0.0	6678	Xanthomonas hortorum pv. gardneri
+M21|rpoD	REF_Xeu_03|rpoD	100.000	1878	100	0.0	3388	Xanthomonas euvesicatoria pv. perforans
+M21|rpoD	REF_Xeu_02|rpoD	99.414	1878	100	0.0	3338	Xanthomonas euvesicatoria pv. euvesicatoria
+M21|rpoD	REF_Xeu_01|rpoD	99.414	1878	100	0.0	3338	Xanthomonas euvesicatoria pv. euvesicatoria
+M21|rpoD	REF_Xve_01|rpoD	96.219	1878	100	0.0	3066	Xanthomonas vesicatoria
+M21|rpoD	REF_Xar_01|rpoD	96.060	1878	100	0.0	3052	Xanthomonas arboricola
+M22|gyrB	REF_Xve_01|gyrB	98.528	2445	100	0.0	4248	Xanthomonas vesicatoria
+M22|gyrB	REF_Xar_01|gyrB	93.047	2445	100	0.0	3644	Xanthomonas arboricola
+M22|gyrB	REF_Xeu_02|gyrB	92.720	2445	100	0.0	3608	Xanthomonas euvesicatoria pv. euvesicatoria
+M22|gyrB	REF_Xeu_01|gyrB	92.720	2445	100	0.0	3608	Xanthomonas euvesicatoria pv. euvesicatoria
+M22|gyrB	REF_Xeu_03|gyrB	92.638	2445	100	0.0	3599	Xanthomonas euvesicatoria pv. perforans
+M22|rpoB	REF_Xve_01|rpoB	99.663	4152	100	0.0	7425	Xanthomonas vesicatoria
+M22|rpoB	REF_Xar_01|rpoB	96.676	4152	100	0.0	6866	Xanthomonas arboricola
+M22|rpoB	REF_Xho_01|rpoB	96.145	4150	99	0.0	6763	Xanthomonas hortorum pv. gardneri
+M22|rpoB	REF_Xeu_03|rpoB	96.098	4152	100	0.0	6758	Xanthomonas euvesicatoria pv. perforans
+M22|rpoB	REF_Xeu_01|rpoB	95.954	4152	100	0.0	6731	Xanthomonas euvesicatoria pv. euvesicatoria
+M22|rpoD	REF_Xve_01|rpoD	99.733	1875	100	0.0	3360	Xanthomonas vesicatoria
+M22|rpoD	REF_Xar_01|rpoD	96.747	1875	100	0.0	3107	Xanthomonas arboricola
+M22|rpoD	REF_Xeu_02|rpoD	96.326	1878	100	0.0	3075	Xanthomonas euvesicatoria pv. euvesicatoria
+M22|rpoD	REF_Xeu_01|rpoD	96.326	1878	100	0.0	3075	Xanthomonas euvesicatoria pv. euvesicatoria
+M22|rpoD	REF_Xeu_03|rpoD	96.166	1878	100	0.0	3061	Xanthomonas euvesicatoria pv. perforans

@@ -226,8 +226,9 @@ def formulario_flujo_completo():
     """Subir archivos, completar la tabla de muestras y lanzar ifph.py."""
     st.header("Flujo completo: de la secuencia al reporte")
     st.markdown(
-        "Sube **genomas ensamblados** (`.fasta`, `.fa`, `.fna`) o **lecturas Illumina pareadas** "
-        "(`.fastq` / `.fastq.gz`, dos archivos por muestra que terminen en `_R1` y `_R2`). "
+        "Sube **genomas ensamblados** (`.fasta`, `.fa`, `.fna`), **lecturas Illumina pareadas** "
+        "(`.fastq` / `.fastq.gz`, dos archivos por muestra que terminen en `_R1` y `_R2`) o **lecturas largas** "
+        "Nanopore o PacBio (un solo `.fastq.gz` por muestra, sin `_R1` ni `_1` en el nombre). "
         "Cada archivo FASTA es una muestra. Guía completa: `docs/GUIA_IFPH.md`."
     )
     archivos = st.file_uploader("Archivos de las muestras", accept_multiple_files=True,
@@ -263,17 +264,18 @@ def formulario_flujo_completo():
     st.caption("Puedes cambiar el ID (solo letras, números y _), el hospedante y los demás datos. "
                "Si una muestra es un control, ponle de ID CTRL_POS o CTRL_NEG.")
     hoy = date.today().isoformat()
-    tabla = pd.DataFrame([{**m, "plataforma": "Illumina", "fecha": hoy, "hospedante_origen": "", "municipio": ""}
-                          for m in muestras])
+    tabla = pd.DataFrame([{**m, "plataforma": "Nanopore" if m["tipo"] == "lecturas largas" else "Illumina",
+                           "fecha": hoy, "hospedante_origen": "", "municipio": ""} for m in muestras])
     tabla = st.data_editor(
         tabla, hide_index=True, width="stretch", key="tabla_muestras",
-        disabled=["tipo", "genoma", "lecturas_r1", "lecturas_r2"],
+        disabled=["tipo", "genoma", "lecturas_r1", "lecturas_r2", "lecturas_largas"],
         column_config={
             "id_muestra": st.column_config.TextColumn("ID", required=True),
             "tipo": st.column_config.TextColumn("Tipo"),
             "genoma": st.column_config.TextColumn("Genoma (FASTA)"),
             "lecturas_r1": st.column_config.TextColumn("Lecturas R1"),
             "lecturas_r2": st.column_config.TextColumn("Lecturas R2"),
+            "lecturas_largas": st.column_config.TextColumn("Lecturas largas"),
             "plataforma": st.column_config.SelectboxColumn("Plataforma", options=config.PLATAFORMAS_CONOCIDAS),
             "hospedante_origen": st.column_config.SelectboxColumn("Hospedante", options=HOSPEDANTES_COMUNES),
             "fecha": st.column_config.TextColumn("Fecha"),
@@ -310,6 +312,16 @@ def formulario_flujo_completo():
     nombre = st.text_input("Nombre de la corrida (opcional)", placeholder="por ejemplo lote_diciembre")
     if any(m["tipo"] == "lecturas" for m in muestras):
         st.caption("Hay lecturas: el ensamblaje puede tardar unos 45 minutos por muestra en un equipo de 4 GB.")
+    hay_largas = any(m["tipo"] == "lecturas largas" for m in muestras)
+    if hay_largas:
+        if "flye_disponible" not in st.session_state:
+            st.session_state["flye_disponible"] = flujo_app.flye_disponible()
+        if st.session_state["flye_disponible"]:
+            st.caption("Hay lecturas largas: se guardan las más largas hasta unas 40x y se ensamblan con Flye "
+                       "(en la prueba, entre 15 y 30 minutos por muestra en un equipo de 4 GB).")
+        else:
+            st.error("Hay lecturas largas, pero Flye no está instalado (falta conda o el ambiente 'flye'). "
+                     "Ver docs/GUIA_IFPH.md, sección Instalación.", icon=":material/block:")
 
     if st.button("Correr el flujo completo", type="primary", icon=":material/play_arrow:"):
         if tabla["id_muestra"].duplicated().any():
@@ -317,6 +329,9 @@ def formulario_flujo_completo():
             return
         if arbol == "gtotree" and not st.session_state["gtotree_disponible"]:
             st.error("Elige otro árbol: GToTree no está instalado.")
+            return
+        if hay_largas and not st.session_state["flye_disponible"]:
+            st.error("No se puede correr: Flye no está instalado.")
             return
         nombre = flujo_app.nombre_de_corrida(nombre)
         if (config.CARPETA_CORRIDAS / nombre).exists():

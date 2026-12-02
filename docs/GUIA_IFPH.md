@@ -12,7 +12,7 @@ solanáceas (tomate, pimentón, ají, papa, tomate de árbol).
 | Etapa | Qué hace | Programa | Sale |
 | --- | --- | --- | --- |
 | 0 | Prepara la carpeta de la corrida y enlaza los 14 genomas de referencia (los baja si no están) | `datasets` (NCBI) | `referencias/`, `referencias.csv` |
-| 1 | Solo si la muestra trae lecturas: control de calidad y ensamblaje | fastp, FastQC, SPAdes | `trabajo/calidad/`, `trabajo/ensamblaje/` |
+| 1 | Solo si la muestra trae lecturas: control de calidad y ensamblaje. Illumina: fastp + SPAdes. Lecturas largas: se guardan las más largas hasta ~40x y se ensamblan con Flye | fastp, FastQC, SPAdes / Flye | `trabajo/calidad/`, `trabajo/lecturas/`, `trabajo/ensamblaje/` |
 | 2 | ANI de cada muestra contra cada referencia | fastANI | `ani.tsv` |
 | 3 | Busca gyrB, rpoD y rpoB en cada genoma y los compara con los de las referencias | blastn | `blast.tsv` |
 | 4 | Árbol con esos tres genes (MLSA), enraizado en el punto medio | MAFFT + IQ-TREE (o GToTree) | `arbol.nwk` |
@@ -74,9 +74,31 @@ Si la carpeta `corridas/<nombre>` ya existe, el programa no la pisa: pide otro `
 | --- | --- | --- | --- |
 | Genoma ensamblado | FASTA (`.fasta`, `.fna`, `.fa`), uno o varios contigs | `datos/muestras/M01.fasta` | lo más rápido |
 | Lecturas Illumina pareadas | dos FASTQ (`.fastq` o `.fastq.gz`): R1 y R2 | `datos/muestras/SRR5196181/M04_R1.fastq.gz` | se limpian y se ensamblan; con 3,7 GB de RAM conviene usar unos 400 000 pares |
+| Lecturas largas Nanopore o PacBio (desde el 2026-12-01, D53) | un FASTQ (`.fastq` o `.fastq.gz`) | `datos/muestras/nanopore/M21_nanopore.fastq.gz` | se guardan las más largas hasta ~40x y se ensamblan con Flye (necesita el ambiente `flye`, ver el README); ~20 min por muestra |
 
-Todavía **no** recibe lecturas largas (Nanopore/PacBio). IFPH tiene el módulo (`modules/long_read_assembly.py`, con Flye),
-pero `ifph.py` aún no lo usa, y hace falta instalar Flye y minimap2.
+**Lecturas largas, cómo funciona** (`ifph.py`, funciones `submuestrear_largas`, `elegir_tecnologia` y `ensamblar_largas`):
+1. Se descartan las lecturas de menos de 1000 pb o con calidad promedio menor a Q8.
+2. De las que quedan, se guardan las más largas hasta juntar 40 × 6 Mb = 240 Mb (unas 40x). Es lo que hace el programa
+   Filtlong, pero en Python, para no instalar otro programa. Así Flye usa poca memoria y tarda menos, y las lecturas largas
+   son las que mejor cierran el genoma.
+3. Se elige el modo de Flye: si `tecnologia_largas` está vacía, con la plataforma y la mediana de calidad
+   (Nanopore ≥ Q13 → `nanopore_hq`; si no, `nanopore_raw`; PacBio ≥ Q20 → `pacbio_hifi`; si no, `pacbio_clr`).
+4. Flye ensambla en dos partes (`correr_flye_por_partes`, usando las funciones del módulo de IFPH `modules/long_read_assembly.py`):
+   - la etapa de ensamblaje con todos los hilos (`--stop-after assembly`);
+   - el resto (consenso, grafo, pulido) con 2 hilos (`--resume`, `config.HILOS_FLYE_CONSENSO`). En el consenso, Flye abre un proceso
+     por hilo; con 8 o 4 hilos se quedó sin memoria en un equipo de 3,7 GB (T23 de la bitácora).
+
+   Se guardan los contigs de ≥ 500 pb. `trabajo/ensamblaje/<muestra>_estadisticas.json` dice cuántos contigs quedaron circulares
+   (cromosoma o plásmido completo) y cuánto tardó cada parte.
+
+Probado el 2026-12-01 con M21 y M22 (`datos/prueba_largas/`). Corrida completa: 37,8 min, máximo 1,26 GB de RAM.
+- Flye tardó 18,0 y 16,1 min y dio genomas cerrados del mismo largo que los publicados (99,98 % y 99,997 % de ANI).
+- Resultado: M21 *X. euvesicatoria* pv. perforans y M22 *X. vesicatoria*, las dos con confianza alta. Corrida válida.
+- Los 7 archivos están en `datos/entrada/corrida_nanopore_4_muestras/`.
+
+Valores en `config.py`: `COBERTURA_LARGAS`, `TAMANO_GENOMA_PB`, `LARGO_MIN_LECTURA`, `CALIDAD_MIN_LECTURA`, `CALIDAD_NANO_HQ`.
+Limitación: no se pule el ensamblaje con medaka (pide más memoria y otro ambiente); con lecturas viejas (química R9) pueden
+quedar errores de una base que cortan algunos genes.
 
 Organismos: cualquier bacteria entra, pero solo se identifican las especies que tienen referencia (las 14 de
 `docs/referencias_solanaceas.csv`). Otra especie sale como "especie no determinada". Por ejemplo, *P. cichorii*
@@ -137,6 +159,11 @@ Ojo con las etiquetas de NCBI: no siempre dicen el patovar. Por ejemplo, NCBI no
    ```
 
    (Con el SRA Toolkit: `fasterq-dump SRR5196181`.)
+
+   Para lecturas largas es igual, pero hay un solo archivo. Para buscarlas en ENA: Advanced search → Read →
+   `instrument_platform = OXFORD_NANOPORE` (o `PACBIO_SMRT`) y el taxón (por ejemplo *Xanthomonas*, 338). Los de la prueba
+   M21 y M22 se bajan con `bash scripts/descargar_lecturas_largas.sh` (comprueba el MD5 de ENA). Las lecturas largas no se
+   recortan con `head`: `ifph.py` ya escoge las más largas.
 3. Si el equipo tiene poca memoria, tomar solo una parte (400 000 pares = 1 600 000 líneas):
 
    ```bash
@@ -149,6 +176,7 @@ Ojo con las etiquetas de NCBI: no siempre dicen el patovar. Por ejemplo, NCBI no
 | Qué | Comando |
 | --- | --- |
 | Las 6 muestras de `datos/prueba_real/` (genomas y lecturas de M04) | `bash scripts/descargar_muestras_prueba.sh` |
+| Las lecturas Nanopore de `datos/prueba_largas/` (M21 y M22, ~650 MB cada una) | `bash scripts/descargar_lecturas_largas.sh` (y la anterior, para los controles) |
 | Las 21 muestras de `datos/prueba_muchas/` | `python scripts/descargar_genomas.py --tabla datos/prueba_muchas/accesiones.csv --destino datos/muestras` |
 | Las 14 referencias | `bash scripts/descargar_referencias.sh datos/genomas_referencia` (`ifph.py` lo hace solo si faltan) |
 | Los 37 genomas de los perfiles de patovar | `python scripts/descargar_genomas.py --tabla datos/perfiles/genomas_entrenamiento.csv --destino datos/perfiles/genomas` |
@@ -164,9 +192,11 @@ Los genomas y las lecturas **no se suben a GitHub** (pesan): cada quien los baja
 - El mismo ID en todo: si en un lado es `M01` y en otro `M-01`, son dos muestras distintas (ver `datos/entrada/errores/5_id_inconsistente`).
 
 **Archivos:** el nombre del archivo no importa para el programa (la ruta va en `muestras.csv`), pero ayuda usar el ID:
-`datos/muestras/M01.fasta`, `datos/muestras/<corrida>/M04_R1.fastq.gz` y `M04_R2.fastq.gz`.
+`datos/muestras/M01.fasta`, `datos/muestras/<corrida>/M04_R1.fastq.gz` y `M04_R2.fastq.gz`, `datos/muestras/nanopore/M21_nanopore.fastq.gz`.
+En la app, el nombre sí importa: un FASTQ que termina en `_R1`/`_R2` (o `_1`/`_2`) se toma como Illumina y busca su pareja;
+cualquier otro FASTQ se toma como lecturas largas.
 
-**`muestras.csv`** (una fila por muestra; `genoma` **o** `lecturas_r1` + `lecturas_r2`, nunca los dos):
+**`muestras.csv`** (una fila por muestra; **una sola** de estas: `genoma`, `lecturas_r1` + `lecturas_r2`, o `lecturas_largas`):
 
 ```
 id_muestra,genoma,lecturas_r1,lecturas_r2,plataforma,fecha,hospedante_origen,municipio
@@ -176,6 +206,9 @@ CTRL_POS,datos/muestras/CTRL_POS.fasta,,,Illumina,2026-11-30,tomate,
 CTRL_NEG,datos/muestras/CTRL_NEG.fasta,,,Illumina,2026-11-30,,
 ```
 
+- Las columnas `lecturas_largas` y `tecnologia_largas` son opcionales (los `muestras.csv` de antes siguen sirviendo). Ejemplo:
+  `datos/prueba_largas/muestras.csv`. `tecnologia_largas` puede ser `nanopore_raw`, `nanopore_hq`, `nanopore_corregido`,
+  `pacbio_clr`, `pacbio_hifi` o `pacbio_corregido`; vacía, la elige `ifph.py`.
 - `plataforma`: `Illumina`, `Nanopore` o `PacBio` (otra cosa da una advertencia).
 - `hospedante_origen`: en español y minúscula (`tomate`, `pimentón`, `ají`, `papa`, `tomate de árbol`), como en `hospedantes.csv`.
 - Se pueden agregar columnas extra (por ejemplo `origen_publico`); el programa las ignora.
@@ -229,6 +262,7 @@ Carpetas listas en `datos/entrada/`:
 | `corrida_prueba/` | datos **simulados** (6 casos pensados para probar cada camino) | `python solanascan.py` |
 | `corrida_6_muestras/` | archivos reales de la corrida de 6 muestras | `python solanascan.py --entrada datos/entrada/corrida_6_muestras --salida resultados/corrida_6_muestras` |
 | `corrida_22_muestras/` | archivos reales de la corrida de 22 muestras | `python solanascan.py --entrada datos/entrada/corrida_22_muestras --salida resultados/corrida_22_muestras` |
+| `corrida_nanopore_4_muestras/` | archivos reales de la corrida con lecturas largas (M21, M22 y los controles) | `python solanascan.py --entrada datos/entrada/corrida_nanopore_4_muestras --salida resultados/corrida_nanopore` |
 | `errores/1_...` a `errores/7_...` | la corrida de 22 con un error cada una (ver `errores/LEEME.md`) | `python solanascan.py --entrada datos/entrada/errores/2_archivo_vacio --salida resultados/errores/2` |
 | `real/` | para datos del laboratorio (no se sube a GitHub) | |
 
@@ -243,7 +277,8 @@ También desde la app: `streamlit run app.py` → **Solo SolanaScan**, con las o
 ## 7b. La app: el flujo completo sin terminal
 
 `streamlit run app.py` tiene tres modos (decisión D51):
-1. **Flujo completo**: se suben genomas (`.fasta`) o lecturas (`.fastq.gz`, en pares `_R1`/`_R2`), se completa una tabla con
+1. **Flujo completo**: se suben genomas (`.fasta`), lecturas Illumina (`.fastq.gz`, en pares `_R1`/`_R2`) o lecturas largas
+   (un `.fastq.gz` sin `_R1` ni `_1`), se completa una tabla con
    las muestras y los controles, y la app lanza `ifph.py` aparte (sigue aunque se cierre la página) y muestra el avance de las
    8 etapas. Los archivos quedan en `datos/subidas/<nombre>/` y los resultados en `corridas/<nombre>/`.
 2. **Solo SolanaScan**: los 7 archivos (de prueba, de ejemplo, con errores o subidos).
@@ -277,6 +312,7 @@ Para mejorar un perfil: agregar genomas a `genomas_entrenamiento.csv` (con su es
 | --- | --- |
 | `Faltan programas: fastANI` | revisar que esté en `~/bioinformatica/software/fastani/` o en el `PATH` |
 | `Ya existe corridas/...` | usar otro `--nombre` |
-| `... debe tener un genoma O dos archivos de lecturas` | revisar esa fila de `muestras.csv` |
+| `... debe tener UNA de estas: un genoma, dos archivos de lecturas Illumina ... o un archivo de lecturas largas` | revisar esa fila de `muestras.csv` |
+| `Hay lecturas largas, pero Flye no está disponible` | instalar el ambiente `flye` (README, Instalación) |
 | SPAdes o DIAMOND se cortan sin mensaje claro ("signal 9") | falta memoria: usar menos lecturas o menos `--hilos` |
 | La corrida sale "no confiable" | revisar los controles: ¿la especie esperada está bien escrita en `controles.csv`? |

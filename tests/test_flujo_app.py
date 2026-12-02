@@ -17,6 +17,15 @@ def test_agrupar_archivos_fasta_y_pares_de_lecturas():
     assert any("M09" in p and "R2" in p for p in problemas)               # le falta su pareja
 
 
+def test_agrupar_archivos_fastq_sin_pareja_son_lecturas_largas():
+    muestras, problemas = flujo_app.agrupar_archivos(["M21_nanopore.fastq.gz", "M04_R1.fq", "M04_R2.fq"])
+    por_id = {m["id_muestra"]: m for m in muestras}
+    assert por_id["M21_nanopore"]["tipo"] == "lecturas largas"
+    assert por_id["M21_nanopore"]["lecturas_largas"] == "M21_nanopore.fastq.gz"
+    assert por_id["M04"]["tipo"] == "lecturas" and por_id["M04"]["lecturas_largas"] == ""
+    assert problemas == []
+
+
 def test_preparar_entradas_escribe_muestras_csv(tmp_path, monkeypatch):
     monkeypatch.setattr(flujo_app, "CARPETA_SUBIDAS", tmp_path)
     tabla = pd.DataFrame([{"id_muestra": "M01", "genoma": "M01.fasta", "lecturas_r1": "", "lecturas_r2": "",

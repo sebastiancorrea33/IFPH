@@ -120,7 +120,7 @@ def test_leer_muestras_exige_genoma_o_lecturas(tmp_path):
     ruta = tmp_path / "muestras.csv"
     ruta.write_text("id_muestra,genoma,lecturas_r1,lecturas_r2,plataforma,fecha,hospedante_origen,municipio\n"
                     "M01,,,,Illumina,2026-01-01,tomate,\n")
-    with pytest.raises(SystemExit, match="un genoma O dos archivos"):
+    with pytest.raises(SystemExit, match="UNA de estas"):
         ifph.leer_muestras(ruta)
 
 
@@ -272,3 +272,114 @@ def test_ifph_rechaza_un_gen_suelto(tmp_path):
                               "lecturas_r1": "", "lecturas_r2": ""}])
     with pytest.raises(SystemExit, match="no un genoma"):
         ifph.revisar_archivos(muestras)
+
+
+# --- Lecturas largas con Flye (D53) ---
+
+def escribir_fastq(ruta, lecturas):
+    """lecturas: lista de (largo, letra de calidad). '5' = Q20, '+' = Q10, '&' = Q5."""
+    with open(ruta, "w") as f:
+        for numero, (largo, letra) in enumerate(lecturas):
+            f.write(f"@l{numero}\n{secuencia_azar(largo, numero)}\n+\n{letra * largo}\n")
+
+
+def test_calidad_promedio():
+    from modules.sequence_reader import calidad_promedio
+    assert calidad_promedio("5555") == 20
+    assert calidad_promedio("+5") == 15
+    assert calidad_promedio("") == 0
+
+
+def test_submuestrear_largas_guarda_las_mas_largas(tmp_path):
+    entrada = tmp_path / "largas.fastq"
+    # 5000 y 4000 pb buenas; 3000 pb buena; 6000 pb de mala calidad (Q5); 500 pb muy corta
+    escribir_fastq(entrada, [(3000, "5"), (5000, "5"), (6000, "&"), (500, "5"), (4000, "5")])
+    filtro = ifph.submuestrear_largas(entrada, tmp_path / "salida.fastq.gz", bases_objetivo=8000,
+                                      largo_min=1000, calidad_min=8)
+    # Para llegar a 8000 pb bastan las de 5000 y 4000: el corte queda en 4000
+    assert filtro["largo_corte"] == 4000
+    assert filtro["lecturas_guardadas"] == 2 and filtro["bases_guardadas"] == 9000
+    assert filtro["lecturas_iniciales"] == 5
+    import gzip
+    largos = sorted(len(r.seq) for r in SeqIO.parse(gzip.open(tmp_path / "salida.fastq.gz", "rt"), "fastq"))
+    assert largos == [4000, 5000]
+
+
+def test_submuestrear_largas_sin_lecturas_buenas(tmp_path):
+    entrada = tmp_path / "largas.fastq"
+    escribir_fastq(entrada, [(500, "5"), (800, "5")])
+    with pytest.raises(SystemExit, match="ninguna lectura"):
+        ifph.submuestrear_largas(entrada, tmp_path / "s.fastq.gz", 1000, largo_min=1000, calidad_min=8)
+
+
+def test_elegir_tecnologia():
+    assert ifph.elegir_tecnologia("pacbio_hifi", "Nanopore", 10) == "pacbio_hifi"     # lo que diga muestras.csv
+    assert ifph.elegir_tecnologia("", "Nanopore", 18) == "nanopore_hq"
+    assert ifph.elegir_tecnologia(None, "Nanopore", 11) == "nanopore_raw"
+    assert ifph.elegir_tecnologia("", "PacBio", 30) == "pacbio_hifi"
+    assert ifph.elegir_tecnologia("", "PacBio", 9) == "pacbio_clr"
+
+
+def test_leer_muestras_con_lecturas_largas(tmp_path):
+    ruta = tmp_path / "muestras.csv"
+    ruta.write_text("id_muestra,genoma,lecturas_r1,lecturas_r2,lecturas_largas,tecnologia_largas,plataforma,fecha,"
+                    "hospedante_origen,municipio\n"
+                    "M21,,,,M21.fastq.gz,,Nanopore,2026-01-01,tomate,\n"
+                    "M01,M01.fasta,,,,,Illumina,2026-01-01,tomate,\n")
+    tabla = ifph.leer_muestras(ruta)
+    assert list(tabla["lecturas_largas"].fillna("")) == ["M21.fastq.gz", ""]
+
+
+def test_leer_muestras_sin_columnas_de_largas_sigue_sirviendo(tmp_path):
+    ruta = tmp_path / "muestras.csv"
+    ruta.write_text("id_muestra,genoma,lecturas_r1,lecturas_r2,plataforma,fecha,hospedante_origen,municipio\n"
+                    "M01,M01.fasta,,,Illumina,2026-01-01,tomate,\n")
+    assert "lecturas_largas" in ifph.leer_muestras(ruta).columns
+
+
+def test_leer_muestras_rechaza_genoma_y_largas_a_la_vez(tmp_path):
+    ruta = tmp_path / "muestras.csv"
+    ruta.write_text("id_muestra,genoma,lecturas_r1,lecturas_r2,lecturas_largas,plataforma,fecha,hospedante_origen,municipio\n"
+                    "M21,M21.fasta,,,M21.fastq.gz,Nanopore,2026-01-01,tomate,\n")
+    with pytest.raises(SystemExit, match="UNA de estas"):
+        ifph.leer_muestras(ruta)
+
+
+def test_leer_muestras_rechaza_tecnologia_desconocida(tmp_path):
+    ruta = tmp_path / "muestras.csv"
+    ruta.write_text("id_muestra,genoma,lecturas_r1,lecturas_r2,lecturas_largas,tecnologia_largas,plataforma,fecha,"
+                    "hospedante_origen,municipio\n"
+                    "M21,,,,M21.fastq.gz,minion,Nanopore,2026-01-01,tomate,\n")
+    with pytest.raises(SystemExit, match="no existe"):
+        ifph.leer_muestras(ruta)
+
+
+def test_preparar_flye_sin_conda(monkeypatch, tmp_path):
+    import config
+    monkeypatch.setattr(config, "CONDA_POSIBLES", [tmp_path / "no_existe" / "conda"])
+    monkeypatch.setenv("PATH", str(tmp_path))
+    assert ifph.preparar_flye() is None
+
+
+def test_correr_flye_por_partes_con_un_flye_de_mentira(tmp_path, monkeypatch):
+    """Un 'flye' falso anota con qué opciones lo llamaron y escribe un assembly.fasta (no hace falta Flye de verdad)."""
+    import config
+    falso = tmp_path / "bin" / "flye"
+    falso.parent.mkdir()
+    falso.write_text("#!/usr/bin/env bash\n"
+                     "if [ \"$1\" = \"--version\" ]; then echo 2.9-falso; exit 0; fi\n"
+                     f"echo \"$*\" >> {tmp_path}/llamadas.txt\n"
+                     "while [ $# -gt 0 ]; do case $1 in --out-dir) d=$2; shift;; esac; shift; done\n"
+                     "mkdir -p \"$d\"; printf '>c1\\nACGT\\n' > \"$d/assembly.fasta\"\n")
+    falso.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{falso.parent}:{__import__('os').environ['PATH']}")
+    monkeypatch.setattr(config, "HILOS_FLYE_CONSENSO", 2)
+    lecturas = tmp_path / "l.fastq"
+    escribir_fastq(lecturas, [(1500, "5")])
+    carpeta = tmp_path / "trabajo" / "ensamblaje" / "M21"          # trabajo/ensamblaje/ todavía no existe
+    resultado = ifph.correr_flye_por_partes(lecturas, "nanopore_hq", carpeta, hilos=8)
+    assert resultado["version"] == "2.9-falso"
+    assert (carpeta / "assembly.fasta").exists()
+    parte_1, parte_2 = (tmp_path / "llamadas.txt").read_text().splitlines()
+    assert "--nano-hq" in parte_1 and "--threads 8" in parte_1 and "--stop-after assembly" in parte_1
+    assert "--threads 2" in parte_2 and "--resume" in parte_2
