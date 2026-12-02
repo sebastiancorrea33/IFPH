@@ -1251,6 +1251,7 @@ Uso Claude Code (modelo Claude Opus 5.5) dentro de VS Code y la terminal de WSL.
   - `b9dbfba` (rama `ifph`) environment.yml con todo el flujo, ambientes de Flye y GToTree, requirements comentado
   - `25a5cc8` (rama `ifph`) environment.yml sobre la versión de Valentina; pandas<3 también en requirements
   - `a3aabbf` (rama `ifph`) README: el mismo cambio que hizo Valentina en IFPH (67e68d5)
+  - `f570244` (rama `ifph`) hospedantes.csv con fuentes: manejo, síntomas y hospedantes citados
   - pull request #2 (`ifph` → `main`, sin fusionar): GToTree y revisión de los archivos de entrada
 - **Guía para el equipo** (2026-11-28): `docs/GUIA_EQUIPO.md`, para que Sebastián y Valentina puedan clonar el proyecto, correr el programa
   y la app, leer los reportes y probar los errores. Incluye qué necesito que bioinformática me confirme. Está en el repositorio
