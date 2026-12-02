@@ -102,8 +102,9 @@ def test_valor_no_numerico_se_descarta(tmp_path):
     texto = (carpeta / "virulencia.tsv").read_text(encoding="utf-8").replace("99.10", "abc", 1)
     (carpeta / "virulencia.tsv").write_text(texto, encoding="utf-8")
 
+    filas_originales = len((config.CARPETA_ENTRADA / "virulencia.tsv").read_text(encoding="utf-8").splitlines()) - 1
     datos, _ = cargar_corrida_con_problemas(carpeta)
     datos, avisos = depurar_corrida(datos)
 
-    assert len(datos["virulencia"]) == 19
+    assert len(datos["virulencia"]) == filas_originales - 1      # solo se descarta la fila dañada
     assert any("'pct_identidad' vale abc" in a for a in avisos)

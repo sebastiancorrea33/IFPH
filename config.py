@@ -13,11 +13,7 @@ from pathlib import Path
 # --- Rutas -----------------------------------------------------------------
 RAIZ = Path(__file__).parent
 CARPETA_ENTRADA = RAIZ / "datos" / "entrada" / "corrida_prueba"
-ARCHIVO_HOSPEDANTES = RAIZ / "datos" / "referencia" / "hospedantes.csv"
-# Los datos simulados de corrida_prueba se diseñaron con los perfiles de genes ilustrativos del
-# principio (hrpG, avrBs2...). Desde el 2026-11-30 hospedantes.csv tiene perfiles calculados con
-# PHI-base (D46), así que la corrida simulada usa una copia con los perfiles viejos.
-ARCHIVO_HOSPEDANTES_SIMULADO = RAIZ / "datos" / "referencia" / "hospedantes_simulado.csv"
+ARCHIVO_HOSPEDANTES = RAIZ / "datos" / "referencia" / "hospedantes.csv"   # una sola base, también para los datos simulados (D56)
 CARPETA_RESULTADOS = RAIZ / "resultados"
 CARPETA_PLANTILLAS = RAIZ / "plantillas"
 
@@ -124,7 +120,5 @@ GENES_MARCADORES = ["gyrB", "rpoD", "rpoB"]
 
 
 def hospedantes_para(carpeta_entrada):
-    """Base de conocimiento para una corrida: la simulada si es corrida_prueba, la de PHI-base si no."""
-    if Path(carpeta_entrada).resolve() == Path(CARPETA_ENTRADA).resolve():
-        return ARCHIVO_HOSPEDANTES_SIMULADO
+    """Base de conocimiento para una corrida. Desde D56 es siempre hospedantes.csv (los datos simulados usan sus perfiles)."""
     return ARCHIVO_HOSPEDANTES

@@ -550,7 +550,7 @@ Cada corrida crea `corridas/<nombre>/`:
 | `reportes/resultados_muestras.csv` | una fila por muestra: especie, patovar, confianza y motivo |
 | `reportes/resumen_corrida.csv` | estado de la corrida (según los controles) y conteos |
 | `reportes/arbol_muestras.png`, `ani_vs_umbral.png`, `mapa_virulencia.png` | árbol solo con las muestras, ANI de cada muestra frente al umbral y genes de virulencia por muestra |
-| `ani.tsv`, `blast.tsv`, `virulencia.tsv`, `arbol.nwk`, `referencias.csv`, `controles.csv`, `metadatos.csv` | los 7 archivos del contrato de datos (`docs/contrato_datos.md`) |
+| `ani.tsv`, `blast.tsv`, `virulencia.tsv`, `arbol.nwk`, `referencias.csv`, `controles.csv`, `metadatos.csv` | los 7 archivos de la corrida (qué trae cada uno: `docs/GUIA_IFPH.md`, sección 7) |
 | `registro_ifph.json` | cuánto tardó cada etapa y con qué opciones se corrió |
 | `trabajo/` | archivos intermedios (ensamblajes, alineamientos...) |
 
@@ -597,7 +597,7 @@ En Windows, primero abre **Ubuntu 22.04** desde el menú Inicio.
 | `Permission denied` al correr un script | el archivo perdió el permiso de ejecutarse | córrelo con `bash scripts/<nombre>.sh` |
 | `gh repo clone` dice "not found" | no tienes acceso al repositorio privado | pide que te agreguen como colaborador y repite `gh auth login` |
 | Las descargas son muy lentas | el servidor está lento desde tu red | espera, o pruébalo más tarde; `descargar_lecturas_largas.sh` ya usa el servidor más rápido de los probados |
-| `pytest` muestra fallos en `tests/test_assembly.py` o `tests/test_host_filter.py` | son 6 pruebas originales de IFPH que necesitan datos o `minimap2` | es conocido (T14 de la bitácora); no afecta el flujo |
+| `pytest` muestra fallos en `tests/test_assembly.py` o `tests/test_host_filter.py` | son 6 pruebas originales de IFPH que necesitan datos o `minimap2` | es conocido (problema T14 de la bitácora del repositorio del curso); no afecta el flujo |
 
 Si nada de esto sirve, copia el mensaje de error completo y el comando que escribiste, y escríbele al equipo.
 

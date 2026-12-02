@@ -1,6 +1,6 @@
 # Perfiles de genes de virulencia (calculados con PHI-base)
 
-Generado por `scripts/calcular_perfiles.py` (decisión D46 de la bitácora). No editar a mano.
+Generado por `scripts/calcular_perfiles.py` (decisión D46 de la bitácora; el script, los genomas de `datos/perfiles/` y la bitácora están en el repositorio del curso (`sciencegalliart/solanascan`)). No editar a mano.
 
 - Base: PHI-base 4.19, solo *Pseudomonas* y *Xanthomonas*; búsqueda DIAMOND blastx (identidad ≥ 40 %, cobertura ≥ 70 %) y luego cobertura ≥ 80 % (el filtro de SolanaScan).
 - Genomas: `datos/perfiles/genomas_entrenamiento.csv` (37 genomas de NCBI).

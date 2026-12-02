@@ -8,4 +8,4 @@ seaborn         # mapa de calor de virulencia (0.13.2)
 jinja2          # plantilla HTML del reporte (3.1.6)
 streamlit>=1.65 # app web; la probada. Versiones viejas no tienen st.fragment ni width="stretch", que usa app.py
 pytest          # pruebas automáticas (9.2.0)
-jupyter         # cuadernos de notebooks/ (1.1.1); no hace falta para correr el flujo (no está en environment.yml)
+jupyter         # solo para los cuadernos de exploración del repositorio del curso (1.1.1); no hace falta para correr el flujo

@@ -45,8 +45,7 @@ def leer_argumentos(argumentos=None):
     parser.add_argument("--salida", default=str(config.CARPETA_RESULTADOS),
                         help="Carpeta donde se guardan los reportes")
     parser.add_argument("--hospedantes", default=None,
-                        help="Base de conocimiento (por defecto: hospedantes_simulado.csv para corrida_prueba, "
-                             "hospedantes.csv para todo lo demás)")
+                        help="Base de conocimiento (por defecto: datos/referencia/hospedantes.csv)")
     parser.add_argument("--estricto", action="store_true",
                         help="Detenerse ante cualquier error en los datos (por defecto sigue con lo que haya)")
     return parser.parse_args(argumentos)

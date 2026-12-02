@@ -1,21 +1,32 @@
 muestra	gen	pct_identidad	pct_cobertura	producto	base_datos
-M01	hrpG	99.10	100.00	regulador de la isla hrp	VFDB_simulado
-M01	hrpX	98.85	100.00	regulador de la isla hrp	VFDB_simulado
-M01	xopD	97.40	99.20	efector tipo III	VFDB_simulado
-M01	avrXv3	98.10	100.00	efector tipo III	VFDB_simulado
-M01	xopJ4	96.75	98.60	efector tipo III	VFDB_simulado
-M02	hrpL	99.50	100.00	factor sigma de la isla hrp	VFDB_simulado
-M02	avrPto	99.20	100.00	efector tipo III	VFDB_simulado
-M02	avrPtoB	98.90	100.00	efector tipo III	VFDB_simulado
-M02	hopM1	97.80	99.10	efector tipo III	VFDB_simulado
-M02	cfa6	98.30	100.00	síntesis de coronatina	VFDB_simulado
-M03	hrpG	98.20	100.00	regulador de la isla hrp	VFDB_simulado
-M03	hrpX	97.95	100.00	regulador de la isla hrp	VFDB_simulado
-M03	avrBs2	96.10	99.40	efector tipo III	VFDB_simulado
-M03	xopQ	88.40	42.00	efector tipo III	VFDB_simulado
-M04	hrpL	86.20	91.00	factor sigma de la isla hrp	VFDB_simulado
-CTRL_POS	hrpG	99.60	100.00	regulador de la isla hrp	VFDB_simulado
-CTRL_POS	hrpX	99.40	100.00	regulador de la isla hrp	VFDB_simulado
-CTRL_POS	xopD	99.10	100.00	efector tipo III	VFDB_simulado
-CTRL_POS	avrBs1	98.70	100.00	efector tipo III	VFDB_simulado
-CTRL_POS	avrBs2	99.00	100.00	efector tipo III	VFDB_simulado
+M01	Amya_(xc3487)	99.10	100.00	reduced_virulence	PHI-base 4.19 (simulado)
+M01	Eadm	98.85	100.00	reduced_virulence	PHI-base 4.19 (simulado)
+M01	Gigx7	97.40	99.20	increased_virulence_(hypervirulence)	PHI-base 4.19 (simulado)
+M01	Hrpe3	98.10	100.00	effector_(plant_avirulence_determinant)	PHI-base 4.19 (simulado)
+M01	Pmt	96.75	98.60	unaffected_pathogenicity	PHI-base 4.19 (simulado)
+M01	Stos__Pxo_rs21535_(stos)	97.20	99.00	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19 (simulado)
+M02	Cor	99.50	100.00	reduced_virulence	PHI-base 4.19 (simulado)
+M02	Hopab2__Avrptob	99.20	100.00	effector_(plant_avirulence_determinant)	PHI-base 4.19 (simulado)
+M02	Hopo1-1	98.90	100.00	unaffected_pathogenicity	PHI-base 4.19 (simulado)
+M02	Hopo1-3	97.80	99.10	unaffected_pathogenicity	PHI-base 4.19 (simulado)
+M02	Hops1	98.30	100.00	unaffected_pathogenicity	PHI-base 4.19 (simulado)
+M02	Hopt1-2	98.60	100.00	unaffected_pathogenicity	PHI-base 4.19 (simulado)
+M02	Pxo_rs02690	97.10	99.50	unaffected_pathogenicity	PHI-base 4.19 (simulado)
+M02	Raxr	98.00	100.00	increased_virulence_(hypervirulence)	PHI-base 4.19 (simulado)
+M03	Cbsa	98.20	100.00	reduced_virulence	PHI-base 4.19 (simulado)
+M03	Hopg1	97.95	100.00	effector_(plant_avirulence_determinant); reduced_virulence	PHI-base 4.19 (simulado)
+M03	Prop_(pxo_03510)	96.10	99.40	increased_virulence_(hypervirulence)	PHI-base 4.19 (simulado)
+M03	Rcsa_(pa0565)	97.30	100.00	reduced_virulence	PHI-base 4.19 (simulado)
+M03	Xoc_4190	88.40	42.00	reduced_virulence	PHI-base 4.19 (simulado)
+M04	Ccon2_(pa14_44340)	86.20	91.00	reduced_virulence; unaffected_pathogenicity	PHI-base 4.19 (simulado)
+M04	Fiua	87.40	95.00	reduced_virulence	PHI-base 4.19 (simulado)
+M04	Kdpe	88.10	93.50	increased_virulence_(hypervirulence)	PHI-base 4.19 (simulado)
+M04	Phor	86.90	90.20	unaffected_pathogenicity; reduced_virulence	PHI-base 4.19 (simulado)
+CTRL_POS	Avrrxo1	99.60	100.00	effector_(plant_avirulence_determinant)	PHI-base 4.19 (simulado)
+CTRL_POS	Pgla	99.40	100.00	unaffected_pathogenicity	PHI-base 4.19 (simulado)
+CTRL_POS	Wxcb	99.10	100.00	reduced_virulence	PHI-base 4.19 (simulado)
+CTRL_POS	Xopo	98.70	100.00	effector_(plant_avirulence_determinant)	PHI-base 4.19 (simulado)
+CTRL_POS	Avrrxv	99.00	100.00	effector_(plant_avirulence_determinant)	PHI-base 4.19 (simulado)
+CTRL_POS	Xopak	98.90	100.00	effector_(plant_avirulence_determinant)	PHI-base 4.19 (simulado)
+CTRL_POS	Xope2_(xc_2602)__Xc2602	99.20	100.00	effector_(plant_avirulence_determinant)	PHI-base 4.19 (simulado)
+CTRL_POS	Xopj	98.80	100.00	effector_(plant_avirulence_determinant)	PHI-base 4.19 (simulado)

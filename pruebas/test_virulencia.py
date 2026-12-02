@@ -50,14 +50,14 @@ def test_jaccard_conjuntos_vacios():
     assert jaccard(set(), set()) == 0.0
 
 
-def test_matriz_sin_xopq_de_m03():
-    # xopQ de M03 tiene 42 % de cobertura: se filtra y no debe aparecer
+def test_matriz_sin_xoc_4190_de_m03():
+    # Xoc_4190 de M03 tiene 42 % de cobertura: se filtra y no debe aparecer
     datos = cargar_corrida(config.CARPETA_ENTRADA)
     matriz = matriz_presencia_ausencia(filtrar_virulencia(datos["virulencia"]))
 
-    assert "xopQ" not in matriz.columns
-    assert matriz.loc["M01", "avrXv3"] == 1
-    assert matriz.loc["M01", "avrPto"] == 0
+    assert "Xoc_4190" not in matriz.columns
+    assert matriz.loc["M01", "Eadm"] == 1
+    assert matriz.loc["M01", "Cor"] == 0
 
 
 def test_patovar_coincide_con_lo_esperado():
@@ -70,12 +70,12 @@ def test_patovar_coincide_con_lo_esperado():
     assert tabla.loc["CTRL_POS", "patovar"] == "euvesicatoria"
 
 
-def test_m03_perfil_de_especie_sin_xopq():
+def test_m03_perfil_de_especie_sin_xoc_4190():
     tabla = resultado_patovar()
 
     assert tabla.loc["M03", "patovar"] is None
-    assert tabla.loc["M03", "jaccard"] == 0.75
-    assert tabla.loc["M03", "genes_faltantes"] == "xopQ"
+    assert tabla.loc["M03", "jaccard"] == 0.8          # 4 de los 5 genes del perfil de X. vesicatoria
+    assert tabla.loc["M03", "genes_faltantes"] == "xoc_4190"
     assert tabla.loc["M03", "patovar_determinado"]
 
 

@@ -21,7 +21,7 @@ solanáceas (tomate, pimentón, ají, papa, tomate de árbol).
 | 7 | Decide especie, confianza y patovar, y escribe los reportes | **SolanaScan** | `reportes/` |
 
 Las etapas 0 a 6 son la parte bioinformática (IFPH, carpeta `modules/`). La etapa 7 es SolanaScan (carpeta `src/`).
-Las dos partes se pasan los 7 archivos del contrato de datos (`docs/contrato_datos.md`).
+Las dos partes se pasan 7 archivos por corrida (qué trae cada uno: sección 7).
 
 **Cómo decide la especie:** junta tres evidencias: ANI ≥ 95 % con una referencia, los genes marcadores y el vecino en el árbol
 (con bootstrap ≥ 70). Si las tres coinciden, la confianza es alta.
@@ -86,7 +86,7 @@ Si la carpeta `corridas/<nombre>` ya existe, el programa no la pisa: pide otro `
 4. Flye ensambla en dos partes (`correr_flye_por_partes`, usando las funciones del módulo de IFPH `modules/long_read_assembly.py`):
    - la etapa de ensamblaje con todos los hilos (`--stop-after assembly`);
    - el resto (consenso, grafo, pulido) con 2 hilos (`--resume`, `config.HILOS_FLYE_CONSENSO`). En el consenso, Flye abre un proceso
-     por hilo; con 8 o 4 hilos se quedó sin memoria en un equipo de 3,7 GB (T23 de la bitácora).
+     por hilo; con 8 o 4 hilos se quedó sin memoria en un equipo de 3,7 GB (problema T23 de la bitácora del repositorio del curso).
 
    Se guardan los contigs de ≥ 500 pb. `trabajo/ensamblaje/<muestra>_estadisticas.json` dice cuántos contigs quedaron circulares
    (cromosoma o plásmido completo) y cuánto tardó cada parte.
@@ -179,7 +179,6 @@ Ojo con las etiquetas de NCBI: no siempre dicen el patovar. Por ejemplo, NCBI no
 | Las lecturas Nanopore de `datos/prueba_largas/` (M21 y M22, ~650 MB cada una) | `bash scripts/descargar_lecturas_largas.sh` (y la anterior, para los controles) |
 | Las 21 muestras de `datos/prueba_muchas/` | `python scripts/descargar_genomas.py --tabla datos/prueba_muchas/accesiones.csv --destino datos/muestras` |
 | Las 14 referencias | `bash scripts/descargar_referencias.sh datos/genomas_referencia` (`ifph.py` lo hace solo si faltan) |
-| Los 37 genomas de los perfiles de patovar | `python scripts/descargar_genomas.py --tabla datos/perfiles/genomas_entrenamiento.csv --destino datos/perfiles/genomas` |
 | Los datos de las pruebas de IFPH | `bash scripts/preparar_datos_tests.sh` |
 
 Los genomas y las lecturas **no se suben a GitHub** (pesan): cada quien los baja con estos comandos.
@@ -249,7 +248,21 @@ por ejemplo `datos/entrada/corrida_22_muestras/` (la carpeta de `corridas/` tamb
 
 ## 7. Correr solo SolanaScan
 
-Sí se puede, cuando ya se tienen los 7 archivos del contrato (los hizo IFPH antes, o vienen de otro lado). Es rápido (segundos).
+Sí se puede, cuando ya se tienen los 7 archivos de una corrida (los hizo IFPH antes, o vienen de otro lado). Es rápido (segundos).
+
+Los 7 archivos (los nombres tienen que ser exactamente estos):
+
+| Archivo | Formato | Qué trae |
+| --- | --- | --- |
+| `ani.tsv` | TSV sin encabezado (salida de fastANI) | muestra, referencia, ANI, fragmentos mapeados, fragmentos totales |
+| `blast.tsv` | TSV sin encabezado (BLAST `-outfmt 6`) | `M01\|gyrB`, referencia, identidad, largo, cobertura, e-value, bitscore, especie |
+| `virulencia.tsv` | TSV con encabezado | muestra, gen, % identidad (puede ir vacío), % cobertura, producto, base de datos |
+| `arbol.nwk` | Newick | el árbol con muestras y referencias |
+| `referencias.csv` | CSV | id_referencia, especie, patovar |
+| `controles.csv` | CSV | id_control, tipo (positivo/negativo), especie_esperada, patovar_esperado |
+| `metadatos.csv` | CSV | id_muestra, plataforma, fecha, hospedante_origen, municipio |
+
+Si falta uno o trae errores, el programa sigue con lo que haya y lo avisa (modo tolerante); con `--estricto` se detiene.
 
 ```bash
 python solanascan.py --entrada <carpeta_con_los_7_archivos> --salida <carpeta_de_reportes>
@@ -268,8 +281,8 @@ Carpetas listas en `datos/entrada/`:
 
 Opciones de `solanascan.py`:
 - `--estricto`: se detiene ante cualquier error en los datos (por defecto sigue con lo que haya y lo avisa).
-- `--hospedantes <archivo>`: otra base de conocimiento. Por defecto, `corrida_prueba` usa `hospedantes_simulado.csv`
-  (los perfiles con que se diseñaron los datos simulados) y todo lo demás usa `hospedantes.csv` (perfiles de PHI-base).
+- `--hospedantes <archivo>`: otra base de conocimiento. Por defecto se usa `datos/referencia/hospedantes.csv` para todo, también para
+  los datos simulados (sus genes de virulencia se rehicieron con los perfiles de PHI-base el 2026-12-01).
 
 También desde la app: `streamlit run app.py` → **Solo SolanaScan**, con las opciones "Datos de prueba", "Corrida real de ejemplo",
 "Corrida con errores" o "Subir mis archivos".
@@ -298,13 +311,14 @@ Para lecturas, la app usa `--max-pares` (400 000 por defecto): con 4 GB de RAM S
 
 ## 8. Los perfiles de patovar
 
-Se calculan con `python scripts/calcular_perfiles.py --escribir` (unos 2 minutos si los genomas ya están bajados). El script:
+Ya vienen calculados en `hospedantes.csv`; cómo se hicieron y con qué genomas está en `docs/perfiles_virulencia.md`.
+Para recalcularlos hace falta `scripts/calcular_perfiles.py` y `datos/perfiles/`, que están en el repositorio del curso (`sciencegalliart/solanascan`). Ese script:
 1. corre DIAMOND + PHI-base en los 37 genomas de `datos/perfiles/genomas_entrenamiento.csv`;
 2. para cada fila de `hospedantes.csv`, escoge los genes que están en ≥ 80 % de los genomas de ese patovar y en ≤ 20 % de los
    genomas con los que se puede confundir;
 3. escribe `genes_esperados` en `hospedantes.csv` y la tabla de respaldo en `docs/perfiles_virulencia.md`.
 
-Para mejorar un perfil: agregar genomas a `genomas_entrenamiento.csv` (con su especie y patovar), bajarlos y volver a correr el script.
+Para mejorar un perfil: agregar genomas a `datos/perfiles/genomas_entrenamiento.csv` (con su especie y patovar), bajarlos y volver a correr el script.
 
 ## 9. Problemas comunes
 

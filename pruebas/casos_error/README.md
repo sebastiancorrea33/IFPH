@@ -3,7 +3,7 @@
 Archivos con errores a propósito para probar la validación (Paso 3 del PLAN.md).
 Para usarlos, se copia la carpeta `corrida_prueba` y se reemplaza el archivo correcto por uno de estos.
 
-Desde el 2026-11-28 el programa tiene **dos modos** (ver `bitacora.md`, decisión D37):
+Desde el 2026-11-28 el programa tiene **dos modos** (decisión D37 de la bitácora del repositorio del curso):
 
 - **Tolerante** (el normal, y el único de la app web): sigue con la información disponible y lo avisa en un
   recuadro "Reporte con datos incompletos". Un archivo que no sirve queda como evidencia "sin datos";

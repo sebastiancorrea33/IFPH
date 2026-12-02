@@ -83,7 +83,7 @@ def analizar(carpeta_entrada, carpeta_salida, archivo_hospedantes=None):
     datos, problemas = cargar_corrida_con_problemas(carpeta_entrada)
     datos, avisos = depurar_corrida(datos)
 
-    # Datos de prueba (simulados) -> perfiles ilustrativos; una corrida subida -> perfiles de PHI-base.
+    # Siempre hospedantes.csv (D56); se puede pasar otro archivo con archivo_hospedantes.
     hospedantes = pd.read_csv(archivo_hospedantes or config.hospedantes_para(carpeta_entrada))
     resultados = calcular_resultados(datos, hospedantes, problemas, avisos)
     muestras = resultados["muestras"]
@@ -418,7 +418,7 @@ def pagina_solanascan():
                                     accept_multiple_files="directory" if forma == "Una carpeta" else True)
         with st.expander("¿Qué archivos necesito?"):
             st.markdown("\n".join(f"- `{nombre}`" for nombre in config.ARCHIVOS_CORRIDA.values())
-                        + "\n\nDetalle de las columnas: `docs/contrato_datos.md`.")
+                        + "\n\nQué trae cada uno: `docs/GUIA_IFPH.md`, sección 7.")
 
     if st.button("Analizar", type="primary", icon=":material/biotech:"):
         st.session_state["analizar_solanascan"] = True

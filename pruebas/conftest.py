@@ -1,16 +1,7 @@
 """
 Configuración común de las pruebas de SolanaScan.
 
-Las pruebas usan los datos simulados de corrida_prueba, que se diseñaron con los perfiles de genes
-ilustrativos. Desde el 2026-11-30 hospedantes.csv tiene perfiles calculados con PHI-base (D46),
-así que aquí se cambia, solo durante las pruebas, la base de conocimiento por la simulada.
+Desde el 2026-12-01 (D56) las pruebas usan la misma base de conocimiento que el programa,
+datos/referencia/hospedantes.csv: los genes de virulencia de los datos simulados (corrida_prueba)
+se rehicieron con los perfiles de PHI-base. Ya no hace falta cambiar nada durante las pruebas.
 """
-
-import pytest
-
-import config
-
-
-@pytest.fixture(autouse=True)
-def base_de_conocimiento_simulada(monkeypatch):
-    monkeypatch.setattr(config, "ARCHIVO_HOSPEDANTES", config.ARCHIVO_HOSPEDANTES_SIMULADO)
