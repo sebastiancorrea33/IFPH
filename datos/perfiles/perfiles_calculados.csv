@@ -1,7 +1,0 @@
-especie,patovar,genes_anteriores,genes_nuevos,n_grupo,n_comparar,regla
-Xanthomonas euvesicatoria,euvesicatoria,avrrxo1;pgla;wxcb;xopo;avrrxv;xc2602;xopak;xopj,avrrxo1;pgla;wxcb;xopo;avrrxv;xopak;xope2;xopj,5,5,general
-Xanthomonas euvesicatoria,perforans,amya;eadm;gigx7;hrpe3;pmt;pxo_rs21535,amya;eadm;gigx7;hrpe3;pmt;stos,2,5,respaldo
-Xanthomonas vesicatoria,,cbsa;hopg1;prop;rcsa;xoc_4190,cbsa;hopg1;prop;rcsa;xoc_4190,5,18,general
-Xanthomonas hortorum,gardneri,avra;avrrpm1;fha1;xopj;xrp2,avra;avrrpm1;fha1;xopj;xrp2,5,3,general
-Pseudomonas syringae,tomato,avrptob;cel;cor;hopo1-1;hopo1-3;hops1;hopt1-2;pxo_rs02690,cor;hopab2;hopo1-1;hopo1-3;hops1;hopt1-2;pxo_rs02690;raxr,5,4,general
-Pseudomonas cichorii,,ccon2;fiua;kdpe;pa14_66100;pa4429;pa4430;pa4431;phor,ccon2;fiua;kdpe;pa14_66100;pa4429;pa4430;pa4431;phor,5,9,general

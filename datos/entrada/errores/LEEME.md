@@ -5,6 +5,8 @@ El archivo `ERROR.txt` de cada carpeta dice cuál. Se crean (o se vuelven a crea
 
     python scripts/crear_corridas_con_error.py
 
+(El script está en el repositorio del curso (`sciencegalliart/solanascan`); las 7 carpetas ya vienen hechas.)
+
 Para probar una:
 
     python solanascan.py --entrada datos/entrada/errores/2_archivo_vacio --salida resultados/errores/2_archivo_vacio
@@ -24,5 +26,5 @@ También se pueden subir a la app (`streamlit run app.py` → "Subir la carpeta 
 | `6_solo_advertencia` | plataforma "Ilumina" | "plataforma no reconocida" | válida | nada | sigue, con advertencia (código 0) |
 | `7_control_fallido` | se espera *X. vesicatoria* en CTRL_POS | — | **no confiable** | nada en las muestras; cada reporte lleva la advertencia | sigue (código 0): el control fallido no es un error de formato |
 
-Diferencia con los datos simulados (R21 de la bitácora): en el caso 4, con los datos simulados M01 seguía igual porque tenía otra
+Diferencia con los datos simulados (R21 de la bitácora del repositorio del curso): en el caso 4, con los datos simulados M01 seguía igual porque tenía otra
 referencia de su especie con 98,71 %. Con los datos reales solo hay una referencia de *P. syringae*, así que perder esa fila deja a M01 sin especie.

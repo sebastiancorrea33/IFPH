@@ -81,7 +81,7 @@ def comando_gtotree():
     """
     Devuelve la orden para correr GToTree (["/ruta/conda", "run", "-n", "gtotree", "GToTree"]) o None.
 
-    GToTree vive en su propio ambiente de conda (necesita otro Python, ver docs/instalacion.md).
+    GToTree vive en su propio ambiente de conda (necesita otro Python, ver docs/PASO_A_PASO.md, sección 8).
     Se busca conda en el PATH y en config.CONDA_POSIBLES, y se comprueba que exista el ambiente.
     """
     candidatos = [shutil.which("conda")] + [str(c) for c in config.CONDA_POSIBLES]
@@ -151,7 +151,7 @@ def revisar_programas(necesarios):
     """Comprueba que estén todos los programas; si falta alguno, detiene con un mensaje claro."""
     faltan = [p for p in necesarios if shutil.which(p) is None]
     if faltan:
-        raise SystemExit(f"Faltan programas: {', '.join(faltan)}. Revisa docs/instalacion.md.")
+        raise SystemExit(f"Faltan programas: {', '.join(faltan)}. Revisa docs/PASO_A_PASO.md o corre python scripts/revisar_instalacion.py.")
 
 
 def enlazar(origen, destino):

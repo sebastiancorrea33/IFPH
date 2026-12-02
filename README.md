@@ -11,7 +11,7 @@ Este proyecto une dos partes que antes iban separadas:
 | **IFPH** (bioinformática) | calidad, ensamblaje, ANI, genes marcadores, árbol, virulencia | Sebastián Correa y Valentina Mariño | `modules/`, `tests/`, `scripts/` |
 | **SolanaScan** (programación) | lee los resultados, decide especie y patovar, escribe los reportes | Santiago y Valentina Mariño | `src/`, `pruebas/`, `plantillas/`, `app.py` |
 
-Las dos partes se hablan por el **contrato de datos** (`docs/contrato_datos.md`): 7 archivos por corrida.
+Las dos partes se pasan 7 archivos por corrida (qué trae cada uno: `docs/GUIA_IFPH.md`, sección 7).
 
 > Rama `ifph`: Proyecto de las materias de Bioinformática y de Fundamentos de programación para ciencias biológicas,
 > Universidad Nacional de Colombia.
@@ -79,9 +79,8 @@ M04,,datos/muestras/SRR5196181/M04_R1.fastq.gz,datos/muestras/SRR5196181/M04_R2.
 | --- | --- | --- |
 | `datos/entrada/corrida_prueba/` | 7 archivos **simulados** para probar cada camino de SolanaScan | ya está en el repositorio |
 | `datos/entrada/corrida_6_muestras/`, `corrida_22_muestras/` | los 7 archivos de las corridas reales, para correr solo SolanaScan | ya están |
-| `datos/entrada/errores/` | la corrida de 22 con un error cada una (`LEEME.md`) | `python scripts/crear_corridas_con_error.py` |
+| `datos/entrada/errores/` | la corrida de 22 con un error cada una (`LEEME.md`) | ya están |
 | `datos/prueba_muchas/` | `muestras.csv` de 22 muestras públicas | `python scripts/descargar_genomas.py --tabla datos/prueba_muchas/accesiones.csv --destino datos/muestras` |
-| `datos/perfiles/` | genomas para calcular los perfiles de patovar | `python scripts/calcular_perfiles.py` |
 | `docs/ejemplo_corrida/` | ejemplo del formato que hizo IFPH (casi todo inventado; ver su `LEEME.md`) | ya está |
 | `datos/prueba_real/` | `muestras.csv` y `controles.csv` con **genomas y lecturas públicas** | `bash scripts/descargar_muestras_prueba.sh` |
 | `datos/prueba_largas/` | `muestras.csv` con **lecturas Nanopore públicas** (M21 y M22) | `bash scripts/descargar_lecturas_largas.sh` |
@@ -110,7 +109,7 @@ de hospedante y las librerías de `requirements.txt`). Conda resuelve los tres a
 Mac Apple Silicon (comprobado con `--dry-run` el 2026-12-01). Pero ese camino **no se ha probado** con una corrida completa, y trae
 versiones más nuevas (IQ-TREE 3, SPAdes 4). Detalle: `docs/PASO_A_PASO.md`, sección 7.
 
-Más detalle: `docs/instalacion.md` y `docs/DEPENDENCIAS.md`.
+Más detalle: `docs/PASO_A_PASO.md` (instalación en cada sistema) y `docs/GUIA_IFPH.md` (cada etapa y sus opciones).
 
 ## Estructura
 
@@ -136,9 +135,15 @@ Más detalle: `docs/instalacion.md` y `docs/DEPENDENCIAS.md`.
 │   ├── prueba_largas/            # lecturas Nanopore públicas (M21, M22)
 │   └── phibase/                  # PHI-base 4.19
 ├── corridas/                 # salidas de ifph.py (no se suben)
-├── docs/                     # contrato de datos, flujo, instalación, guías
-├── PLAN.md, bitacora.md, CLAUDE.md
+├── docs/                     # PASO_A_PASO (instalación y uso), GUIA_IFPH (guía técnica), fuentes de hospedantes.csv,
+│                             # perfiles de virulencia, referencias y un ejemplo de corrida (para las pruebas)
 ```
+
+El repositorio del curso (`sciencegalliart/solanascan`) trae además lo que no hace falta para usar el programa:
+- la bitácora, el plan y las notas de trabajo (`bitacora.md`, `PLAN.md`, `CLAUDE.md`);
+- el contrato de datos y las guías del equipo;
+- el cuaderno de exploración;
+- los scripts que rehacen los perfiles de patovar y las corridas con error.
 
 ## Limitaciones
 

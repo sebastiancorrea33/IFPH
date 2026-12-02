@@ -170,7 +170,9 @@ def test_buscar_virulencia_devuelve_coordenadas_del_contig(tmp_path, monkeypatch
 def test_calcular_perfil_escoge_genes_propios_del_patovar():
     import sys
     sys.path.insert(0, "scripts")
-    from calcular_perfiles import calcular_perfil
+    # scripts/calcular_perfiles.py solo está en el repositorio del curso (no en el de IFPH, D57): sin él, la prueba se salta.
+    calcular_perfil = pytest.importorskip("calcular_perfiles", reason="scripts/calcular_perfiles.py no está "
+                                          "(solo en el repositorio del curso)").calcular_perfil
 
     entrenamiento = pd.DataFrame({
         "accesion": ["A1", "A2", "B1", "B2"],

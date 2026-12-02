@@ -6,7 +6,7 @@ columna de ID (por defecto `id_muestra`), el archivo se llama <id>.fasta; si no,
 Los que ya existen no se vuelven a bajar.
 
 Uso (desde la raíz del proyecto):
-    python scripts/descargar_genomas.py --tabla datos/perfiles/genomas_entrenamiento.csv --destino datos/perfiles/genomas
+    python scripts/descargar_genomas.py --tabla datos/prueba_muchas/accesiones.csv --destino datos/muestras
     python scripts/descargar_genomas.py --tabla datos/prueba_muchas/accesiones.csv --destino datos/muestras --columna-id id_muestra
 
 Necesita el programa `datasets` de NCBI (en el PATH o en ~/bioinformatica/software/ncbi).
