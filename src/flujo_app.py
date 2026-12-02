@@ -94,6 +94,41 @@ def agrupar_archivos(nombres):
     return muestras, problemas
 
 
+def revisar_subidos(archivos, muestras):
+    """
+    Revisa que los archivos subidos sirvan antes de lanzar la corrida (D52).
+
+    archivos: {nombre: bytes}; muestras: la lista de agrupar_archivos.
+    Devuelve (errores, avisos). Un FASTA debe ser un genoma de ADN (no un gen suelto ni proteínas);
+    un FASTQ debe tener lecturas de ADN.
+    """
+    import tempfile
+
+    from modules.sequence_reader import revisar_genoma, revisar_lecturas
+
+    errores, avisos = [], []
+    with tempfile.TemporaryDirectory() as temporal:
+        for muestra in muestras:
+            nombres = [muestra["genoma"]] if muestra["genoma"] else [muestra["lecturas_r1"], muestra["lecturas_r2"]]
+            for nombre in nombres:
+                ruta = Path(temporal) / Path(nombre).name
+                ruta.write_bytes(archivos[nombre])
+                if muestra["genoma"]:
+                    e, a, _ = revisar_genoma(ruta)
+                    errores += e
+                    avisos += a
+                else:
+                    errores += revisar_lecturas(ruta)
+                ruta.unlink()
+    return errores, avisos
+
+
+def gtotree_disponible():
+    """True si hay conda y el ambiente 'gtotree' (ver ifph.comando_gtotree)."""
+    import ifph
+    return ifph.comando_gtotree() is not None
+
+
 def nombre_de_corrida(texto=None):
     """Nombre seguro para la carpeta de la corrida; por defecto app_AAAAMMDD_HHMMSS."""
     if texto and texto.strip():

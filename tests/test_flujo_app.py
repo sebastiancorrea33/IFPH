@@ -45,3 +45,24 @@ def test_leer_avance_fallo(tmp_path):
     (tmp_path / "estado.json").write_text(json.dumps({"nombre": "x", "pid": 999999999, "inicio": "hoy"}))
     (tmp_path / "ifph.log").write_text("[0] Referencias\nTraceback ...\n")
     assert flujo_app.leer_avance(tmp_path)["estado"] == "fallo"
+
+
+def test_revisar_subidos_rechaza_un_gen_y_proteinas():
+    """Un gen suelto y un FASTA de proteínas no son genomas (D52)."""
+    gen = ">lacZ\n" + "ATGACTATGATTACAGATTCACTGGCC" * 100 + "\n"
+    proteinas = ">sp|P1|X_HUMAN\n" + "MGLEALVPLAMIVAIFLLLVDLMHRHQRW" * 100 + "\n"
+    archivos = {"lacZ.fasta": gen.encode(), "humanas.fasta": proteinas.encode()}
+    muestras, _ = flujo_app.agrupar_archivos(list(archivos))
+    errores, _ = flujo_app.revisar_subidos(archivos, muestras)
+    assert any("lacZ.fasta" in e and "no un genoma" in e for e in errores)
+    assert any("humanas.fasta" in e and "proteínas" in e for e in errores)
+
+
+def test_revisar_subidos_acepta_un_genoma():
+    import random
+    azar = random.Random(1)
+    genoma = ">contig1\n" + "".join(azar.choice("ACGT") for _ in range(2_100_000)) + "\n"
+    archivos = {"M01.fasta": genoma.encode()}
+    muestras, _ = flujo_app.agrupar_archivos(list(archivos))
+    errores, avisos = flujo_app.revisar_subidos(archivos, muestras)
+    assert errores == [] and avisos == []

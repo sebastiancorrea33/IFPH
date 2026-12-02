@@ -242,6 +242,23 @@ def formulario_flujo_completo():
     if not muestras:
         return
 
+    # ¿Los archivos sirven? (un FASTA debe ser un genoma de ADN, no un gen ni proteínas). Se guarda el resultado
+    # por nombre y tamaño para no volver a revisar en cada clic (Streamlit repite el script en cada interacción).
+    clave = tuple(sorted((a.name, a.size) for a in archivos))
+    if st.session_state.get("revision_clave") != clave:
+        with st.spinner("Revisando los archivos..."):
+            st.session_state["revision"] = flujo_app.revisar_subidos({a.name: a.getvalue() for a in archivos}, muestras)
+        st.session_state["revision_clave"] = clave
+    errores_archivos, avisos_archivos = st.session_state["revision"]
+    for aviso in avisos_archivos:
+        st.warning(aviso, icon=":material/warning:")
+    for error in errores_archivos:
+        st.error(error, icon=":material/block:")
+    if errores_archivos:
+        st.info("Quita esos archivos y sube genomas bacterianos completos (FASTA de ADN, de millones de pb) "
+                "o lecturas FASTQ.", icon=":material/info:")
+        return
+
     st.subheader("1. Las muestras")
     st.caption("Puedes cambiar el ID (solo letras, números y _), el hospedante y los demás datos. "
                "Si una muestra es un control, ponle de ID CTRL_POS o CTRL_NEG.")
@@ -283,8 +300,13 @@ def formulario_flujo_completo():
     hilos = columna_1.slider("Hilos (núcleos)", 1, nucleos, min(6, nucleos))
     max_pares = columna_2.number_input("Máximo de pares de lecturas (0 = todas)", 0, 10_000_000, 400_000, step=100_000,
                                        help="Con 4 GB de RAM, unos 400 000 pares. Solo cuenta para las muestras con lecturas.")
+    if "gtotree_disponible" not in st.session_state:
+        st.session_state["gtotree_disponible"] = flujo_app.gtotree_disponible()
     arbol = columna_3.radio("Árbol", ["mlsa", "gtotree", "ninguno"], horizontal=True,
-                            help="mlsa: gyrB, rpoD y rpoB (rápido). gtotree: necesita conda.")
+                            help="mlsa: gyrB, rpoD y rpoB (rápido). gtotree: ~170 genes, necesita conda y el ambiente 'gtotree'.")
+    if arbol == "gtotree" and not st.session_state["gtotree_disponible"]:
+        columna_3.error("GToTree no está instalado en este equipo (falta conda o el ambiente 'gtotree').",
+                        icon=":material/block:")
     nombre = st.text_input("Nombre de la corrida (opcional)", placeholder="por ejemplo lote_diciembre")
     if any(m["tipo"] == "lecturas" for m in muestras):
         st.caption("Hay lecturas: el ensamblaje puede tardar unos 45 minutos por muestra en un equipo de 4 GB.")
@@ -292,6 +314,9 @@ def formulario_flujo_completo():
     if st.button("Correr el flujo completo", type="primary", icon=":material/play_arrow:"):
         if tabla["id_muestra"].duplicated().any():
             st.error("Hay IDs repetidos en la tabla.")
+            return
+        if arbol == "gtotree" and not st.session_state["gtotree_disponible"]:
+            st.error("Elige otro árbol: GToTree no está instalado.")
             return
         nombre = flujo_app.nombre_de_corrida(nombre)
         if (config.CARPETA_CORRIDAS / nombre).exists():

@@ -29,7 +29,7 @@ recomendaciones de manejo.
 
 En la rama `ifph` el proyecto se llama **IFPH** y une las dos partes: `ifph.py` va de genomas o lecturas
 al reporte (`modules/` = bioinformática de IFPH, `src/` = SolanaScan). En esa rama SolanaScan ya no está
-solo: el flujo sí ensambla, alinea y corre BLAST (ver `README.md`). `main` sigue siendo SolanaScan solo.
+solo: el flujo sí ensambla, alinea y corre BLAST (ver `README.md`). Desde el 2026-12-01 `main` también tiene el proyecto unido (pull request #1; lo de GToTree va en el #2).
 
 ## Datos
 

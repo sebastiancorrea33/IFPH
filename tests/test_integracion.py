@@ -254,3 +254,21 @@ def test_arbol_de_muestras_sin_referencias(tmp_path):
     assert dibujar_arbol_muestras(arbol, ["M01", "M02", "M03"], ruta, {"M01": "G. a"})
     assert ruta.exists() and ruta.stat().st_size > 0
     assert len(arbol.get_terminals()) == 6        # el árbol original no se toca
+
+
+# --- GToTree y revisión de archivos (D52) ---
+
+def test_comando_gtotree_sin_conda(monkeypatch, tmp_path):
+    import config
+    monkeypatch.setattr(config, "CONDA_POSIBLES", [tmp_path / "no_existe" / "conda"])
+    monkeypatch.setenv("PATH", str(tmp_path))
+    assert ifph.comando_gtotree() is None
+
+
+def test_ifph_rechaza_un_gen_suelto(tmp_path):
+    import pytest
+    (tmp_path / "lacZ.fasta").write_text(">lacZ\n" + "ATGACTATGATTACAGATTCACTGGCC" * 100 + "\n")
+    muestras = pd.DataFrame([{"id_muestra": "lacZ", "genoma": str(tmp_path / "lacZ.fasta"),
+                              "lecturas_r1": "", "lecturas_r2": ""}])
+    with pytest.raises(SystemExit, match="no un genoma"):
+        ifph.revisar_archivos(muestras)

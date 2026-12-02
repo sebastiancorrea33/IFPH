@@ -92,7 +92,16 @@ Probado en Ubuntu 22.04 (WSL 2) con 3,7 GB de RAM y 12 núcleos.
    - de Ubuntu (`apt`): `ncbi-blast+ mafft iqtree diamond-aligner spades fastp fastqc bowtie2 samtools`
    - ejecutables sueltos en `~/bioinformatica/software/`: fastANI 1.34 (GitHub ParBLiSS/FastANI) y
      `datasets` (NCBI). `ifph.py` los busca ahí aunque no estén en el `PATH` (`config.CARPETAS_PROGRAMAS_EXTRA`).
-3. Opcional: GToTree (ambiente de conda `gtotree`) para `--arbol gtotree`; minimap2 para lecturas largas.
+3. Opcional, para `--arbol gtotree` (probado el 2026-12-01; ocupa ~2,1 GB):
+
+   ```bash
+   curl -L -O https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
+   bash Miniforge3-Linux-x86_64.sh -b -p ~/miniforge3          # -b: sin preguntas y sin tocar el .bashrc
+   ~/miniforge3/bin/conda create -y -n gtotree -c conda-forge -c bioconda --strict-channel-priority gtotree
+   ```
+
+   `ifph.py` busca conda en el `PATH` y en `~/miniforge3` (`config.CONDA_POSIBLES`), y comprueba que exista el ambiente `gtotree`.
+   minimap2, para lecturas largas, todavía no está.
 
 Detalles y versiones: `docs/instalacion.md` y `docs/DEPENDENCIAS.md`.
 

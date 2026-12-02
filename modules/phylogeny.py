@@ -97,8 +97,13 @@ def correr_mafft(entrada, salida, mafft="mafft"):
 
 
 def correr_iqtree(alineamiento, prefijo, iqtree=EJECUTABLE_IQTREE, hilos=1,
-                  modelo=None, bootstrap=None):
-    """Corre IQ-TREE sobre un alineamiento y devuelve la ruta del árbol (prefijo.treefile)."""
+                  modelo=None, bootstrap=None, extra=None):
+    """
+    Corre IQ-TREE sobre un alineamiento y devuelve la ruta del árbol (prefijo.treefile).
+
+    extra: opciones adicionales de IQ-TREE, por ejemplo ["-mset", "LG", "-mrate", "G4,R4"]
+    para que ModelFinder pruebe pocos modelos (se agregó para GToTree, D52).
+    """
     alineamiento = Path(alineamiento)
     if not alineamiento.exists():
         raise FileNotFoundError(f"No existe el alineamiento: {alineamiento}")
@@ -108,6 +113,8 @@ def correr_iqtree(alineamiento, prefijo, iqtree=EJECUTABLE_IQTREE, hilos=1,
         orden += ["-m", str(modelo)]
     if bootstrap:
         orden += ["-B", str(bootstrap)]
+    if extra:
+        orden += list(extra)
     try:
         subprocess.run(orden, capture_output=True, text=True, check=True)
     except FileNotFoundError:
