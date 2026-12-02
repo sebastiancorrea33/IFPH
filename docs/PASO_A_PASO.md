@@ -321,8 +321,7 @@ La opción `-b` instala sin preguntas y sin cambiar la configuración de tu term
 
 ### 7.2 Crear el ambiente `ifph` con todo
 
-El archivo `environment.yml` del proyecto trae la lista de programas y, al final, instala las librerías de Python de
-`requirements.txt`:
+El archivo `environment.yml` del proyecto trae la lista de programas y de librerías de Python (las mismas de `requirements.txt`):
 
 ```bash
 cd ~/bioinformatica/proyecto/solanascan

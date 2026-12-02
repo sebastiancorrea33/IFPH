@@ -690,9 +690,13 @@ programas se llaman:
   | sin SPAdes, fastp ni FastQC | agregados | se usan para ensamblar lecturas Illumina |
   | sin bowtie2, samtools ni minimap2 | agregados | los usa el filtro de hospedante de IFPH y sus pruebas |
   | bakta, macsyfinder | quitados (anotados al final, con cómo instalarlos aparte) | `ifph.py` no anota; Bakta además pide una base de datos aparte |
-  | sin pip | instala `requirements.txt` | un solo comando deja todo listo |
+  | sin librerías de Python | pandas<3, biopython, matplotlib, seaborn, jinja2, pytest, streamlit>=1.65 | un solo comando deja todo listo |
   | — | `environment_flye.yml` y `environment_gtotree.yml` | van en ambientes aparte (otro Python); `ifph.py` los busca por nombre |
 
+- **Valentina hizo casi lo mismo** en el `main` de IFPH (commit `3e6750a`, 22:25): quitó Bakta y MacSyFinder y agregó SPAdes, fastp, FastQC
+  y las librerías, con `pandas<3`. Claude usó el archivo de ella como base y le agregó bowtie2, samtools, minimap2, `streamlit>=1.65` y los
+  comentarios. También puso `pandas<3` en `requirements.txt`: con Python 3.11 o más, pip ya instalaría pandas 3, con el que el código no
+  se ha probado. Con Python 3.10, el de este equipo, pip solo llega a 2.3.3.
 - **Cómo se comprobó:** `conda env create --dry-run` (resuelve sin instalar) para Linux, Mac Intel y Mac Apple Silicon: los tres archivos
   se resuelven en las tres plataformas. No se instaló el ambiente completo ni se hizo una corrida con él. Con conda llegan versiones más
   nuevas que las probadas con `apt` (IQ-TREE 3.1.4, SPAdes 4.3, BLAST 2.17).
