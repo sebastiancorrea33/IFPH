@@ -196,7 +196,34 @@ Trabajo con Valentina Mariño en la programación. Sebastián Correa y Valentina
   los archivos estaban en el disco; en un clon nuevo, `test_ani.py`, `test_cercanas.py` y `test_renombrar_hojas.py` habrían fallado.
 - **Solución:** se quitó esa línea (las lecturas `.fastq` siguen ignoradas por la regla `*.fastq`) y se subieron los 3 archivos. Claude clonó la
   rama desde cero y corrió `pytest`: fallan 25, todas por datos que se bajan con `scripts/preparar_datos_tests.sh` o por `minimap2`.
+- Error de Claude en el arreglo: usó `git stash` / `git stash pop` para clonar, y eso dejó el cambio del `.gitignore` fuera del commit `4e38865`.
+  Lo vio al armar la rama de IFPH y lo subió en `f720cf4`. También devolvió los permisos de ejecución de los scripts como estaban en IFPH
+  (`18bbc84`, `72c3e96`).
 - **Aprendizaje:** probar en un clon limpio, no solo en la carpeta de trabajo, porque ahí siempre hay archivos que git no ve.
+
+**T19. La corrida con GToTree no arrancaba** (2026-12-01)
+- **Qué pasó:** lancé desde la app una corrida (`prueba_fasta_raro`) con el árbol GToTree. El registro decía `Faltan programas: conda`.
+- **Causa:** GToTree corre en su propio ambiente de conda, y en mi equipo nunca se instaló conda. Además, la app me dejó elegir GToTree sin avisar.
+- **Solución:** con mi permiso, Claude instaló Miniforge en `~/miniforge3` (sin sudo, sin tocar el `.bashrc`) y el ambiente `gtotree`
+  (GToTree 1.8.19, desde bioconda; 2,1 GB en total). `ifph.py` busca conda también en `~/miniforge3` (`comando_gtotree`) y comprueba que
+  exista el ambiente. Si no está, `ifph.py` lo dice antes de empezar y la app no deja lanzar la corrida. Confirmado con R27.
+- **Aprendizaje:** un programa debe revisar sus requisitos antes de empezar, no a mitad del camino.
+
+**T20. En esa misma corrida subí archivos que no eran genomas** (2026-12-01)
+- **Qué pasó:** subí `lacZ.fasta` (un solo gen de *E. coli*, 3075 pb) y un FASTA de proteínas humanas de UniProt. La app los aceptó como genomas.
+- **Causa:** la app solo miraba la extensión del archivo, no su contenido.
+- **Solución:** `revisar_genoma` y `revisar_lecturas` (en `modules/sequence_reader.py`). Un FASTA debe ser ADN (≥ 90 % de A, C, G, T o N) y medir
+  ≥ 100 000 pb; menos de 2 Mb o más de 15 Mb da un aviso. Las usan `ifph.py` (`revisar_archivos`) y la app (antes del botón). Con mis dos archivos:
+  "lacZ.fasta: mide 3.075 pb ... Parece un gen o un fragmento, no un genoma" y "no parece ADN (solo 25 % ...). ¿Es un FASTA de proteínas?".
+- **Aprendizaje:** revisar el contenido, no solo el nombre del archivo.
+
+**T21. IQ-TREE tardaba horas con el alineamiento de GToTree** (2026-12-01)
+- **Qué pasó:** con GToTree, IQ-TREE iba a un modelo por minuto.
+- **Causa:** GToTree entrega un alineamiento de proteínas grande (20 secuencias, 38 573 columnas) y ModelFinder completo prueba unos 200 modelos
+  de proteínas: unas 3 horas solo eligiendo el modelo.
+- **Solución:** para GToTree, ModelFinder solo prueba la matriz LG con G4 o R4 (`config.OPCIONES_IQTREE_GTOTREE`). Antes de detenerla, la corrida
+  completa ya mostraba LG+R4 entre los mejores por BIC. Con el cambio eligió LG+F+R4 y toda la corrida tardó 47,6 min.
+- **Aprendizaje:** medir cuánto tarda cada paso antes de decidir si hay que cambiar el método.
 
 ## 3. Decisiones
 
@@ -601,6 +628,10 @@ errores o subir) y ver corridas. Decisiones de Claude:
 - `maxUploadSize = 2000` MB en `.streamlit/config.toml` (las lecturas pesan cientos de MB).
 - La guía para usarla está en la carpeta de la presentación (`~/bioinformatica/presentacion/USO_APP.md`) y en `docs/GUIA_IFPH.md` (7b).
 
+**D52. GToTree instalado, revisión de archivos y búsqueda de modelos limitada** (2026-12-01)
+Yo elegí instalar Miniforge y el ambiente `gtotree` (la otra opción era solo desactivar GToTree en la app). Claude agregó la revisión del contenido
+de los archivos (T20) y limitó ModelFinder para GToTree (T21). Para la búsqueda completa: `OPCIONES_IQTREE_GTOTREE = []` en `config.py`.
+
 ## 4. Resultados y hallazgos
 
 Todos salen de `notebooks/01_exploracion.ipynb` (ejecutado completo el 2026-11-28) y de los archivos de `corrida_prueba`.
@@ -983,6 +1014,15 @@ especie, porque es la única referencia de *P. syringae* (la siguiente es *P. vi
 - Pruebas: 272 en total; pasan 266. Fallan las 6 de siempre (T14).
 Limitación: el simulador de Streamlit no puede subir archivos, así que la subida de archivos en el navegador no se probó. *Pendiente:* que yo la pruebe.
 
+**R27. Primera corrida con GToTree** (2026-12-01)
+`python ifph.py --muestras <las 6 de la prueba real, M04 ya ensamblado> --arbol gtotree` → `corridas/prueba_gtotree/` (no se sube). 47,6 min en total
+(GToTree unos 5 min, IQ-TREE con LG+F+R4 y 1000 UFBoot unos 25 min). Con MLSA, la misma corrida tarda ~2 min.
+- Mismos resultados que con MLSA: M01 pv. tomato, M02 pv. perforans, M03 *X. hortorum*, M04 *P. syringae*, todas alta; corrida válida.
+- Más apoyo en *Xanthomonas*: con GToTree todos sus grupos tienen bootstrap 99 o 100 (con MLSA había grupos con 44 y 79).
+- Diferencia: CTRL_NEG (*E. coli*) entra al árbol, porque GToTree usa genes de toda Gammaproteobacteria. Igual queda sin especie (no tiene ANI ni
+  genes marcadores) y el control negativo pasa.
+Limitación: una sola corrida y pocas muestras; GToTree es lento en este equipo.
+
 **Limitaciones:** los datos son simulados. El contrato de datos y los umbrales de `config.py` son propuestas sin confirmar con bioinformática.
 
 ## 5. Declaración de uso de IA
@@ -1029,6 +1069,8 @@ Uso Claude Code (modelo Claude Opus 5.5) dentro de VS Code y la terminal de WSL.
 | 2026-11-30 | Unir SolanaScan e IFPH en una rama de GitHub con el nombre IFPH, que funcione completo, y probar con secuencias de la web | Yo elegí descargar fastANI y `datasets` y tener los dos árboles. Claude creó la rama `ifph`, unió los `config.py`, escribió `ifph.py`, las funciones nuevas de `modules/` (marcadores, ANI de varias muestras, MLSA, raíz en punto medio, PHI-base, virulencia por trozos), cambió la comparación de genes de SolanaScan (D41), escribió 3 scripts de descarga y `tests/test_integracion.py`, buscó y bajó los datos públicos, corrió el flujo completo y resolvió T11 a T13. Yo: *pendiente* revisar los reportes y llevarle los hallazgos de R23 a IFPH. |
 | 2026-12-01 | Un resumen del programa completo; poder correr solo SolanaScan con carpetas de muchas muestras y de errores; rehacer los perfiles de `hospedantes.csv` con PHI-base | Claude escribió `docs/GUIA_IFPH.md`, `scripts/descargar_genomas.py`, `scripts/crear_corridas_con_error.py` y `scripts/calcular_perfiles.py`; eligió y bajó 37 genomas de entrenamiento y 21 de prueba; calculó los perfiles (D46); cambió el Jaccard y el bootstrap de SolanaScan (D46, D47); separó la base simulada; corrió la corrida de 22 y los 7 errores; corrigió R23 (T15). Yo: *pendiente* revisar los perfiles y los cambios D46-D47. |
 | 2026-12-01 | Árbol entendible (género + árbol de muestras), tarjeta de genes "encajan con la referencia X", app del flujo completo y dos documentos para la presentación | Yo decidí: árbol solo del género y otro solo de muestras; no ampliar los genes marcadores sino cambiar la tarjeta; la app con los dos modos. Claude escribió D49 a D51 (`identificacion.py`, `filogenia.py`, `reporte.py`, plantilla, `app.py`, `src/flujo_app.py`, `ifph.py --max-pares`), las pruebas, corrió las pruebas de la app (R26) y escribió `CONTEXTO_PROYECTO.md` y `USO_APP.md` en `~/bioinformatica/presentacion/`, con referencias buscadas en PubMed. Claude corrigió algo que me había dicho: que el gen `cor` del perfil de tomato es la coronatina no estaba verificado. Yo: *pendiente* probar la app en el navegador. |
+| 2026-12-01 | Hacer el pull request y subir el proyecto también al repositorio de Sebastián, aparte | Claude creó el PR #1 en mi repositorio, armó la rama `integracion-solanascan` en el de IFPH sobre su `main` y la subió, comprobó las dos con un clon limpio y encontró y corrigió que faltaban 3 archivos de prueba (T18). Yo: *pendiente* revisar y fusionar el PR, y avisarle a Sebastián de la rama. |
+| 2026-12-01 | Que me ayudara a resolver por qué no pude correr con GToTree | Claude encontró dos problemas (faltaba conda; los archivos que subí no eran genomas). Yo elegí instalar Miniforge. Claude lo instaló con el ambiente `gtotree`, agregó la revisión de archivos en `ifph.py` y en la app, limitó ModelFinder, escribió pruebas y corrió el flujo con GToTree (R27). |
 
 ## 6. Entrega
 
@@ -1080,6 +1122,9 @@ Uso Claude Code (modelo Claude Opus 5.5) dentro de VS Code y la terminal de WSL.
   - `ee464d2` (rama `ifph`) IFPH: unir SolanaScan y la bioinformática de IFPH en un solo flujo
   - `236147c` (rama `ifph`) Perfiles de patovar con PHI-base, guía de IFPH y carpetas para SolanaScan
   - `653e6c7` (rama `ifph`) App del flujo completo, árbol legible y tarjeta de genes por referencia
+  - `ca3b87e` (rama `ifph`) GToTree funcionando y revisión de los archivos de entrada
+  - `c78254a` (rama `ifph`) Bitácora: main y la rama de IFPH al día con GToTree
+  - pull request #2 (`ifph` → `main`, sin fusionar): GToTree y revisión de los archivos de entrada
 - **Guía para el equipo** (2026-11-28): `docs/GUIA_EQUIPO.md`, para que Sebastián y Valentina puedan clonar el proyecto, correr el programa
   y la app, leer los reportes y probar los errores. Incluye qué necesito que bioinformática me confirme. Está en el repositorio
   (no aparte) porque ellos van a trabajar con el código. El `README.md` ahora la enlaza y explica la app y los dos modos.
@@ -1089,4 +1134,15 @@ Uso Claude Code (modelo Claude Opus 5.5) dentro de VS Code y la terminal de WSL.
   pull request a `main`.
 - **Presentación** (2026-12-03, Fundamentos, 20 min, con Valentina): `~/bioinformatica/presentacion/CONTEXTO_PROYECTO.md` (contexto completo
   para otra sesión de Claude que me ayuda con las diapositivas) y `USO_APP.md` (cómo usar la app). Están fuera del repositorio.
+- **Pull request** (2026-12-01): [sciencegalliart/solanascan#1](https://github.com/sciencegalliart/solanascan/pull/1), de `ifph` a `main`.
+  Lo fusioné el 2026-12-01 a las 19:09 UTC. Los commits de GToTree (`ca3b87e`, `3c63475`) se subieron a `ifph` después, así que
+  quedaron fuera de `main`. A mi pedido ("sube y actualiza todo en github, en los 3 sitios") Claude abrió el
+  [pull request #2](https://github.com/sciencegalliart/solanascan/pull/2). *Pendiente:* que yo lo fusione (a Claude no se lo permitió
+  el sistema de permisos).
+  Ese mismo día Claude subió los commits de GToTree a la rama `integracion-solanascan` del repositorio de IFPH y abrió allá un pull request a su `main`.
+- **Repositorio de IFPH** (2026-12-01): ya soy colaborador de `sebastiancorrea33/IFPH`. Claude subió el proyecto unido **aparte**, en la rama
+  `integracion-solanascan` (commit `a3b6e45`), construida sobre su `main` (`e977fb0`) para que se pueda revisar como un pull request normal.
+  Después Sebastián la fusionó en su `main` (su pull request #14, commit `a66f79c`). Antes se comprobó que su `main` era idéntico al zip que se integró.
+  Clonada desde GitHub: 247 pruebas pasan; las 25 que fallan necesitan `scripts/preparar_datos_tests.sh` o `minimap2`.
+  La rama incluye `CLAUDE.md`, `PLAN.md` y `bitacora.md` (mis archivos del curso).
 - **Formato de la entrega final:** *pendiente* (Paso 16: README, capturas, instrucciones y presentación).

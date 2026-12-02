@@ -60,7 +60,7 @@ Opciones:
 | --- | --- | --- |
 | `--hilos` | núcleos que usan los programas | 4 |
 | `--memoria` | GB de memoria para SPAdes | 3 |
-| `--arbol mlsa\|gtotree\|ninguno` | tipo de árbol | `mlsa` |
+| `--arbol mlsa\|gtotree\|ninguno` | tipo de árbol (`gtotree` necesita Miniforge y el ambiente `gtotree`, ver el README) | `mlsa` |
 | `--bootstrap` | réplicas de bootstrap de IQ-TREE | 1000 |
 | `--referencias REF_Pst_01 REF_Xeu_01 ...` | usar solo algunas referencias | las 14 |
 | `--nombre` | nombre de la carpeta de la corrida | `corrida_AAAAMMDD_HHMM` |

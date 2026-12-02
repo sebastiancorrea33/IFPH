@@ -85,6 +85,19 @@ CARPETAS_PROGRAMAS_EXTRA = [
     Path.home() / "bioinformatica" / "software" / "ncbi",
 ]
 
+# Dónde buscar conda para GToTree (el ambiente se llama "gtotree", como en IFPH). Primero el PATH,
+# después estas rutas (Miniforge se instaló en ~/miniforge3 sin tocar el .bashrc, D52).
+CONDA_POSIBLES = [
+    Path.home() / "miniforge3" / "bin" / "conda",
+    Path.home() / "mambaforge" / "bin" / "conda",
+    Path.home() / "miniconda3" / "bin" / "conda",
+]
+AMBIENTE_GTOTREE = "gtotree"
+# GToTree entrega un alineamiento de proteínas de ~170 genes (en la prueba: 38 573 columnas). ModelFinder completo
+# prueba ~200 modelos de proteínas y en este equipo tardaba ~1 min por modelo (unas 3 h). Por eso se limita a la
+# matriz LG con dos formas de variación entre sitios (D52). Para la búsqueda completa: OPCIONES_IQTREE_GTOTREE = [].
+OPCIONES_IQTREE_GTOTREE = ["-mset", "LG", "-mrate", "G4,R4"]
+
 # --- Archivos de IFPH ---
 ARCHIVO_REFERENCIAS_SOLANACEAS = RAIZ / "docs" / "referencias_solanaceas.csv"
 ARCHIVO_ACCESIONES = RAIZ / "docs" / "referencias_accesiones.csv"

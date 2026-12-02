@@ -44,6 +44,7 @@ import solanascan
 from modules.identification import cargar_referencias, identificar_varias
 from modules.markers import escribir_blast_marcadores, escribir_marcadores, extraer_marcadores
 from modules.phylogeny import arbol_mlsa, correr_gtotree, correr_iqtree, enraizar_punto_medio, escribir_arbol
+from modules.sequence_reader import revisar_genoma, revisar_lecturas
 from modules.virulence import buscar_virulencia, preparar_phibase
 
 CONTROLES = {"CTRL_POS", "CTRL_NEG"}
@@ -69,6 +70,47 @@ def elegir_iqtree():
         if shutil.which(nombre):
             return nombre
     return None
+
+
+def comando_gtotree():
+    """
+    Devuelve la orden para correr GToTree (["/ruta/conda", "run", "-n", "gtotree", "GToTree"]) o None.
+
+    GToTree vive en su propio ambiente de conda (necesita otro Python, ver docs/instalacion.md).
+    Se busca conda en el PATH y en config.CONDA_POSIBLES, y se comprueba que exista el ambiente.
+    """
+    candidatos = [shutil.which("conda")] + [str(c) for c in config.CONDA_POSIBLES]
+    for conda in candidatos:
+        if not conda or not Path(conda).exists():
+            continue
+        try:
+            ambientes = subprocess.run([conda, "env", "list"], capture_output=True, text=True, check=True).stdout
+        except (OSError, subprocess.CalledProcessError):
+            continue
+        nombres = [linea.split()[0] for linea in ambientes.splitlines() if linea.strip() and not linea.startswith("#")]
+        if config.AMBIENTE_GTOTREE in nombres:
+            return [conda, "run", "-n", config.AMBIENTE_GTOTREE, "GToTree"]
+    return None
+
+
+def revisar_archivos(muestras):
+    """
+    Revisa que cada genoma sea de verdad un genoma de ADN y que las lecturas sean FASTQ de ADN (D52).
+    Detiene el programa si hay errores; imprime los avisos.
+    """
+    errores, avisos = [], []
+    for _, fila in muestras.iterrows():
+        if not vacio(fila["genoma"]):
+            e, a, _ = revisar_genoma(fila["genoma"])
+            errores += [f"{fila['id_muestra']}: {m}" for m in e]
+            avisos += [f"{fila['id_muestra']}: {m}" for m in a]
+        else:
+            for columna in ["lecturas_r1", "lecturas_r2"]:
+                errores += [f"{fila['id_muestra']}: {m}" for m in revisar_lecturas(fila[columna])]
+    for aviso in avisos:
+        print(f"Aviso: {aviso}")
+    if errores:
+        raise SystemExit("Hay archivos que no sirven:\n - " + "\n - ".join(errores))
 
 
 def revisar_programas(necesarios):
@@ -192,16 +234,16 @@ def ensamblar(id_muestra, r1, r2, trabajo, hilos, memoria, max_pares=None):
     return salida
 
 
-def construir_arbol_gtotree(carpeta, ids_genomas, hilos, iqtree, bootstrap):
+def construir_arbol_gtotree(carpeta, ids_genomas, hilos, iqtree, bootstrap, gtotree):
     """Árbol con GToTree (necesita conda y el ambiente 'gtotree'), como en el main.py de IFPH."""
     trabajo = carpeta / "trabajo"
     genomas_arbol = trabajo / "genomas_arbol"
     for id_genoma in ids_genomas:
         directorio = config.DIR_REFERENCIAS if id_genoma.startswith("REF_") else config.DIR_GENOMAS
         enlazar(carpeta / directorio / f"{id_genoma}{config.EXT_FASTA}", genomas_arbol / f"{id_genoma}{config.EXT_FASTA}")
-    alineamiento = correr_gtotree(genomas_arbol, trabajo / "gtotree", hilos=hilos)
+    alineamiento = correr_gtotree(genomas_arbol, trabajo / "gtotree", hilos=hilos, gtotree=gtotree)
     arbol = correr_iqtree(alineamiento, trabajo / "iqtree", iqtree=iqtree, hilos=hilos,
-                          modelo="MFP", bootstrap=bootstrap)
+                          modelo="MFP", bootstrap=bootstrap, extra=config.OPCIONES_IQTREE_GTOTREE)
     return Path(arbol).read_text()
 
 
@@ -237,12 +279,17 @@ def main(argumentos=None):
     inicio = time.time()
     preparar_path()
     muestras = leer_muestras(a.muestras)
+    revisar_archivos(muestras)
     hay_lecturas = muestras["lecturas_r1"].notna().any()
 
     iqtree = elegir_iqtree()
     necesarios = ["fastANI", "blastn", "diamond"]
     if a.arbol != "ninguno":
-        necesarios += ["mafft"] if a.arbol == "mlsa" else ["conda"]
+        if a.arbol == "mlsa":
+            necesarios += ["mafft"]
+        elif comando_gtotree() is None:
+            raise SystemExit("GToTree no está disponible: falta conda o el ambiente 'gtotree'. Instálalo "
+                             "(docs/GUIA_IFPH.md, sección Instalación) o usa --arbol mlsa.")
         if iqtree is None:
             raise SystemExit("Falta IQ-TREE (iqtree3, iqtree2 o iqtree).")
     if hay_lecturas:
@@ -324,7 +371,8 @@ def main(argumentos=None):
         registro["arbol_excluidos"] = excluidos
     else:
         paso(4, f"Árbol GToTree + {iqtree}")
-        newick = construir_arbol_gtotree(carpeta, ids + list(referencias["id_referencia"]), a.hilos, iqtree, a.bootstrap)
+        newick = construir_arbol_gtotree(carpeta, ids + list(referencias["id_referencia"]), a.hilos, iqtree, a.bootstrap,
+                                         comando_gtotree())
         escribir_arbol(enraizar_punto_medio(newick), carpeta / "arbol.nwk")
     marcar("arbol", t0)
 
