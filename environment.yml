@@ -4,14 +4,19 @@ channels:
   - bioconda
 dependencies:
   - python=3.11
-  - pandas
+  - pandas<3         
   - biopython
+  - matplotlib
+  - seaborn
+  - jinja2
   - pytest
+  - streamlit
   - fastani
-  - ncbi-datasets-cli
-  - bakta
   - blast
   - diamond
   - mafft
   - iqtree
-  - macsyfinder
+  - fastp
+  - fastqc
+  - spades
+  - ncbi-datasets-cli
